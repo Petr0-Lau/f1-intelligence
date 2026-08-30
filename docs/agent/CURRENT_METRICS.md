@@ -23,6 +23,17 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 | Exact duplicate paragraphs in heuristic FULLTEXT bodies | 3,710 → 0 | `verified` production scan and post-cleanup query |
 | Heuristic body coverage | 1,930 FULLTEXT / 8 MIXED / 251 RSS_ONLY | `verified` current production database snapshot |
 
+## Current snapshot — iteration 005
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| Enabled / healthy sources | 30 / 29 | `verified` production database snapshot |
+| Contents / Stories | 2,824 / 2,190 | `verified` production database snapshot |
+| Blank Story bodies | 0 | `verified` production integrity query |
+| Generic heuristic titles | 1,820 / 2,190 (83.1%) | `verified` production title query |
+| Distinct Chinese Story titles | 168 | `verified` production title query |
+| New-content relevance replay | 29 of 2,264 previously accepted items rejected | `verified` read-only production-database replay of the new rule |
+
 ## Not yet measured
 
 - `unverified` 24-hour source success rate, latency, duplicate rate, and breaking-news latency.

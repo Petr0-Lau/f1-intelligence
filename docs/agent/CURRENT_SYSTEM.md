@@ -18,6 +18,7 @@
 - `verified` The Twikit List timeline endpoint returns upstream HTTP 404. The supported runtime path now reads authenticated List members and rotates one member timeline per poll.
 - `verified` After deployment, the Twikit primary path received 38 tweets, including 1 new tweet, with `fallback_count=0`.
 - `verified` The heuristic editorial path assigns each fact to one certainty-appropriate outline section and removes exact duplicate paragraphs before persisting a Story body.
+- `verified` The relevance boundary rejects explicit non-F1 series coverage unless the title supplies an F1 anchor or a recognized F1 entity; it acts before Story creation for future intake.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule

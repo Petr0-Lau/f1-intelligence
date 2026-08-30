@@ -42,3 +42,14 @@
 - **Validation:** `verified` 43 local tests and compile check passed; `verified` deployed-server suite passed (42 existing server tests); the same live Story regenerated from 2 duplicate paragraphs to 1; a backup-backed cleanup changed 1,926 bodies and reduced exact duplicates to 0; the live API returned one non-duplicate paragraph.
 - **Side effect:** the heuristic path now favors concise factual coverage over fabricated “why it matters” analysis. Live-model output is unchanged except for exact-persistence de-duplication.
 - **Commit:** `f9e1bb7 fix(editorial): remove repeated heuristic paragraphs`
+
+## 005 — Non-F1 series relevance boundary
+
+- **Decision:** ACCEPTED
+- **Problem:** pure MotoGP, IndyCar, NASCAR, Formula E, ETRC, and similar series coverage entered the F1 feed when a multi-series publisher's body or footer mentioned F1.
+- **Evidence:** real production Stories included direct MotoGP, IndyCar, NASCAR, and ETRC race coverage. A read-only replay of 2,264 currently relevant Content rows found 29 that the old rule accepted and the new rule rejects.
+- **Hypothesis:** an explicit non-F1 series in the title should reject the item unless the title has an F1 anchor or a recognized F1 driver/team/circuit entity.
+- **Change:** extend the existing rally-only exclusion to bounded series markers, use token boundaries to avoid substring mistakes, and add Isack Hadjar to the observed driver aliases so his F1 crossover item remains eligible.
+- **Validation:** `verified` three boundary regressions, 45 local tests, and local compile passed; `verified` deployed-server suite passed (42 existing server tests); production-service checks reject a pure MotoGP item and retain Hadjar's crossover report.
+- **Side effect:** this applies only to future intake. Existing Story evidence is retained rather than destructively removed; monitor new-content rejection samples for false negatives.
+- **Commit:** `5c1a84d fix(relevance): reject non-F1 series coverage`
