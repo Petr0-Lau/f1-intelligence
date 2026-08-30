@@ -18,9 +18,11 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 | X source health | 1 healthy, 47 disabled per-source entries | `verified` one live snapshot |
 | `/api/health` | 3.867 ms | `verified` single local-server sample |
 | `/api/stories?section=today&limit=20` | 105.092 ms | `verified` single local-server sample |
+| Confirmed Story displays marked unconfirmed | 3 → 0 | `verified` before/after production integrity query |
+| Live client first screen | failed → rendered | `verified` desktop and 390px Web QA against real API |
 
 ## Not yet measured
 
 - `unverified` 24-hour source success rate, latency, duplicate rate, and breaking-news latency.
 - `unverified` AI quality, token use, and cost: the live AI path is currently disabled.
-- `unverified` browser and mobile rendering performance: no current visual run has been performed in this session.
+- `unverified` browser and mobile loading distribution: the completed desktop and 390px visual checks are smoke tests, not a performance distribution.

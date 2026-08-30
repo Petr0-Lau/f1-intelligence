@@ -13,6 +13,8 @@
 - `verified` The backend service is active on `127.0.0.1:8765`.
 - `verified` The scheduler runs source polling; the X source interval is 120 seconds.
 - `verified` AI is disabled in the running service, so current story bodies use the deterministic heuristic path.
+- `verified` Local Expo Web clients may use any `localhost` or `127.0.0.1` port; non-local browser origins remain rejected.
+- `verified` A confirmed Story display cannot be downgraded by a later unconfirmed update. Denials and contradictions still replace the display so they remain visible.
 - `verified` The Twikit List timeline endpoint returns upstream HTTP 404. The supported runtime path now reads authenticated List members and rotates one member timeline per poll.
 - `verified` After deployment, the Twikit primary path received 38 tweets, including 1 new tweet, with `fallback_count=0`.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.

@@ -10,3 +10,24 @@
 - **Validation:** `verified` 39 local tests passed; `verified` 40 deployed-server tests passed; `verified` deployed primary path received 38 tweets, 1 new, with no fallback.
 - **Ceiling / side effect:** `unverified` end-to-end freshness across the full List. One account per 120-second poll trades coverage for rate-limit safety; retain only while monitored.
 - **Commit:** `83f5e0d fix(x-reader): recover List ingestion after obsolete timeline endpoint`
+
+## 002 — Local Expo Web CORS compatibility
+
+- **Decision:** ACCEPTED
+- **Problem:** the live Expo Web feed on `localhost:18081` showed `Failed to fetch` while the tunneled API returned HTTP 200.
+- **Evidence:** the API emitted no `Access-Control-Allow-Origin` for that origin because it only allowed port 8081.
+- **Hypothesis:** allow loopback browser origins on arbitrary ports, while continuing to reject non-local origins.
+- **Change:** replace two fixed local origins with a loopback-only origin regex and add positive/negative CORS regression checks.
+- **Validation:** `verified` target tests passed; `verified` server full suite passed; `verified` desktop and mobile Web screens loaded live data with no console errors.
+- **Commit:** `0e485ee fix(api): allow local Expo web dev origins`
+
+## 003 — Confirmed Story display preservation
+
+- **Decision:** ACCEPTED
+- **Problem:** a Story with a Formula1.com/X official confirmation was overwritten as “not officially confirmed” by a later non-official update.
+- **Evidence:** the stored claim was `CONFIRMED`, but the displayed Story summary, body, and status regressed; 3 production Stories matched the same predicate.
+- **Hypothesis:** confirmed display facts and official source status must not regress on an unconfirmed update, except when a denial or contradiction arrives.
+- **Change:** preserve the display after a stored confirmed claim, retain `OFFICIAL` when any linked source is official, and apply a scoped numbered data migration to the 3 existing matches.
+- **Validation:** `verified` new regression failed before the change and passed after; local and server suites each passed 42 tests; migration `008` reduced mismatches from 3 to 0; live desktop/mobile UI showed the corrected official status.
+- **Side effect:** generic heuristic headlines and potential duplicate Story clusters remain separate pending a labeled benchmark.
+- **Commit:** `c37f4c3 fix(story): preserve confirmed display across updates`

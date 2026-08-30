@@ -5,6 +5,8 @@
 - `verified` RSS: 27 healthy; 1 HTTP 403; 1 read timeout.
 - `verified` X registry: 1 healthy aggregate reader; 47 disabled account-level entries.
 - `verified` Twikit primary health: 38 received tweets, 1 new tweet, 37 duplicates, no Agent-Reach fallback after the compatibility deployment.
+- `verified` Later before-restart observation reached 117 received tweets and 10 new tweets with no fallback. The latest post-restart counters reset to zero but primary health is healthy.
+- `verified` ESPN has repeated HTTP 403 failures and NewsOnF1 repeated read timeouts; both remain enabled pending a coverage/replacement measurement.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
 ## Policy

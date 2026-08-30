@@ -1,5 +1,10 @@
 # Frontend QA
 
-No current browser or mobile visual run has been completed in this overnight session; this is `unverified`, not a pass.
+## 2026-08-31 live Web check
 
-When source ingestion remains stable, inspect the home feed and Story detail with live data at desktop and mobile widths. Cover loading, empty, error, breaking-news, long-title, long-body, missing-image, and conditional-timeline states. Record screenshots and observable defects before making visual changes.
+- `verified` Desktop and 390px-wide Web views loaded real remote API data after the CORS fix; neither had console errors or a framework error overlay.
+- `verified` A Story card opened its detail view and exposed timeline/source sections.
+- `verified` The corrected official Lando Norris Story rendered as `OFFICIAL` with “已确认” on both viewports.
+- `verified` Before the fix, the identical flow rendered `Failed to fetch`; the API was reachable but rejected the active localhost origin.
+- `unverified` loading, empty, missing-image, breaking-news, long-body, and device-native behavior still need dedicated cases.
+- `open` Repeated generic Chinese titles are visible in the live feed. This is a content/aggregation observation, not evidence to merge cards automatically.
