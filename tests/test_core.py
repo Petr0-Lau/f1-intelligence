@@ -192,3 +192,21 @@ def test_story_matching_does_not_merge_roundup_titles():
         discovered_at="2026-08-26T00:00:00+00:00", fetched_at="2026-08-26T00:00:00+00:00",
     )
     assert classify(enrich(narrow, "SPECIALIST_MEDIA"), story)[0] in {"RELATED_STORY", "UNRELATED"}
+
+
+def test_matching_keeps_identical_roundup_titles_non_mutating():
+    story = {
+        "title_en": "Ferrari McLaren title fight questions - F1 Roundup",
+        "entities_json": '["ferrari", "mclaren"]',
+        "keywords_json": '["ferrari", "mclaren", "title", "fight", "questions"]',
+    }
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="10",
+        url="https://example.com/exact-roundup", canonical_url="https://example.com/exact-roundup",
+        title="Ferrari McLaren title fight questions - F1 Roundup",
+        content="Several independent topics are collected in one article.", author=None, language="en",
+        published_at="2026-08-26T00:00:00+00:00", discovered_at="2026-08-26T00:00:00+00:00",
+        fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    relationship, _ = classify(enrich(raw, "SPECIALIST_MEDIA"), story)
+    assert relationship == "RELATED_STORY"

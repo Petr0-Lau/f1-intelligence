@@ -219,3 +219,30 @@ def test_repeated_report_attaches_as_background_without_timeline(tmp_path):
     assert story["story_type"] == "STANDALONE"
     assert story["timeline_enabled"] == 0
     assert event_count == 0
+
+
+def test_exact_long_title_with_shared_entity_attaches_without_topic_marker(tmp_path):
+    connection = connect(tmp_path / "f1.db")
+    migrate(connection)
+    connection.row_factory = sqlite3.Row
+    for source_id in ("one", "two"):
+        connection.execute(
+            """INSERT INTO sources
+               (id, name, type, homepage, feed_url, language, country, tier, enabled)
+               VALUES (?, ?, 'rss', 'https://example.com', 'https://example.com/feed', 'en', 'US', 'SPECIALIST_MEDIA', 1)""",
+            (source_id, source_id),
+        )
+    title = "Liam Lawson names most challenging aspect of super-sub Red Bull appearance"
+    first = _raw("one", title, "lawson-one")
+    second = _raw("two", title, "lawson-two")
+    first_content = _insert_content(connection, first)
+    first_result = attach_content(connection, first_content, enrich(first, "SPECIALIST_MEDIA"), "SPECIALIST_MEDIA")
+    second_content = _insert_content(connection, second)
+    second_result = attach_content(connection, second_content, enrich(second, "SPECIALIST_MEDIA"), "SPECIALIST_MEDIA")
+    story = connection.execute("SELECT source_count, story_type FROM stories WHERE id=?", (first_result["story_id"],)).fetchone()
+    connection.close()
+
+    assert second_result["story_id"] == first_result["story_id"]
+    assert second_result["relationship"] == "BACKGROUND"
+    assert story["source_count"] == 2
+    assert story["story_type"] == "STANDALONE"

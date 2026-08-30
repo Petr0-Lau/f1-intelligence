@@ -62,6 +62,14 @@ def _is_broad_title(text: str) -> bool:
     return any(marker in lowered for marker in ("roundup", "round-up", "q&a", "q and a", "live blog"))
 
 
+def _same_specific_title(left: str, right: str) -> bool:
+    return (
+        left.strip().casefold() == right.strip().casefold()
+        and len(tokenize(left)) >= 5
+        and not _is_broad_title(left)
+    )
+
+
 def classify(enrichment: Enrichment, story: Any) -> tuple[str, float]:
     story_entities = set(_load(story["entities_json"]))
     story_keywords = set(_load(story["keywords_json"]))
@@ -78,6 +86,8 @@ def classify(enrichment: Enrichment, story: Any) -> tuple[str, float]:
     story_events = {topic for topic in story_topics if topic.startswith("event:")}
     incoming_events = {topic for topic in topics if topic.startswith("event:")}
     score = entity_overlap * 0.35 + title_overlap * 0.30 + term_overlap * 0.20 + min(len(topic_overlap), 2) * 0.075
+    if _same_specific_title(enrichment.title_en, story["title_en"]) and entity_overlap >= 0.20:
+        return "SAME_STORY", 1.0
     if not entity_overlap and not topic_overlap:
         return "UNRELATED", 0.0
     if _is_broad_title(enrichment.title_en) or _is_broad_title(story["title_en"]):
