@@ -1,0 +1,170 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+from fastapi.testclient import TestClient
+
+from backend.ai.heuristic import enrich
+from backend.ranking import story_score
+from backend.sources.base import RawContent
+from backend.ingestion import _content_id
+from backend.main import app
+from backend.sources.normalize import canonicalize_url, content_hash
+from backend.stories.engine import classify
+
+
+def test_local_expo_web_origins_can_read_the_api():
+    response = TestClient(app).options(
+        "/api/health",
+        headers={
+            "Origin": "http://localhost:18081",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:18081"
+
+
+def test_non_local_browser_origins_remain_blocked():
+    response = TestClient(app).options(
+        "/api/health",
+        headers={
+            "Origin": "https://untrusted.example",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert response.status_code == 400
+    assert "access-control-allow-origin" not in response.headers
+
+
+def test_canonicalize_removes_tracking_and_fragment():
+    assert canonicalize_url(
+        "HTTPS://Example.com:443/news/?utm_source=x&b=2&a=1#comments"
+    ) == "https://example.com/news?a=1&b=2"
+
+
+def test_heuristic_enrichment_is_structured_and_conservative():
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="1",
+        url="https://example.com/f1", canonical_url="https://example.com/f1",
+        title="Ferrari reportedly prepares a new front wing for Monza",
+        content="The team may test the upgrade during the Italian Grand Prix.",
+        author=None, language="en", published_at="2026-08-26T00:00:00+00:00",
+        discovered_at="2026-08-26T00:00:00+00:00", fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    result = enrich(raw, "SPECIALIST_MEDIA")
+    assert result.is_f1_relevant
+    assert result.category == "TECHNICAL"
+    assert result.claim.certainty == "POSSIBLE"
+    assert any(entity.normalized_name == "ferrari" for entity in result.entities)
+    assert result.provider_status == "heuristic"
+    assert "claims" not in result.title_zh
+
+
+def test_content_hash_changes_when_content_changes():
+    assert content_hash("same", "one") != content_hash("same", "two")
+
+
+def test_same_url_from_two_sources_keeps_two_content_ids():
+    first = RawContent("one", "One", "rss", None, "https://example.com/story", "https://example.com/story", "title", "body", None, "en", None, "now", "now", "now")
+    second = RawContent("two", "Two", "rss", None, "https://example.com/story", "https://example.com/story", "title", "body", None, "en", None, "now", "now", "now")
+    assert _content_id(first) != _content_id(second)
+
+
+def test_ranking_prefers_fresh_multi_source_story():
+    now = datetime(2026, 8, 26, tzinfo=timezone.utc)
+    fresh = {"importance_score": 0.5, "source_count": 3, "velocity": 2, "last_updated_at": now.isoformat()}
+    old = {"importance_score": 0.5, "source_count": 1, "velocity": 0, "last_updated_at": "2026-08-24T00:00:00+00:00"}
+    assert story_score(fresh, now) > story_score(old, now)
+
+
+def test_story_matching_does_not_merge_shared_team_into_different_event():
+    story = {
+        "title_en": "McLaren appealing Monaco GP result",
+        "entities_json": '["mclaren", "monaco"]',
+        "keywords_json": '["mclaren", "appealing", "monaco", "result"]',
+    }
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="2",
+        url="https://example.com/honda", canonical_url="https://example.com/honda",
+        title="Why Honda's F1 project looks different from its Red Bull years",
+        content="The engine project is entering a new phase.", author=None, language="en",
+        published_at="2026-08-26T00:00:00+00:00", discovered_at="2026-08-26T00:00:00+00:00",
+        fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    result = enrich(raw, "SPECIALIST_MEDIA")
+    relationship, confidence = classify(result, story)
+    assert relationship == "UNRELATED"
+    assert confidence == 0.0
+
+
+def test_story_matching_preserves_opposite_claims():
+    story = {
+        "title_en": "FIA confirms front wing flex tests at Monza",
+        "entities_json": '["fia", "monza"]',
+        "keywords_json": '["fia", "front", "wing", "tests", "monza", "event:italian-gp", "topic:technical"]',
+    }
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="3",
+        url="https://example.com/contradiction", canonical_url="https://example.com/contradiction",
+        title="FIA denies front wing flex tests at Monza", content="FIA denies front wing flex tests at Monza",
+        author=None, language="en", published_at="2026-08-26T00:00:00+00:00",
+        discovered_at="2026-08-26T00:00:00+00:00", fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    relationship, _ = classify(enrich(raw, "SPECIALIST_MEDIA"), story)
+    assert relationship == "CONTRADICTING_CLAIM"
+
+
+def test_viewpoint_negation_is_not_a_contradiction():
+    story = {
+        "title_en": "What Charles Leclerc did not understand about Ferrari strategy",
+        "entities_json": '["ferrari", "charles leclerc"]',
+        "keywords_json": '["charles", "leclerc", "ferrari", "strategy", "event:dutch-gp", "topic:strategy"]',
+    }
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="6",
+        url="https://example.com/confirmed", canonical_url="https://example.com/confirmed",
+        title="Pit-lane start for Dutch GP confirmed after rule breach", content="Dutch GP confirmed",
+        author=None, language="en", published_at="2026-08-26T00:00:00+00:00",
+        discovered_at="2026-08-26T00:00:00+00:00", fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    assert classify(enrich(raw, "SPECIALIST_MEDIA"), story)[0] != "CONTRADICTING_CLAIM"
+
+
+def test_fia_non_f1_feed_item_is_not_relevant():
+    raw = RawContent(
+        source_id="fia", source_name="FIA", source_type="rss", external_id="7",
+        url="https://example.com/rally", canonical_url="https://example.com/rally",
+        title="FIA World Rally Championship event preview",
+        content="Rally regulations and event information. The FIA Formula 1 World Championship is also mentioned in the footer.", author=None, language="en",
+        published_at="2026-08-26T00:00:00+00:00", discovered_at="2026-08-26T00:00:00+00:00",
+        fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    assert not enrich(raw, "OFFICIAL").is_f1_relevant
+
+
+def test_story_matching_does_not_merge_roundup_titles():
+    story = {
+        "title_en": "Ferrari team orders after the Dutch GP",
+        "entities_json": '["ferrari", "dutch grand prix"]',
+        "keywords_json": '["ferrari", "team", "orders", "event:dutch-gp", "topic:strategy"]',
+    }
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="4",
+        url="https://example.com/roundup", canonical_url="https://example.com/roundup",
+        title="Mercedes upgrades and Ferrari team orders - F1 Q&A",
+        content="A multi-topic roundup.", author=None, language="en",
+        published_at="2026-08-26T00:00:00+00:00", discovered_at="2026-08-26T00:00:00+00:00",
+        fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    relationship, _ = classify(enrich(raw, "SPECIALIST_MEDIA"), story)
+    assert relationship == "RELATED_STORY"
+
+    narrow = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="5",
+        url="https://example.com/narrow", canonical_url="https://example.com/narrow",
+        title="Hamilton: Ferrari pushing hard for car upgrades", content="Ferrari upgrades",
+        author=None, language="en", published_at="2026-08-26T00:00:00+00:00",
+        discovered_at="2026-08-26T00:00:00+00:00", fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    assert classify(enrich(narrow, "SPECIALIST_MEDIA"), story)[0] in {"RELATED_STORY", "UNRELATED"}
