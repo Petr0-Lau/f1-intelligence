@@ -63,3 +63,14 @@
 - **Change:** cards whose Chinese title ends in the two measured generic templates now label and show `title_en` as `原始标题`; every other card keeps the existing dek.
 - **Validation:** `verified` `npm run typecheck` passed. `verified` Browser QA against the real tunneled API passed on desktop and 390px: the source title appeared, the generic dek did not repeat, and a generic card still opened its Story detail. The only console warning is a stale Metro reconnect notice caused by restarting the local preview; no app error was observed.
 - **Ceiling / side effect:** this is an evidence-preserving reading aid, not Chinese headline generation. It leaves stored generic titles untouched and may show a foreign-language or social-post source headline. A bounded, budgeted live-provider benchmark is needed before changing title-generation policy.
+
+## 007 — Exact-title cross-source evidence attachment
+
+- **Decision:** ACCEPTED
+- **Problem:** the production database had 51 exact-title groups spanning two sources and two separate Stories (102 Content rows). One direct example was the same Liam Lawson / Red Bull report from RacingNews365 and GPToday.
+- **Evidence:** the old regression created two Stories for that exact title. A read-only production query found 43 of the 51 groups satisfy the intended guard: five or more effective title tokens, a shared extracted entity, and no broad-roundup marker.
+- **Hypothesis:** an exact, specific title plus shared entity is stronger evidence than the missing topic marker currently required by the matcher; it can attach future syndicated/reposted evidence without relaxing near-title matching.
+- **Change:** classify that narrow condition as `SAME_STORY` before generic topic logic. Keep `roundup`, `round-up`, `Q&A`, and live-blog titles non-mutating.
+- **Validation:** `verified` the new positive regression failed before the change and passed after; a matching exact-roundup regression stays `RELATED_STORY`; local suite passed 47 tests and compile passed. `verified` the deployed classifier returns `SAME_STORY` at confidence 1.0 for the real Liam Lawson pair. The 38/51 current-display replay result is a lower bound, not an historic merge claim.
+- **Side effect:** no historical records were merged or deleted. Future event coverage still requires a larger human-labelled multi-language clustering benchmark before altering fuzzy thresholds.
+- **Commit:** `87c6618 fix(dedupe): attach exact specific source titles`

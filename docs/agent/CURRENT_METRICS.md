@@ -36,6 +36,15 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 | Latest-card generic-title presentation benchmark | 45 / 50 generic cards; 45 had an existing source title | `verified` production API snapshot |
 | Generic-card repeated dek, after experiment 006 | observed → not present | `verified` desktop and 390px Browser QA against the real API |
 
+## Exact-title de-duplication baseline — iteration 007
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| Historical cross-source, exact-title groups split across Stories | 51 groups / 102 Content rows | `verified` read-only production query |
+| Groups eligible for the new exact-title guard | 43 / 51 | `verified` production replay of token, entity, and broad-title guards |
+| Current-display replay candidates returning `SAME_STORY` | 38 / 51 | `verified` lower bound; later Story display updates hide five original titles, so this is not a historic repair count |
+| Historical Story merges performed | 0 | `verified` no migration or production data update |
+
 ## Not yet measured
 
 - `unverified` 24-hour source success rate, latency, duplicate rate, and breaking-news latency.
