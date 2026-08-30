@@ -17,6 +17,7 @@
 - `verified` A confirmed Story display cannot be downgraded by a later unconfirmed update. Denials and contradictions still replace the display so they remain visible.
 - `verified` The Twikit List timeline endpoint returns upstream HTTP 404. The supported runtime path now reads authenticated List members and rotates one member timeline per poll.
 - `verified` After deployment, the Twikit primary path received 38 tweets, including 1 new tweet, with `fallback_count=0`.
+- `verified` The heuristic editorial path assigns each fact to one certainty-appropriate outline section and removes exact duplicate paragraphs before persisting a Story body.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule

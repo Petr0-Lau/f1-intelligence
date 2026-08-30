@@ -20,6 +20,8 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 | `/api/stories?section=today&limit=20` | 105.092 ms | `verified` single local-server sample |
 | Confirmed Story displays marked unconfirmed | 3 → 0 | `verified` before/after production integrity query |
 | Live client first screen | failed → rendered | `verified` desktop and 390px Web QA against real API |
+| Exact duplicate paragraphs in heuristic FULLTEXT bodies | 3,710 → 0 | `verified` production scan and post-cleanup query |
+| Heuristic body coverage | 1,930 FULLTEXT / 8 MIXED / 251 RSS_ONLY | `verified` current production database snapshot |
 
 ## Not yet measured
 

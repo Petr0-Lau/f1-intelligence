@@ -31,3 +31,14 @@
 - **Validation:** `verified` new regression failed before the change and passed after; local and server suites each passed 42 tests; migration `008` reduced mismatches from 3 to 0; live desktop/mobile UI showed the corrected official status.
 - **Side effect:** generic heuristic headlines and potential duplicate Story clusters remain separate pending a labeled benchmark.
 - **Commit:** `c37f4c3 fix(story): preserve confirmed display across updates`
+
+## 004 — Heuristic full-text paragraph de-duplication
+
+- **Decision:** ACCEPTED
+- **Problem:** heuristic FULLTEXT bodies repeated entire source-derived paragraphs, reducing readability without adding evidence.
+- **Evidence:** 1,926 of 1,930 heuristic FULLTEXT Stories contained 3,710 exact duplicate paragraphs. A read-only production reproduction showed the local outline writing the same fact in both fallback “known” and uncertainty sections, plus a redundant “why it matters” section.
+- **Hypothesis:** local outlines must place each fact in only its certainty-appropriate section; the shared body-writing boundary should drop exact duplicates defensively.
+- **Change:** remove the local outline's fact-repeating pseudo-analysis, omit an empty confirmed section, and preserve only the first exact cleaned paragraph while persisting a body.
+- **Validation:** `verified` 43 local tests and compile check passed; `verified` deployed-server suite passed (42 existing server tests); the same live Story regenerated from 2 duplicate paragraphs to 1; a backup-backed cleanup changed 1,926 bodies and reduced exact duplicates to 0; the live API returned one non-duplicate paragraph.
+- **Side effect:** the heuristic path now favors concise factual coverage over fabricated “why it matters” analysis. Live-model output is unchanged except for exact-persistence de-duplication.
+- **Commit:** `f9e1bb7 fix(editorial): remove repeated heuristic paragraphs`
