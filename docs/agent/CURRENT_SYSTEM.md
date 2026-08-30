@@ -1,0 +1,22 @@
+# F1 Intelligence — Current System
+
+## Scope and guardrails
+
+- `verified` The product is Story-first: source content is evidence and Story is the user-facing object.
+- `verified` RSS/official sources are preferred. X ingestion stays behind `backend/sources/` and produces internal `RawContent`.
+- `verified` The runtime uses FastAPI plus SQLite in one user-systemd process. No distributed queue, telemetry, account system, or automatic publishing is in scope.
+- `verified` Schema changes require numbered migrations and a matching update to `02 Architecture/DATA_MODEL.md`.
+- `verified` Uncertain Story matches stay separate; false merges are costlier than duplicates.
+
+## Runtime snapshot — 2026-08-31
+
+- `verified` The backend service is active on `127.0.0.1:8765`.
+- `verified` The scheduler runs source polling; the X source interval is 120 seconds.
+- `verified` AI is disabled in the running service, so current story bodies use the deterministic heuristic path.
+- `verified` The Twikit List timeline endpoint returns upstream HTTP 404. The supported runtime path now reads authenticated List members and rotates one member timeline per poll.
+- `verified` After deployment, the Twikit primary path received 38 tweets, including 1 new tweet, with `fallback_count=0`.
+- `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
+
+## Overnight operating rule
+
+Each heartbeat observes first, selects at most one high-value hypothesis, makes a reversible branch-local change only when a measurable baseline exists, tests it, and records keep/revert evidence. Level 3 operations and paid-model expansion require an entry in `NEEDS_USER_APPROVAL.md`.

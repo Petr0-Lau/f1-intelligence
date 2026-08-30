@@ -1,0 +1,26 @@
+# Current Metrics
+
+Captured from the running server on 2026-08-31. These are a baseline snapshot, not an SLO or a 24-hour rate.
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| Contents | 2,792 | `verified` database count |
+| Stories | 2,167 | `verified` database count |
+| Claims | 2,241 | `verified` database count |
+| Story-content links | 2,241 | `verified` database count |
+| Story-event links | 50 | `verified` database count |
+| Available full text | 2,499 | `verified` database count |
+| RSS-only / blocked / failed full text | 94 / 117 / 82 | `verified` database count |
+| Developing timelines | 19 | `verified` database count |
+| Duplicate story-content links | 0 | `verified` integrity query |
+| Orphan story/content links | 0 / 0 | `verified` integrity query |
+| RSS source health | 27 healthy, 1 HTTP 403, 1 timeout | `verified` one live snapshot |
+| X source health | 1 healthy, 47 disabled per-source entries | `verified` one live snapshot |
+| `/api/health` | 3.867 ms | `verified` single local-server sample |
+| `/api/stories?section=today&limit=20` | 105.092 ms | `verified` single local-server sample |
+
+## Not yet measured
+
+- `unverified` 24-hour source success rate, latency, duplicate rate, and breaking-news latency.
+- `unverified` AI quality, token use, and cost: the live AI path is currently disabled.
+- `unverified` browser and mobile rendering performance: no current visual run has been performed in this session.

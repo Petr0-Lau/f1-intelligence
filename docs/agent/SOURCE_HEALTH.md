@@ -1,0 +1,12 @@
+# Source Health
+
+## 2026-08-31 baseline
+
+- `verified` RSS: 27 healthy; 1 HTTP 403; 1 read timeout.
+- `verified` X registry: 1 healthy aggregate reader; 47 disabled account-level entries.
+- `verified` Twikit primary health: 38 received tweets, 1 new tweet, 37 duplicates, no Agent-Reach fallback after the compatibility deployment.
+- `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
+
+## Policy
+
+Use current observed success, latency, parse failure, duplication, and editorial value as evidence weights. Do not infer truth from a source score, auto-disable a source from a single failed request, or introduce unauthorized scraping paths.
