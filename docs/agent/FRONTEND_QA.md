@@ -8,5 +8,7 @@
 - `verified` Before the fix, the identical flow rendered `Failed to fetch`; the API was reachable but rejected the active localhost origin.
 - `verified` A later desktop and 390px live check rendered the home feed and Story detail without console errors. The temporary browser back action reached `about:blank`; direct navigation restored the app, so this is not evidence of an app crash.
 - `verified` Both viewports exposed repeated generic Chinese headlines despite different source titles. This is a headline-quality issue, not evidence to merge their Stories.
+- `verified` Iteration 006 rechecked the real API on desktop and 390px: cards matching the two measured generic title templates expose their existing `title_en` as `原始标题`, no longer repeat the generic Chinese dek, and still open their Story detail.
+- `verified` The only observed console warning was a Metro reconnect message left by restarting the local preview; no application error or framework overlay appeared.
 - `unverified` loading, empty, missing-image, breaking-news, long-body, and device-native behavior still need dedicated cases.
-- `open` Repeated generic Chinese titles are visible in the live feed. This is a content/aggregation observation, not evidence to merge cards automatically.
+- `open` Stored Chinese heuristic titles remain generic. The card-level source-title display is a safe reading aid, not a substitute for a bounded live-provider quality benchmark.
