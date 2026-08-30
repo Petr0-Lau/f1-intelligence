@@ -1,0 +1,334 @@
+from __future__ import annotations
+
+import re
+import unicodedata
+from datetime import datetime, timezone
+
+from backend.ai.schemas import Claim, Entity, Enrichment
+from backend.sources.base import RawContent
+from backend.sources.normalize import clean_text
+
+
+TEAM_ALIASES = {
+    "ferrari": ("Ferrari", "法拉利", "TEAM"),
+    "mclaren": ("McLaren", "迈凯伦", "TEAM"),
+    "mercedes": ("Mercedes", "梅赛德斯", "TEAM"),
+    "red bull": ("Red Bull", "红牛", "TEAM"),
+    "redbull": ("Red Bull", "红牛", "TEAM"),
+    "red bull racing": ("Red Bull", "红牛", "TEAM"),
+    "aston martin": ("Aston Martin", "阿斯顿·马丁", "TEAM"),
+    "alpine": ("Alpine", "阿尔派", "TEAM"),
+    "williams": ("Williams", "威廉姆斯", "TEAM"),
+    "sauber": ("Sauber", "索伯", "TEAM"),
+    "kick sauber": ("Sauber", "索伯", "TEAM"),
+    "racing bulls": ("Racing Bulls", "红牛二队", "TEAM"),
+    "rb f1": ("Racing Bulls", "红牛二队", "TEAM"),
+    "audi": ("Audi", "奥迪", "TEAM"),
+    "haas": ("Haas", "哈斯", "TEAM"),
+    "cadillac": ("Cadillac", "凯迪拉克", "TEAM"),
+    "honda": ("Honda", "本田", "TEAM"),
+}
+
+DRIVER_ALIASES = {
+    "max verstappen": ("Max Verstappen", "马克斯·维斯塔潘"),
+    "verstappen": ("Max Verstappen", "马克斯·维斯塔潘"),
+    "lewis hamilton": ("Lewis Hamilton", "刘易斯·汉密尔顿"),
+    "hamilton": ("Lewis Hamilton", "刘易斯·汉密尔顿"),
+    "charles leclerc": ("Charles Leclerc", "查尔斯·勒克莱尔"),
+    "leclerc": ("Charles Leclerc", "查尔斯·勒克莱尔"),
+    "lando norris": ("Lando Norris", "兰多·诺里斯"),
+    "norris": ("Lando Norris", "兰多·诺里斯"),
+    "oscar piastri": ("Oscar Piastri", "奥斯卡·皮亚斯特里"),
+    "piastri": ("Oscar Piastri", "奥斯卡·皮亚斯特里"),
+    "george russell": ("George Russell", "乔治·拉塞尔"),
+    "russell": ("George Russell", "乔治·拉塞尔"),
+    "fernando alonso": ("Fernando Alonso", "费尔南多·阿隆索"),
+    "alonso": ("Fernando Alonso", "费尔南多·阿隆索"),
+    "carlos sainz": ("Carlos Sainz", "卡洛斯·塞恩斯"),
+    "sainz": ("Carlos Sainz", "卡洛斯·塞恩斯"),
+    "yuki tsunoda": ("Yuki Tsunoda", "角田裕毅"),
+    "tsunoda": ("Yuki Tsunoda", "角田裕毅"),
+    "franco colapinto": ("Franco Colapinto", "弗朗哥·科拉平托"),
+    "colapinto": ("Franco Colapinto", "弗朗哥·科拉平托"),
+    "kimi antonelli": ("Kimi Antonelli", "基米·安东内利"),
+    "antonelli": ("Kimi Antonelli", "基米·安东内利"),
+    "pierre gasly": ("Pierre Gasly", "皮埃尔·加斯利"),
+    "gasly": ("Pierre Gasly", "皮埃尔·加斯利"),
+    "nico hulkenberg": ("Nico Hulkenberg", "尼科·霍肯伯格"),
+    "hulkenberg": ("Nico Hulkenberg", "尼科·霍肯伯格"),
+    "gabriel bortoleto": ("Gabriel Bortoleto", "加布里埃尔·博托莱托"),
+    "bortoleto": ("Gabriel Bortoleto", "加布里埃尔·博托莱托"),
+    "isack hadjar": ("Isack Hadjar", "伊萨克·哈贾尔"),
+    "hadjar": ("Isack Hadjar", "伊萨克·哈贾尔"),
+    "alex brundle": ("Alex Brundle", "亚历克斯·布伦德尔"),
+    "edd straw": ("Edd Straw", "埃德·斯特劳"),
+    "james vowles": ("James Vowles", "詹姆斯·沃尔斯"),
+    "vowles": ("James Vowles", "詹姆斯·沃尔斯"),
+    "marcin budkowski": ("Marcin Budkowski", "马尔钦·布德科夫斯基"),
+    "budkowski": ("Marcin Budkowski", "马尔钦·布德科夫斯基"),
+    "lowdon": ("Graeme Lowdon", "格雷姆·洛登"),
+    "vasseur": ("Frédéric Vasseur", "弗雷德里克·瓦瑟尔"),
+}
+
+CIRCUIT_ALIASES = {
+    "monza": ("Monza", "蒙扎", "CIRCUIT"),
+    "italian grand prix": ("Italian Grand Prix", "意大利大奖赛", "GRAND_PRIX"),
+    "italian gp": ("Italian Grand Prix", "意大利大奖赛", "GRAND_PRIX"),
+    "monaco": ("Monaco", "摩纳哥", "CIRCUIT"),
+    "monaco grand prix": ("Monaco", "摩纳哥", "CIRCUIT"),
+    "monaco gp": ("Monaco", "摩纳哥", "CIRCUIT"),
+    "dutch grand prix": ("Dutch Grand Prix", "荷兰大奖赛", "GRAND_PRIX"),
+    "dutch gp": ("Dutch Grand Prix", "荷兰大奖赛", "GRAND_PRIX"),
+    "spa": ("Spa-Francorchamps", "斯帕-弗朗科尔尚", "CIRCUIT"),
+    "silverstone": ("Silverstone", "银石", "CIRCUIT"),
+    "zandvoort": ("Zandvoort", "赞德沃特", "CIRCUIT"),
+}
+
+F1_TERMS = {
+    "formula 1",
+    "formula one",
+    "f1",
+    "grand prix",
+    "fia",
+    "pit stop",
+    "qualifying",
+    "pole position",
+    "race weekend",
+    *TEAM_ALIASES,
+    *DRIVER_ALIASES,
+    *CIRCUIT_ALIASES,
+}
+
+STOPWORDS = {
+    "the", "and", "for", "with", "from", "that", "this", "after", "before", "into", "over",
+    "will", "could", "would", "have", "has", "are", "was", "were", "says", "said", "about",
+    "their", "they", "team", "race", "more", "than", "how", "why", "what", "when", "where",
+}
+
+NON_F1_SERIES = (
+    "indycar", "indy nxt", "nascar", "motogp", "moto gp", "formula e", "formula-e",
+    "etrc", "world endurance", "wec", "rally", "rallying", "wrc",
+)
+
+TRANSLATIONS = {
+    "reportedly": "据报道",
+    "confirmed": "已确认",
+    "confirmation": "确认",
+    "set to": "准备",
+    "expected to": "预计将",
+    "may": "可能",
+    "could": "或将",
+    "will": "将",
+    "upgrade": "升级",
+    "upgrades": "升级",
+    "suspension": "悬挂",
+    "front wing": "前翼",
+    "floor": "地板",
+    "penalty": "处罚",
+    "contract": "合同",
+    "signing": "签约",
+    "leaves": "离开",
+    "return": "回归",
+    "race": "比赛",
+    "qualifying": "排位赛",
+    "reveals": "透露",
+    "reveal": "透露",
+}
+
+EVENT_NAMES = {
+    "dutch grand prix": "荷兰大奖赛",
+    "dutch gp": "荷兰大奖赛",
+    "monaco grand prix": "摩纳哥大奖赛",
+    "monaco gp": "摩纳哥大奖赛",
+    "italian grand prix": "意大利大奖赛",
+    "italian gp": "意大利大奖赛",
+}
+
+MATCH_TOPIC_PATTERNS = {
+    "event:dutch-gp": ("dutch grand prix", "dutch gp", "zandvoort"),
+    "event:monaco-gp": ("monaco grand prix", "monaco gp", "monaco"),
+    "event:italian-gp": ("italian grand prix", "italian gp", "monza"),
+    "event:hungarian-gp": ("hungarian grand prix", "hungarian gp", "hungary gp", "hungary"),
+    "event:spanish-gp": ("spanish grand prix", "spanish gp", "madring"),
+    "event:british-gp": ("british grand prix", "british gp", "silverstone"),
+    "event:belgian-gp": ("belgian grand prix", "belgian gp", "spa-francorchamps"),
+    "event:austrian-gp": ("austrian grand prix", "austrian gp", "spielberg"),
+    "event:canadian-gp": ("canadian grand prix", "canadian gp", "montreal"),
+    "event:miami-gp": ("miami grand prix", "miami gp"),
+    "topic:drive-to-survive": ("drive to survive", "netflix"),
+    "topic:radio": ("radio", "outburst", "outbursts", "fury", "exchange"),
+    "topic:steward-abuse": ("abuse", "steward", "legal option", "legal options"),
+    "topic:grid-penalty": ("grid penalty", "grid", "penalty"),
+    "topic:crash": ("crash", "crashes", "crashed", "shunt", "accident"),
+    "topic:kart-race": ("kart", "world-record"),
+    "topic:team-boss": ("team boss", "replace", "replaces", "replaced"),
+    "topic:technical": ("upgrade", "upgrades", "suspension", "front wing", "floor", "aero"),
+    "topic:strategy": ("strategy", "strategies", "pit", "pit orders", "team order", "orders"),
+    "topic:contract": ("contract", "renew", "signing"),
+    "topic:performance": ("fastest car", "fight for the championship", "horrible to drive"),
+    "topic:championship": ("championship", "title"),
+    "topic:team-strategy": ("guinea pig", "team order", "orders"),
+    "topic:appeal": ("appeal", "controversy", "fairness", "integrity"),
+    "topic:qualifying": ("qualifying", "pole"),
+    "topic:practice": ("practice", "free practice", "fp1", "fp2", "fp3"),
+    "topic:sprint": ("sprint",),
+    "topic:race-result": ("victory", "wins", "race result", "podium", "finishes"),
+}
+
+
+def match_topics(text: str) -> set[str]:
+    lowered = text.casefold()
+    return {
+        topic
+        for topic, patterns in MATCH_TOPIC_PATTERNS.items()
+        if any(pattern in lowered for pattern in patterns)
+    }
+
+
+def normalize_name(value: str) -> str:
+    return " ".join(unicodedata.normalize("NFKD", value).casefold().split())
+
+
+def tokenize(value: str) -> set[str]:
+    return {
+        token
+        for token in re.findall(r"[a-zA-Z][a-zA-Z0-9'-]{2,}", value.casefold())
+        if token not in STOPWORDS
+    }
+
+
+def _contains_term(text: str, term: str) -> bool:
+    return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text) is not None
+
+
+def _find_entities(text: str) -> list[Entity]:
+    lowered = text.casefold()
+    found: dict[tuple[str, str], Entity] = {}
+    for alias, (name, _, kind) in {**TEAM_ALIASES, **CIRCUIT_ALIASES}.items():
+        if alias in lowered:
+            found[(normalize_name(name), kind)] = Entity(
+                name=name, normalized_name=normalize_name(name), type=kind
+            )
+    for alias, (name, _) in DRIVER_ALIASES.items():
+        if re.search(rf"\b{re.escape(alias)}\b", lowered):
+            found[(normalize_name(name), "DRIVER")] = Entity(
+                name=name, normalized_name=normalize_name(name), type="DRIVER"
+            )
+    if "fia" in lowered:
+        found[("fia", "REGULATION")] = Entity(
+            name="FIA", normalized_name="fia", type="REGULATION"
+        )
+    return list(found.values())
+
+
+def _certainty(text: str, official: bool) -> tuple[str, str]:
+    lowered = text.casefold()
+    if official or re.search(r"\b(confirmed|official|announced)\b", lowered):
+        return "CONFIRMED", "CONFIRMED"
+    if re.search(r"\b(may|could|possible|reportedly|expected|rumou?r)\b", lowered):
+        return "POSSIBLE", "UNCONFIRMED"
+    return "REPORTED", "UNCONFIRMED"
+
+
+def _category(text: str) -> str:
+    lowered = text.casefold()
+    if any(word in lowered for word in ("upgrade", "suspension", "floor", "wing", "aero", "technical")):
+        return "TECHNICAL"
+    if "fia" in lowered or any(word in lowered for word in ("regulation", "rule change", "penalty")):
+        return "FIA"
+    if any(word in lowered for word in ("qualifying", "grand prix", "race weekend", "pole")):
+        return "RACE_WEEKEND"
+    if any(alias in lowered for alias in DRIVER_ALIASES):
+        return "DRIVER"
+    if any(alias in lowered for alias in TEAM_ALIASES):
+        return "TEAM"
+    return "BREAKING"
+
+
+def _translate_title(title: str, entities: list[Entity]) -> str:
+    lowered = title.casefold()
+    driver = next((DRIVER_ALIASES[alias][1] for alias in DRIVER_ALIASES if re.search(rf"\b{re.escape(alias)}\b", lowered)), None)
+    team = next((TEAM_ALIASES[alias][1] for alias in TEAM_ALIASES if alias in lowered), None)
+    event = next((chinese for alias, chinese in EVENT_NAMES.items() if alias in lowered), None)
+    subject = driver or team or event or "F1"
+    if "drive to survive" in lowered:
+        season = re.search(r"season\s+(\d+)", lowered)
+        season_text = f"第{season.group(1)}季" if season else "新一季"
+        return f"F1纪录片《Drive to Survive》{season_text}或将聚焦哪些故事"
+    if "radio" in lowered or "team order" in lowered:
+        return f"{subject}回应{event or '大奖赛'}无线电或车队指令争议"
+    if "abuse" in lowered and "steward" in lowered:
+        return f"FIA回应{subject}处罚引发的网络攻击"
+    if "kart" in lowered:
+        return f"{subject}将参加卡丁车特别赛事"
+    if "grid" in lowered and "penalty" in lowered:
+        return f"{subject}确认{event or '大奖赛'}发车位处罚"
+    if "appeal" in lowered:
+        return f"{subject}就{event or '大奖赛'}结果提出上诉"
+    if "strategy" in lowered or "pit" in lowered:
+        return f"{subject}回应{event or '大奖赛'}策略决定"
+    if "penalty" in lowered or "sanction" in lowered:
+        return f"{subject}相关处罚争议升级"
+    if "contract" in lowered or "renew" in lowered or "signing" in lowered:
+        return f"{subject}合同谈判出现新进展"
+    if "upgrade" in lowered or "suspension" in lowered or "front wing" in lowered or "floor" in lowered:
+        return f"{subject}准备带来赛车技术升级"
+    if "qualifying" in lowered or "pole" in lowered:
+        return f"{event or '大奖赛'}排位赛出现新进展"
+    if "crash" in lowered:
+        return f"{subject}在{event or '大奖赛'}发生事故"
+    if any(word in lowered for word in ("wins", "victory", "podium", "pole")):
+        return f"{subject}在{event or '大奖赛'}取得新进展"
+    if any(word in lowered for word in ("explains", "reveals", "warns", "claims", "says")):
+        return f"{subject}就{event or 'F1相关议题'}作出回应"
+    return f"{subject}相关报道出现新进展"
+
+
+def enrich(raw: RawContent, source_tier: str) -> Enrichment:
+    text = clean_text(f"{raw.title}. {raw.content}")
+    lowered = text.casefold()
+    relevance = sum(1 for term in F1_TERMS if term != "fia" and _contains_term(lowered, term))
+    # ponytail: title-only match features avoid ingesting every entity/event
+    # from a publisher's long RSS excerpt; use a claim-aware extractor when
+    # title recall becomes the measured bottleneck.
+    match_text = clean_text(raw.title)
+    topics = match_topics(match_text)
+    entities = _find_entities(match_text)
+    meaningful_entities = [entity for entity in entities if entity.normalized_name != "fia"]
+    title_lower = match_text.casefold()
+    explicit_non_f1 = any(_contains_term(title_lower, term) for term in NON_F1_SERIES)
+    title_f1_anchor = any(_contains_term(title_lower, term) for term in ("formula 1", "formula one", "f1", "grand prix"))
+    relevant = (relevance > 0 or bool(meaningful_entities)) and not (
+        explicit_non_f1 and not title_f1_anchor and not meaningful_entities
+    )
+    certainty, confirmation = _certainty(raw.title, source_tier == "OFFICIAL")
+    title_zh = _translate_title(raw.title, entities)
+    if certainty == "POSSIBLE" and not title_zh.startswith("据报道"):
+        title_zh = f"据报道：{title_zh}"
+    summary_en = clean_text(raw.content)[:360] or raw.title
+    summary_zh = (
+        f"{title_zh}。当前状态为{'已确认' if confirmation == 'CONFIRMED' else '尚未获官方确认'}，"
+        "仍需结合更多来源观察。"
+    )
+    claim_text = summary_en.split(". ", 1)[0]
+    subject = entities[0].name if entities else "F1 paddock"
+    return Enrichment(
+        generated_at=datetime.now(timezone.utc),
+        provider_status="heuristic",
+        is_f1_relevant=relevant,
+        category=_category(match_text),
+        title_en=raw.title,
+        title_zh=title_zh,
+        summary_en=summary_en,
+        summary_zh=summary_zh,
+        keywords=sorted(set(tokenize(match_text)) | topics),
+        entities=entities,
+        claim=Claim(
+            text=claim_text,
+            subject=subject,
+            action=claim_text,
+            event=next((entity.name for entity in entities if entity.type in {"CIRCUIT", "GRAND_PRIX"}), None),
+            certainty=certainty,
+            confirmation=confirmation,
+        ),
+    )

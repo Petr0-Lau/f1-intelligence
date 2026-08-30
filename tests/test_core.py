@@ -143,6 +143,30 @@ def test_fia_non_f1_feed_item_is_not_relevant():
     assert not enrich(raw, "OFFICIAL").is_f1_relevant
 
 
+def test_non_f1_series_item_is_not_relevant_without_an_f1_title_anchor():
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="8",
+        url="https://example.com/motogp", canonical_url="https://example.com/motogp",
+        title="MotoGP: Márquez wins Aragon sprint",
+        content="MotoGP race coverage; the site's footer also links to Formula 1 coverage.",
+        author=None, language="en", published_at="2026-08-26T00:00:00+00:00",
+        discovered_at="2026-08-26T00:00:00+00:00", fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    assert not enrich(raw, "SPECIALIST_MEDIA").is_f1_relevant
+
+
+def test_f1_crossover_with_non_f1_series_remains_relevant():
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="9",
+        url="https://example.com/hadjar", canonical_url="https://example.com/hadjar",
+        title="Isack Hadjar turned to MotoGP legend over injury advice",
+        content="The F1 driver's injury recovery is discussed.",
+        author=None, language="en", published_at="2026-08-26T00:00:00+00:00",
+        discovered_at="2026-08-26T00:00:00+00:00", fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    assert enrich(raw, "SPECIALIST_MEDIA").is_f1_relevant
+
+
 def test_story_matching_does_not_merge_roundup_titles():
     story = {
         "title_en": "Ferrari team orders after the Dutch GP",
