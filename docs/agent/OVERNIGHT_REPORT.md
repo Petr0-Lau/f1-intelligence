@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 5
-- Accepted: 5
+- Iterations: 6
+- Accepted: 6
 - Rejected: 0
 - Production incidents: no API outage observed; one local Web CORS failure was found and fixed (`unverified` over a longer window)
 
 ## Morning Brief
 
-昨晚保留了 5 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取。3 条历史确认不一致和 1,926 条重复正文已修复；服务器测试通过。标题质量仍需先用真实标注样本评估，不能直接改写历史标题或提高合并阈值。
+昨晚保留了 6 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取，以及泛化标题卡片不再重复空泛导语。3 条历史确认不一致和 1,926 条重复正文已修复；服务器测试通过。标题的中文生成质量仍需受预算约束的真实样本评估，不能直接改写历史标题或提高合并阈值。
 
 ## System Health
 
@@ -19,7 +19,8 @@
 - `verified` 3 条“已确认 Claim / 未确认展示”不一致已降至 0，官方来源 Story 状态已恢复。
 - `verified` 启发式 FULLTEXT 正文的 3,710 个完全重复段落已降至 0；同一真实 Story 的再生成从 2 段重复文本降至 1 段。
 - `verified` 生产回放发现旧相关性规则会接受 29 条纯非 F1 系列内容；新规则在不误伤 Hadjar 跨系列 F1 报道的前提下拒绝它们。
-- `verified` 桌面与 390px Web 视图使用真实数据通过首屏和 Story 详情交互检查，未见控制台错误。
+- `verified` 桌面与 390px Web 视图使用真实数据通过首屏和 Story 详情交互检查，未见应用控制台错误；本地预览重启留下一个 Metro 断连告警。
+- `verified` 最新 50 条卡片有 45 条使用泛化标题；这些卡片现展示已有的原始来源标题，而不是重复同一条中文模板导语。桌面和 390px Web 检查通过。
 - `unverified` AI quality, model cost, full-list X freshness, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -44,10 +45,14 @@ The deterministic writer was re-stating the same fact in multiple outline sectio
 
 Multi-series publishers were supplying pure MotoGP, IndyCar, NASCAR, Formula E, and ETRC coverage. The relevance boundary now rejects an explicit non-F1 series unless the title itself supplies F1 evidence or a recognized F1 entity. The deployment applies to future intake only; it preserves historical evidence for review.
 
+### Generic-title card readability
+
+AI rewriting is disabled, so deterministic templates collapse many multilingual titles into the same Chinese headline and then repeat it in the dek. The card now keeps that existing title but uses the already available source headline under `原始标题`. This makes cards distinguishable without asserting an unverified Chinese translation. It is a UI mitigation, not completion of headline generation quality.
+
 ## Rejected experiments
 
 None.
 
 ## Needs user decision
 
-None at this time.
+Set a bounded daily AI budget, per-task token limit, and retry limit if live Chinese headline-quality experiments should proceed. Until then, no paid provider calls will be made.

@@ -33,6 +33,8 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 | Generic heuristic titles | 1,820 / 2,190 (83.1%) | `verified` production title query |
 | Distinct Chinese Story titles | 168 | `verified` production title query |
 | New-content relevance replay | 29 of 2,264 previously accepted items rejected | `verified` read-only production-database replay of the new rule |
+| Latest-card generic-title presentation benchmark | 45 / 50 generic cards; 45 had an existing source title | `verified` production API snapshot |
+| Generic-card repeated dek, after experiment 006 | observed → not present | `verified` desktop and 390px Browser QA against the real API |
 
 ## Not yet measured
 

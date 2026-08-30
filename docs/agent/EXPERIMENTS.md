@@ -53,3 +53,13 @@
 - **Validation:** `verified` three boundary regressions, 45 local tests, and local compile passed; `verified` deployed-server suite passed (42 existing server tests); production-service checks reject a pure MotoGP item and retain Hadjar's crossover report.
 - **Side effect:** this applies only to future intake. Existing Story evidence is retained rather than destructively removed; monitor new-content rejection samples for false negatives.
 - **Commit:** `5c1a84d fix(relevance): reject non-F1 series coverage`
+
+## 006 — Generic-title source evidence on Story cards
+
+- **Decision:** ACCEPTED
+- **Problem:** the production API's latest 50 cards included 45 generic heuristic Chinese titles, each followed by a dek repeating the same template; the broader snapshot had 1,820 generic titles among 2,190 Stories.
+- **Evidence:** the real-source presentation benchmark records the API sample and the client DOM/screenshot. The stored `title_en` was non-empty for every sampled generic card, but titles span English, Portuguese, and X copy.
+- **Hypothesis:** replacing only the repeated dek with the already-returned source headline makes generic cards distinguishable without inventing a multilingual Chinese translation.
+- **Change:** cards whose Chinese title ends in the two measured generic templates now label and show `title_en` as `原始标题`; every other card keeps the existing dek.
+- **Validation:** `verified` `npm run typecheck` passed. `verified` Browser QA against the real tunneled API passed on desktop and 390px: the source title appeared, the generic dek did not repeat, and a generic card still opened its Story detail. The only console warning is a stale Metro reconnect notice caused by restarting the local preview; no app error was observed.
+- **Ceiling / side effect:** this is an evidence-preserving reading aid, not Chinese headline generation. It leaves stored generic titles untouched and may show a foreign-language or social-post source headline. A bounded, budgeted live-provider benchmark is needed before changing title-generation policy.
