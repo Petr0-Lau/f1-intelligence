@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from backend.config import ai_settings
 from backend.db.core import init_db
 from backend.ai.heuristic import is_explicit_non_f1_only
-from backend.editorial import build_story_editorial_draft, latest_editorial_draft
+from backend.editorial import body_for_display, build_story_editorial_draft, latest_editorial_draft
 from backend.ingestion import ingest_all, seed_sources
 from backend.model_test import (
     DEFAULT_ANALYSIS_INSTRUCTION,
@@ -38,6 +38,7 @@ def _row_dict(row):
 
 def _story_payload(connection, row):
     payload = dict(row)
+    payload["body_zh"] = body_for_display(payload)
     payload["score"] = story_score(payload)
     payload["keywords"] = json.loads(payload.pop("keywords_json") or "[]")
     payload["entities"] = json.loads(payload.pop("entities_json") or "[]")

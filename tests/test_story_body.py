@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from backend.ai.heuristic import enrich
 from backend.db.core import connect, migrate
+from backend.editorial import body_for_display
 from backend.ingestion import _insert_content
 from backend.sources.article import FullTextResult, _ArticleParser
 from backend.sources.base import RawContent, SourceConfig, iso
@@ -63,11 +64,34 @@ def test_standalone_story_gets_body_without_timeline(monkeypatch, tmp_path):
     assert story["story_type"] == "STANDALONE"
     assert story["timeline_enabled"] == 0
     assert story["body_zh"]
-    assert "第一段" in story["body_zh"] or "First paragraph" in story["body_zh"]
+    assert "First paragraph" not in story["body_zh"]
+    assert "当前使用本地回退表达" in story["body_zh"]
     assert story["body_zh"] != story["summary_zh"]
     assert story["body_coverage"] == "FULLTEXT"
     assert events == 0
     assert content["content_fulltext_status"] == "AVAILABLE"
+
+
+def test_body_display_hides_source_language_heuristic_body():
+    story = {
+        "body_zh": "多来源信息将Ferrari与这一议题联系起来，目前较有把握的表述是：Lewis Hamilton reports a change.",
+        "summary_zh": "刘易斯·汉密尔顿相关报道出现新进展。",
+        "body_provider_status": "heuristic",
+        "body_coverage": "FULLTEXT",
+    }
+    displayed = body_for_display(story)
+    assert "Lewis Hamilton" not in displayed
+    assert "当前使用本地回退表达" in displayed
+
+
+def test_body_display_keeps_live_body():
+    story = {
+        "body_zh": "A live provider draft may contain English names.",
+        "summary_zh": "F1相关报道出现新进展。",
+        "body_provider_status": "live",
+        "body_coverage": "FULLTEXT",
+    }
+    assert body_for_display(story) == story["body_zh"]
 
 
 def test_ingestion_defers_x_sources_per_batch(monkeypatch, tmp_path):

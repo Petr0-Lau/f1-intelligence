@@ -85,6 +85,21 @@ def _draft_body(result: EditorialPipelineResult) -> str:
     return "\n\n".join(paragraphs)
 
 
+def _ascii_letter_ratio(value: str) -> float:
+    letters = [character for character in value if character.isalpha()]
+    return sum(character.isascii() for character in letters) / max(1, len(letters))
+
+
+def _needs_conservative_body(body: str, provider_status: str, coverage: str) -> bool:
+    # ponytail: conservative 0.50 ceiling catches source-language heuristic
+    # prose; lower thresholds need a labelled multilingual body sample.
+    return (
+        provider_status != "live"
+        and coverage == "FULLTEXT"
+        and _ascii_letter_ratio(body) >= 0.50
+    )
+
+
 def _limited_body(story: sqlite3.Row, rows: list[sqlite3.Row], coverage: str) -> str:
     summary = clean_text(story["summary_zh"]) or "当前暂无足够的结构化事实。"
     names = "、".join(dict.fromkeys(row["source_name"] for row in rows))
@@ -97,6 +112,16 @@ def _limited_body(story: sqlite3.Row, rows: list[sqlite3.Row], coverage: str) ->
     return f"{summary}\n\n{note} 来源：{names or '未标明'}。"
 
 
+def body_for_display(story: Any, rows: list[Any] | None = None) -> str:
+    """Return a safe user-facing body without exposing heuristic source prose."""
+    body = clean_text(story.get("body_zh", "") if isinstance(story, dict) else story["body_zh"])
+    provider_status = story.get("body_provider_status", "") if isinstance(story, dict) else story["body_provider_status"]
+    coverage = story.get("body_coverage", "RSS_ONLY") if isinstance(story, dict) else story["body_coverage"]
+    if _needs_conservative_body(body, provider_status, coverage):
+        return _limited_body(story, rows or [], coverage)
+    return body
+
+
 def _persist_story_body(
     connection: sqlite3.Connection,
     story: sqlite3.Row,
@@ -106,6 +131,8 @@ def _persist_story_body(
     provider_status = _provider_status(result)
     coverage = _body_coverage(rows)
     body = _draft_body(result) if provider_status == "live" or coverage == "FULLTEXT" else ""
+    if _needs_conservative_body(body, provider_status, coverage):
+        body = ""
     if not body:
         body = _limited_body(story, rows, coverage)
     use_generated_heading = provider_status == "live" and clean_text(result.draft.title)
