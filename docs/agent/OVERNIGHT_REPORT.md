@@ -22,7 +22,7 @@
 - `verified` 桌面与 390px Web 视图使用真实数据通过首屏和 Story 详情交互检查，未见应用控制台错误；本地预览重启留下一个 Metro 断连告警。
 - `verified` 最新 50 条卡片有 45 条使用泛化标题；这些卡片现展示已有的原始来源标题，而不是重复同一条中文模板导语。桌面和 390px Web 检查通过。
 - `verified` 生产库发现 51 组完全相同的跨来源标题被历史拆分为不同 Story；新匹配器对其中满足保守护栏的未来证据会返回 `SAME_STORY`。历史库未改动。
-- `verified` 生产服务已暴露 List 轮转监测：最新快照为 80 个成员、2/80 已读、0 次完整轮转、未读成员最老等待 318 秒，主 Twikit 健康且无回退；38 条推文均为已知重复。
+- `verified` 生产服务已暴露 List 轮转监测：最新快照为 80 个成员、3/80 已读、0 次完整轮转、未读成员最老等待 519 秒，主 Twikit 健康且无回退；52 条推文均为已知重复。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept

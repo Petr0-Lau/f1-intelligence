@@ -52,10 +52,10 @@ Latest source-health observation: `verified` 29 enabled RSS sources include 27 h
 | Metric | Value | Evidence |
 | --- | ---: | --- |
 | List members observed | 80 | `verified` first live `/api/health` snapshot after deployment at 2026-08-31T01:15:52Z |
-| Members read in current rotation | 2 / 80 | `verified` latest live snapshot at 2026-08-31T01:20:19Z; two member timeline reads succeeded |
+| Members read in current rotation | 3 / 80 | `verified` latest live snapshot at 2026-08-31T01:22:28Z; three member timeline reads succeeded |
 | Completed full rotations | 0 | `verified` same snapshot; full-list freshness remains unmeasured |
-| Oldest unread-member age | 318 seconds | `verified` conservative rotation-start age in the same snapshot |
-| Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds, `poll_latency_ms=2063`, and `fallback_count=0` |
+| Oldest unread-member age | 519 seconds | `verified` conservative rotation-start age in the same snapshot |
+| Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds, `poll_latency_ms=2830`, and `fallback_count=0` |
 
 ## Not yet measured
 
