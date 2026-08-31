@@ -242,7 +242,7 @@ def _find_entities(text: str) -> list[Entity]:
     lowered = text.casefold()
     found: dict[tuple[str, str], Entity] = {}
     for alias, (name, _, kind) in {**TEAM_ALIASES, **CIRCUIT_ALIASES}.items():
-        if alias in lowered:
+        if (alias in lowered if not alias.isascii() else _contains_term(lowered, alias)):
             found[(normalize_name(name), kind)] = Entity(
                 name=name, normalized_name=normalize_name(name), type=kind
             )

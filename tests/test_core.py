@@ -90,6 +90,19 @@ def test_observed_japanese_headlines_keep_entities_and_specific_signals():
     assert technical.title_zh == "法拉利计划在意大利大奖赛投入技术升级"
 
 
+def test_circuit_alias_does_not_match_inside_spanish():
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="spanish-gp",
+        url="https://example.com/spanish-gp", canonical_url="https://example.com/spanish-gp",
+        title="La F1 llega al Gran Premio de España en el circuito de Madring",
+        content="F1 report.", author=None, language="es", published_at="2026-08-31T00:00:00+00:00",
+        discovered_at="2026-08-31T00:00:00+00:00", fetched_at="2026-08-31T00:00:00+00:00",
+    )
+    result = enrich(raw, "SPECIALIST_MEDIA")
+    assert result.is_f1_relevant
+    assert not any(entity.normalized_name == "spa-francorchamps" for entity in result.entities)
+
+
 def test_content_hash_changes_when_content_changes():
     assert content_hash("same", "one") != content_hash("same", "two")
 
