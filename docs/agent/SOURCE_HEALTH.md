@@ -44,6 +44,9 @@
 - `verified` Post-round recheck at 2026-08-31T05:56Z found 30 enabled sources and 28 healthy; ESPN remained an empty-feed error and TheJudge13 reported HTTP 429. Twikit was still healthy primary (384 observed, 2 new, 382 duplicates, zero fallback) with four direct List reads and 96 items in the last read.
 - `inferred` TheJudge13 429 is a transient source-health signal, not enough evidence for a cadence change; observe a longer window before modifying it.
 
+- `verified` Iteration 026 changed no source adapter or cadence. After deployment, the remote service continued ingesting with Twikit as the primary; the measured duplicate pair came from existing RSS/X evidence and the new classifier added no source request. A later source snapshot still showed ESPN HTTP 403 and TheJudge13 HTTP 429; both remain enabled/observed rather than changed in this round.
+- `unverified` Iteration 026 does not establish source recovery, complete private-List freshness, or daily reliability/latency/duplication rates.
+
 ## Policy
 
 Use current observed success, latency, parse failure, duplication, and editorial value as evidence weights. Do not infer truth from a source score, auto-disable a source from a single failed request, or introduce unauthorized scraping paths.

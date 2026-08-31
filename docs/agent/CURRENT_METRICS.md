@@ -237,3 +237,16 @@ The display path is intentionally limited to four measured phrase families. Broa
 | Database counts | 3,537 Contents / 2,553 Stories / 2,637 Claims / 2,637 Story-content links / 51 Story-event links | `verified` remote read-only query |
 
 The source recheck is a point-in-time observation. It does not justify changing TheJudge13 cadence or claiming complete List freshness.
+
+## Observed cross-source Story split — iteration 026
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Distinct Stories for the measured `power and influence` report | 2 | 2 historic rows retained | `verified` production query; the article and social post remain separate because no historical merge was performed |
+| Pair classifier relationship | `RELATED_STORY` / 0.542 | `SAME_STORY` / 0.99 | `verified` remote replay of the two real Content rows |
+| Read-only attach replay | new Story would be created | existing Story selected, `BACKGROUND` link | `verified` temporary in-memory copy of production DB; no production mutation |
+| Homepage duplicate cards | 2 visible Norris cards | 2 historic cards still visible | `verified` real Expo Web DOM; future intake is protected, historic display is intentionally unchanged |
+| Database integrity | 0 / 0 / 0 | 0 / 0 / 0 | `verified` duplicate links / orphan Stories / relevant-unlinked Content after deployment |
+| Test / compile status | — | 86 local + 70 remote passed; compileall and mobile typecheck passed | `verified` |
+
+The guard is intentionally limited to the single measured phrase and two-entity agreement. Broader fuzzy clustering remains `unverified` and requires a labelled benchmark.

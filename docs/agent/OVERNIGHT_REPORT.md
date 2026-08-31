@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 25
-- Accepted: 24
+- Iterations: 26
+- Accepted: 25
 - Rejected: 2
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 25 轮观察/实验，保留 24 项、拒绝 2 项；第 25 轮针对真实 Today 样本中的泛化中文标题，增加四组已观察英文短语的确定性标题和历史展示修复：固定 Today 100 的泛化标题 76 → 71，top 20 为 12 → 7，生产标题回放为 2,930 → 2,922。一次“每条历史泛化标题都重解析”的中间实验把 API 延迟推到约 1.4 秒，已拒绝并收窄为短语门控；存储 Story、来源证据和 live-provider 输出均未改写。第 24 轮的正文语言边界、第 23 轮的社交宣传降权、第 22 轮的 `SkySportsF1` 非 F1 边界、第 21 轮的类别/状态 Today 排序和第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 26 轮观察/实验，保留 25 项、拒绝 2 项；第 26 轮针对真实 RacingNews365 文章与其社交转发被拆成两个 Story 的问题，增加了只对已观察 `power and influence` 短语、至少两个共享实体且标题重叠度足够时才返回 `SAME_STORY` 的护栏。原始回放从 `RELATED_STORY/0.542` 变为 `SAME_STORY/0.99`，临时内存 attach 也选择已有 Story；历史两条卡片未合并，生产证据未改写。第 25 轮的标题短语修复、第 24 轮的正文语言边界、第 23 轮的社交宣传降权、第 22 轮的 `SkySportsF1` 非 F1 边界和第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -57,6 +57,8 @@
 - `verified` 迭代 025 最终服务仍 active/enabled；30 个启用源中 29 个 healthy，ESPN 仍为空 feed/HTTP 403；Twikit primary 为 96 条观察、0 条新增、96 条重复、0 fallback，直接 List freshness 为 `timeline_unverified`；数据库为 3,535 Contents、2,553 Stories、2,637 Claims、2,637 Story-content links、51 Story-event links，重复/孤立/relevant-unlinked 均为 0。
 - `verified` 迭代 025 的本地/远端测试（84/66）、compileall、移动端 typecheck 和真实 Expo Web 首页/详情 DOM 烟测通过；首条 Story 标题与导语已对齐为具体中文表达，未匹配项仍保留原始标题回退。
 - `verified` 轮后 2026-08-31T05:56Z 复核发现 30 个启用源中 28 个 healthy：ESPN 仍为空 feed，TheJudge13 出现 HTTP 429；Twikit 仍为 healthy primary（384 观察、2 新增、382 重复、0 fallback），数据库增至 3,537 Contents，其余完整性仍为 0。该 429 仅记录为待观察信号，本轮不调整来源。
+- `verified` 迭代 026 部署后服务恢复 active/enabled；Twikit primary 仍 healthy、0 fallback，直接 List freshness 仍为 `timeline_unverified`。远端只读回放确认实测文章/社交对现在会被归为同一 Story，生产数据库仍保留 2,558 Stories、2,642 Story-content links，重复/孤立/relevant-unlinked 均为 0。
+- `verified` 迭代 026 的本地/远端测试（86/70）、compileall、移动端 typecheck 和真实 Expo Web DOM 烟测通过；首页仍可见历史重复卡片，这是未执行历史合并的预期结果。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -193,6 +195,12 @@ All 2,547 production Stories had the stored default importance value, so the Tod
 
 - **Commits:** `fd7d82d`, `303bde6`, `fb5a976`, `c3cb995`
 
+### Observed article/social duplicate protection
+
+真实数据库中，RacingNews365 的 `power and influence` 文章与其 `@Racingnews365c` 转发被拆成两个 Story，且同时出现在首页。分类器之前返回 `RELATED_STORY/0.542`；现在只有同一独特短语、至少两个共享实体和足够标题重叠才返回 `SAME_STORY/0.99`。临时内存 attach 回放选择已有 Story，生产历史行未合并，因此旧卡片仍会显示。
+
+- **Commit:** `09a3bf4 fix(stories): merge observed social article pair`
+
 ## Rejected experiments
 
 ### Experiment 016 — Mixed-coverage body replay
@@ -202,6 +210,8 @@ All 2,547 production Stories had the stored default importance value, so the Tod
 ### Experiment 025a — Broad historic title reparse
 
 为修复历史泛化标题，API 曾对每条泛化 Story 重跑实体提取与启发式翻译；远端 Today/Latest 延迟从约 450 ms 上升到约 1.4 秒中位数，形成明确性能回归，已拒绝。最终只对四组已测短语门控重解析，延迟恢复到约 463/460 ms；没有生产数据改写。
+
+第 26 轮没有新增拒绝实验；仅保留上述窄匹配护栏，未执行历史数据合并。
 
 ## Needs user decision
 

@@ -101,3 +101,10 @@
 - `verified` Clicking the first card opened Story detail with the same title in `导语`, conservative `正文`, coverage status, source previews, and original-source links. No visible application error or framework overlay appeared.
 - `verified` `npm run typecheck` passed. No frontend files, route, or payload contract changed; this was a backend display-only experiment.
 - `unverified` This was a DOM smoke check, not a new screenshot, browser-performance profile, or mobile-device visual audit.
+
+## 2026-08-31 iteration 026 check
+
+- `verified` Local Expo Web rendered the deployed real-data feed and showed the two historic Norris/McLaren cards with the same specific displayed title; this confirms the duplicate remains visible because historic rows were not merged.
+- `verified` The first Story detail opened with title, `导语`, conservative `正文`, coverage status, source previews, and original-source links; no visible application error or framework overlay appeared.
+- `verified` `npm run typecheck` passed. No frontend files, routes, or payload contracts changed; the experiment is an ingestion/matching boundary.
+- `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit.

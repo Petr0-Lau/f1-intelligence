@@ -284,3 +284,14 @@
 - **Result:** `verified` the fixed Today sample improved generic titles 76 → 71 and top 20 12 → 7; a read-only replay of 3,534 production Content titles improved generic heuristic output 2,930 → 2,922. The first Story now has a specific Chinese title and matching lead. Final stabilized API medians were Today 463.22 ms and Latest 460.48 ms, close to the prior ~452/460 ms path.
 - **Commits:** `fd7d82d fix(heuristic): cover observed English headline phrases`; `303bde6 fix(api): render specific historic fallback titles`; `fb5a976 fix(api): keep historic fallback summaries aligned`; `c3cb995 perf(api): bound historic title reparsing`
 - **Ceiling:** `unverified` semantic accuracy for new translations, multilingual recall, long-run engagement, and complete List freshness. Keep the phrase list bounded until a labelled benchmark exists.
+
+## 026 — Merge the observed article/social duplicate conservatively
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the real `power and influence` report existed as two Story rows: a RacingNews365 article and its `@Racingnews365c` social post. The current classifier returned `RELATED_STORY` at 0.542, so both appeared as separate homepage cards.
+- **Hypothesis:** requiring the same distinctive phrase, at least two shared concrete entities, and 0.30 title-token overlap will merge this observed pair without broad fuzzy matching.
+- **Change:** added one `OBSERVED_SHARED_PHRASES` guard in `classify()`; no schema, source, API, or stored-row change.
+- **Validation:** `verified` local focused/full tests (35/86), remote full tests (70), compileall, mobile typecheck, active service, remote pair replay, temporary in-memory `attach_content()` replay, database integrity 0/0/0, and real Expo Web DOM smoke all passed.
+- **Result:** `verified` the pair now classifies `SAME_STORY` at 0.99 and a read-only attach replay selects the existing Story. Historic duplicate cards remain because no risky historical merge was performed.
+- **Commits:** `09a3bf4 fix(stories): merge observed social article pair`
+- **Ceiling:** `unverified` broader multilingual/fuzzy clustering precision, recall, and long-run duplicate reduction. Keep the guard narrow until a labelled benchmark exists.

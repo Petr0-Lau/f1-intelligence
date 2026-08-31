@@ -58,6 +58,10 @@
 - `verified` The broad historical reparse was rejected after Today/Latest latency reached about 1.4 s; the final phrase gate returned stabilized Today/Latest medians of 463.22/460.48 ms, close to the prior ~452 ms path.
 - `verified` Final iteration 025 health remained active/enabled with Twikit primary healthy, 96 observed/0 new/96 duplicate tweets, zero fallback, and direct List freshness `timeline_unverified`.
 
+- `verified` Iteration 026 adds one measured Story-matching guard: the observed `power and influence` phrase must occur in both titles, with at least two shared concrete entities and 0.30 title overlap before returning `SAME_STORY`.
+- `verified` The real RacingNews365 article and its `@Racingnews365c` List post previously classified as `RELATED_STORY` at 0.542 and occupied two Stories; the deployed replay now classifies them as `SAME_STORY` at 0.99. A temporary in-memory attach replay selected the existing Story; production rows were not merged or rewritten.
+- `verified` Iteration 026 remote tests (70), local tests (86), compileall, and mobile typecheck passed. The service remains active/enabled and Twikit remains primary healthy with zero fallback; full List freshness remains `timeline_unverified`.
+
 ## Overnight operating rule
 
 Each heartbeat observes first, selects at most one high-value hypothesis, makes a reversible branch-local change only when a measurable baseline exists, tests it, and records keep/revert evidence. Level 3 operations and paid-model expansion require an entry in `NEEDS_USER_APPROVAL.md`.

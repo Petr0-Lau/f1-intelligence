@@ -97,3 +97,9 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Final remote `/api/stories` samples: Today median 463.22 ms (p90 524.28 ms) and Latest median 460.48 ms (p90 474.74 ms), after stabilization; no material regression versus the prior ~452/~460 ms path was established.
 - `verified` The phrase gate adds no source, database, provider, or frontend request; health remained roughly 4–7 ms in the final checks.
 - `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
+
+## Observation — iteration 026
+
+- `verified` The new matching guard runs in-memory during candidate classification and adds no API serialization, source, database, provider, or frontend request. Remote Today/Latest list samples after deployment were 484.05/489.63 ms medians (10 requests each), versus the prior iteration's approximately 463/460 ms samples; this small scheduler-contended sample does not establish a material regression.
+- `verified` Remote `/api/health` remained responsive and the service restart recovered normally; Twikit poll latency varied with the live upstream (about 1.8–4.0 s) while primary health stayed healthy and fallback stayed zero.
+- `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
