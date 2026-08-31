@@ -77,3 +77,9 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Remote `/api/health` samples after restart: 5.73–53.48 ms (6 samples; median 6.26 ms, one cold sample).
 - `verified` Remote `/api/stories?section=latest&limit=20` samples: 425.67–482.00 ms (6 samples; median 432.53 ms), close to the iteration 021 429.31 ms median; this small sample does not establish a regression.
 - `verified` The broadcaster-brand guard is an in-memory string check and adds no source, database, or provider request. Long-run latency and memory distributions remain unmeasured.
+
+## Observation — iteration 023
+
+- `verified` Remote `/api/health` samples after restart: 4.27–5.01 ms (five samples; median 4.84 ms), versus the iteration 022 6.26 ms median sample with a cold outlier.
+- `verified` Remote `/api/stories?section=today&limit=20` samples: 432.23–518.63 ms (five samples; median 441.78 ms). This small sample does not establish a regression.
+- `verified` The promotion guard is one bounded in-memory marker check and a score multiplication; it adds no source, database, provider, or frontend request. Long-run distributions remain unmeasured.

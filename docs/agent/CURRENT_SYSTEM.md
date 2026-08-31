@@ -45,6 +45,8 @@
 - `verified` Today ranking now derives a bounded category/status importance component for rows still carrying the schema default `0.5`; explicitly stored non-default scores remain authoritative and no historical rows are rewritten.
 - `verified` The shared non-F1 boundary now removes `SkySportsF1`/`Sky Sports F1` broadcaster branding before checking for a real F1 title anchor, so an IndyCar/Milwaukee promotion is not admitted solely by the account name; explicit F1 titles and crossover entities remain eligible.
 - `verified` After iteration 022 deployment, the remote service remained active/enabled; the Latest 100 sample contained 0 explicit IndyCar/Milwaukee/MotoGP/Formula E/NASCAR marker cards, down from 1 before deployment. No stored evidence was deleted.
+- `verified` Iteration 023 adds a read-time 0.75 multiplier only for `@`-prefixed titles containing the observed social-promotion markers (for example magazine, collection, or live-show promotion language). The deployed Today top 20 contains no obvious promotion in the fixed sample; Latest intentionally remains freshness ordered and can still show such posts.
+- `verified` Iteration 023 changed no source adapter, scheduler, database, API contract, AI provider, or frontend code; no historical evidence was rewritten.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule

@@ -184,3 +184,16 @@ Latest source-health observation: `verified` at 2026-08-31T03:31Z, 30 enabled RS
 | F1 crossover guard | pass | pass | `verified` focused regression keeps `@SkySportsF1: F1 qualifying is live from Monza` and Hadjar/MotoGP crossover items eligible |
 | Database integrity (duplicate links / orphan Stories / relevant-unlinked Content) | 0 / 0 / 0 | 0 / 0 / 0 | `verified` remote read-only query after restart |
 | Remote deployed tests | — | 59 passed | `verified` full `.venv/bin/python -m pytest -q`; 4 known FastAPI deprecation warnings |
+
+## Social-promotion ranking guard — iteration 023
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Obvious promotion cards in Today top 20 | 1 | 0 | `verified` fixed remote API sample before/after deployment |
+| Obvious promotion cards in Today top 100 | 10 | 1 | `verified` same remote sample; narrow marker guard leaves one less-explicit promo candidate |
+| Generic-title cards in Today top 100 | 75 | 72 | `verified` same remote API sample; the guard changes order only |
+| Generic-title cards in Today top 20 | 10 | 9 | `verified` same remote API sample |
+| Database integrity (duplicate links / orphan Stories / relevant-unlinked Content) | 0 / 0 / 0 | 0 / 0 / 0 | `verified` remote read-only query after restart |
+| Remote full tests / local full tests | — | 60 / 80 passed | `verified` test suites; 4 known FastAPI deprecation warnings |
+
+The experiment is a narrow ranking heuristic, not a complete social-intent classifier. Latest remains freshness ordered, and broader multilingual promotion recall is `unverified`.

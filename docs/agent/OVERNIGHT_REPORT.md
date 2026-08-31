@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 22
-- Accepted: 21
+- Iterations: 23
+- Accepted: 22
 - Rejected: 1
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 22 轮观察/实验，保留 21 项、拒绝 1 项；第 22 轮修正了 `SkySportsF1` 品牌词误作 F1 主题锚点的问题，使固定远端 Latest 100 中明确的 IndyCar/Milwaukee 宣传卡从 1 降至 0，同时保留真实 F1 标题与 Hadjar/MotoGP 交叉报道。第 21 轮的类别/状态 Today 排序、第 20 轮的 `f1-analysis` 退避和第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 23 轮观察/实验，保留 22 项、拒绝 1 项；第 23 轮针对真实 Today 首页中置顶的杂志/社交宣传卡做了窄范围降权，使固定远端 Today top 20 的明显 promo 从 1 降至 0、top 100 从 10 降至 1，同时保留普通社交新闻候选。第 22 轮的 `SkySportsF1` 非 F1 边界、第 21 轮的类别/状态 Today 排序、第 20 轮的 `f1-analysis` 退避和第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -49,6 +49,8 @@
 - `verified` 迭代 021 重启后服务 active/enabled，Twikit primary healthy、直接 timeline 为 `timeline_unverified`、94 条重复推文、0 fallback；本地/远程测试、compileall、移动端 typecheck 和真实 Web Story 详情烟测通过。
 - `verified` 迭代 022 部署后服务 active/enabled；远端 Latest 100 的显式 IndyCar/Milwaukee/MotoGP/Formula E/NASCAR 标记卡从 1 降至 0，Twikit primary healthy（94 条观察、1 条新增、93 条重复、0 fallback），数据库完整性仍为 0 重复关系、0 孤立 Story、0 relevant-unlinked Content；完整 List 新鲜度仍为 `timeline_unverified`。
 - `verified` 迭代 022 的远端全量测试 59 项、compileall、移动端 typecheck 通过；只改动确定性相关性边界，未调用 AI、未改写数据库、未新增来源请求。
+- `verified` 迭代 023 部署后服务 active/enabled；Today top 20 的明显 promo 从 1 降至 0、top 100 从 10 降至 1，泛化标题分别为 10 → 9 和 75 → 72；数据库完整性仍为 0 重复关系、0 孤立 Story、0 relevant-unlinked Content。
+- `verified` 迭代 023 的 Twikit primary 仍 healthy（94 条观察、0 条新增、94 条重复、0 fallback），直接 List freshness 仍为 `timeline_unverified`；30 个启用源中 28 个 healthy，ESPN 403 与 F1 Analysis 429 仍在 3600 秒退避；远端 60 项/本地 80 项测试、compileall、移动端 typecheck 和真实 Web 首页/详情烟测通过。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -166,6 +168,12 @@ All 2,547 production Stories had the stored default importance value, so the Tod
 `@SkySportsF1` 的品牌文本让一条明确的 IndyCar/Milwaukee 直播宣传通过了 F1 标题锚点。共享边界现在只在锚点判断前移除观察到的 `SkySportsF1`/`Sky Sports F1` 品牌词；同一远端 Latest 100 样本从 1 条显式跨系列宣传卡变为 0 条，F1 标题和交叉报道回归保持通过。未删除历史证据。
 
 - **Commit:** `a068cc0 fix(relevance): ignore broadcaster brand as F1 anchor`
+
+### Social-promotion ranking guard
+
+真实 Today 首页把一条 `@AUTOSPORT_web` 杂志宣传转发排在首位，固定 Today 100 中还有 10 条明显的社交/营销型标题。`story_score` 现在只对 `@` 开头且命中已观察宣传短语的标题乘以 0.75；普通社交新闻不受影响。部署后同一 Today 样本的明显 promo 从 top 20 的 1 条降为 0、top 100 的 10 条降为 1，数据库证据未改写。
+
+- **Commit:** `5d49c37 fix(ranking): deboost obvious social promotions`
 
 ## Rejected experiments
 

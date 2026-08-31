@@ -29,3 +29,5 @@ The follow-up heuristic entity guard (`ff012de`) fixed one observed Spanish-titl
 Iteration 021 changed only read-time ranking weights for the existing deterministic category/status fields. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed. The weights are an interim unlabelled signal, not an AI quality score.
 
 Iteration 022 changed only the deterministic non-F1 relevance boundary to ignore observed broadcaster branding when checking title anchors. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed. The one-card sample improvement is a visibility/intake measure, not a semantic headline-quality score.
+
+Iteration 023 changed only deterministic read-time ranking for a narrow set of observed social-promotion markers. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed. The promotion-count reduction is a ranking/visibility measure, not an AI quality score.

@@ -82,3 +82,9 @@
 - `verified` The first Story opened its detail view with `正文`, coverage status, source preview, and original-source link; browser error logs were empty. The optional editorial-draft request remained an expected handled 404.
 - `verified` `npm run typecheck` passed. No frontend code or payload contract changed; only server-side Today ordering changed.
 - `verified` Iteration 022 changed only backend relevance filtering; `npm run typecheck` passed and no frontend files or UI payload contracts changed. The prior real-data desktop/390px Story-detail smoke remains the applicable visual baseline; no new screenshot or browser-performance claim is made for this backend-only round.
+
+## 2026-08-31 iteration 023 check
+
+- `verified` Local Expo Web rendered the deployed real-data Today feed; the first cards were substantive F1 stories rather than the previously observed magazine promotion. Latest remains freshness ordered and may still display a promotion card.
+- `verified` Clicking the first Today card opened Story detail with `正文`, coverage status, source preview, and original-source link; no visible application error or framework overlay appeared. The optional editorial-draft request remained an expected handled 404.
+- `verified` `npm run typecheck` passed. No frontend code, route, or API payload contract changed; this round changed only server-side Today ordering.

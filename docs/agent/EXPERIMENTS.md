@@ -251,3 +251,14 @@
 - **Validation:** `verified` local focused tests (33 passed), full local suite (79 passed), compileall, mobile typecheck, deployed focused tests (24 passed), deployed full suite (59 passed), deployed compileall, active/enabled service, and post-restart health all passed. The same remote Latest 100 changed from 1 to 0 explicit IndyCar/Milwaukee/MotoGP/Formula E/NASCAR marker cards. Database integrity remained 0 duplicate links, 0 orphan Stories, and 0 relevant-unlinked Content.
 - **Metric / ceiling:** `verified` one measured marker card was removed from the fixed Latest 100 sample; this is a narrow visibility/intake regression fix, not evidence of complete multilingual series detection. Full frontend visual smoke and broader non-F1 recall remain unverified.
 - **Commit:** `a068cc0 fix(relevance): ignore broadcaster brand as F1 anchor`
+
+## 023 — Deprioritize obvious social promotions in Today ranking
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the real remote Today top 30 placed an `@AUTOSPORT_web` magazine-promotion repost first; the fixed Today top 100 contained 10 obvious social/promotion markers, including collection, live-show, and merchandise language.
+- **Evidence:** `verified` the same remote API sample had 1 obvious promotion in Today top 20 and 10 in Today top 100 before the change. Ordinary social news such as a driver contract post remained a desired candidate, so a broad account or `@` filter would be unsafe.
+- **Hypothesis:** a small score deboost for only observed promotion phrases on `@`-prefixed titles will reduce homepage clutter while preserving ordinary social reporting.
+- **Change:** `story_score` applies a 0.75 multiplier when `_is_obvious_social_promotion` matches; the marker list is intentionally narrow and labelled with a ponytail ceiling comment. No database, source, API, or frontend behavior changed.
+- **Validation:** `verified` local focused/full tests (34/80), compileall, mobile typecheck, remote focused/full tests (25/60), remote compileall, active service, no-data-mutation checks, and real Expo Web Today/Story-detail DOM smoke all passed. The fixed remote Today sample changed obvious promotions 1 → 0 in top 20 and 10 → 1 in top 100; generic cards changed 10 → 9 and 75 → 72 respectively.
+- **Metric / ceiling:** `verified` Latest remains freshness ordered and still shows one obvious promotion in its top 20; this is expected. `unverified` complete social-intent recall, multilingual coverage, and long-run engagement impact.
+- **Commit:** `5d49c37 fix(ranking): deboost obvious social promotions`
