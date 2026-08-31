@@ -51,6 +51,10 @@
 - `verified` Twikit remained the primary healthy reader after restart: 97 tweets in the latest direct timeline read, 0 new, 97 duplicates, zero fallback, and `timeline_unverified` List freshness.
 - `unverified` Iteration 027 does not establish complete private-List freshness or daily per-source success, latency, duplication, original-reporting, or reliability rates.
 
+- `verified` Iteration 028 changed no source adapter, source priority, or polling cadence. The post-deploy snapshot had 30 enabled sources and 29 healthy; ESPN remained the only enabled unhealthy RSS source with HTTP 403 and a 3600-second interval.
+- `verified` Twikit remained the primary healthy reader: 97 tweets in the latest direct timeline read, 0 new, 97 duplicates, zero fallback, and `timeline_unverified` List freshness.
+- `unverified` Iteration 028 does not establish complete private-List freshness or daily per-source success, latency, duplication, original-reporting, or reliability rates.
+
 ## Policy
 
 Use current observed success, latency, parse failure, duplication, and editorial value as evidence weights. Do not infer truth from a source score, auto-disable a source from a single failed request, or introduce unauthorized scraping paths.

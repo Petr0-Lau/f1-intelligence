@@ -109,6 +109,13 @@
 - `verified` `npm run typecheck` passed. No frontend files, routes, or payload contracts changed; the experiment is an ingestion/matching boundary.
 - `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit.
 
+## 2026-08-31 iteration 028 check
+
+- `verified` Local Expo Web rendered the remote-data Today feed and displayed the new specific `马克斯·维斯塔潘新合同或令车手市场趋于平静` title for both observed silly-season cards; the remaining unmatched generic cards retained their source-title fallback.
+- `verified` Clicking the specific card opened Story detail with the same title in `导语`, conservative `正文`, coverage status, source preview, and original-source links. Browser error/warn logs were empty.
+- `verified` `npm run typecheck` passed. No frontend files, routes, or payload contracts changed; this was a backend deterministic display/intake experiment.
+- `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit.
+
 ## 2026-08-31 iteration 027 check
 
 - `verified` Local Expo Web rendered the deployed real-data Today feed; cards showed titles, leads, entities, source counts, and relative update times without a visible error overlay.

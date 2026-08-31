@@ -39,3 +39,5 @@ Iteration 025 added four deterministic branches for observed English headline ph
 Iteration 026 changed only deterministic Story matching for one observed article/social pair. AI remains disabled; no provider tokens, prompts, retries, quality scores, or cost were used. The pair replay improvement is a clustering signal, not an AI-quality measurement.
 
 Iteration 027 changed only deterministic headline classification. It removed four observed lexical false positives in a fixed real-title replay; AI remains disabled, with no provider tokens, prompts, retries, quality scores, or cost. This is an accuracy guard, not evidence of live-provider quality or multilingual semantic coverage.
+
+Iteration 028 changed only deterministic headline coverage for one observed English phrase family. A fixed remote Today sample reduced generic display titles 16 → 14; this is a template-rate measure, not an independent accuracy or readability score. AI remains disabled and no provider tokens, prompts, retries, quality scores, or cost were used. Broader multilingual and live-provider quality remain `unverified`.

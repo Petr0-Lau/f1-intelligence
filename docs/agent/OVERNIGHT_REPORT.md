@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 27
-- Accepted: 26
+- Iterations: 28
+- Accepted: 27
 - Rejected: 2
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 27 轮观察/实验，保留 26 项、拒绝 2 项；第 27 轮修复了真实事故/伤情标题的四类启发式误判：无赛事时硬填“大奖赛”、把 `injured` 单独当事故、把 `hospital` 内的 `pit` 当策略、以及把 `by accident` 当碰撞。固定 15 条真实标题回放中四项误判均由 8/2/1/1 降至 0；显式荷兰大奖赛事故仍保留。第 26 轮的跨来源 Story 护栏、第 25 轮标题短语修复、第 24 轮正文语言边界和第 19 轮 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文中文质量仍需受预算约束的真实样本评估。
+昨晚完成 28 轮观察/实验，保留 27 项、拒绝 2 项；第 28 轮针对真实 Today 样本中两条 Verstappen “silly season after deal” 卡片的重复泛化标题，加入窄短语门控。固定 Today 30 条样本的泛化标题由 16 条降至 14 条；两条卡片现在显示“马克斯·维斯塔潘新合同或令车手市场趋于平静”。第 27 轮的事故/伤情标题护栏、第 26 轮跨来源 Story 护栏和第 19 轮 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -61,6 +61,10 @@
 - `verified` 迭代 026 的本地/远端测试（86/70）、compileall、移动端 typecheck 和真实 Expo Web DOM 烟测通过；首页仍可见历史重复卡片，这是未执行历史合并的预期结果。
 - `verified` 迭代 027 的固定 15 条真实事故/伤情标题回放消除了四类误判；本地/远端测试（86/70）、compileall、移动端 typecheck、真实 Expo Web 首页/详情 DOM 烟测和数据库完整性检查通过。最终服务 active/enabled，Twikit primary healthy、97 条最新读取、0 fallback；30 个启用源中 29 个健康，ESPN 仍为 HTTP 403。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
+
+- `verified` Iteration 028 post-deploy health: service active/enabled; 30 enabled sources, 29 healthy (ESPN HTTP 403); Twikit primary healthy with 97 latest direct items, 0 new, 97 duplicates, zero fallback, and `timeline_unverified` freshness.
+- `verified` Iteration 028 remote database: 3,556 Contents, 2,564 Stories, 2,650 Claims, 2,650 Story-content links, and 51 Story-event links; duplicate links/orphan Stories/relevant-unlinked Content were 0/0/0.
+- `verified` Iteration 028 API medians from six sequential requests: Today 468.03 ms, Latest 471.56 ms, Developing 465.52 ms. Local Expo Web rendered the two specific cards and opened their Story detail; browser error/warn logs were empty.
 
 ## Improvement kept
 
@@ -208,6 +212,12 @@ All 2,547 production Stories had the stored default importance value, so the Tod
 
 - **Commit:** `f638941 fix(heuristic): avoid invented race context for accidents`
 
+### Verstappen silly-season headline coverage
+
+The real Today 30-card sample contained 16 generic fallback titles, including two Verstappen headlines with the same stored generic title. A bounded `silly season` + Verstappen + deal branch now renders both as “马克斯·维斯塔潘新合同或令车手市场趋于平静”; the display gate applies without rewriting stored Stories. The fixed sample is 16 → 14 generic titles, API latency stayed ~0.46–0.47 s, and no provider call or source request was added.
+
+- **Commit:** `9fa46b4 fix(heuristic): clarify Verstappen silly-season headlines`
+
 ## Rejected experiments
 
 ### Experiment 016 — Mixed-coverage body replay
@@ -221,6 +231,8 @@ All 2,547 production Stories had the stored default importance value, so the Tod
 第 26 轮没有新增拒绝实验；仅保留上述窄匹配护栏，未执行历史数据合并。
 
 第 27 轮没有新增拒绝实验；事故标题修复通过固定回放和远端回归后保留，未执行历史标题回填。
+
+第 28 轮没有新增拒绝实验；窄短语门控通过固定样本、远端测试与 DOM 烟测后保留，未执行历史标题回填。
 
 ## Needs user decision
 

@@ -110,3 +110,10 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Post-deploy remote `/api/stories?section=today&limit=20` median was 475.41 ms and Latest was 471.53 ms (six sequential requests each). This scheduler-contended sample does not establish a material regression versus the prior ~463/460 ms samples.
 - `verified` The service restart recovered; Twikit primary was healthy with a 4,580 ms poll, 97 items, and zero fallback at the final health check.
 - `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
+
+## Observation — iteration 028
+
+- `verified` The new phrase branch and display gate are bounded string checks; they add no source, database, provider, or frontend request.
+- `verified` Six sequential remote localhost requests after deployment measured Today 468.03 ms, Latest 471.56 ms, and Developing 465.52 ms medians. The sample stayed within the prior ~0.46–0.48 s range; no material regression was established.
+- `verified` Service restart recovered; Twikit primary was healthy with a 3,340 ms poll, 97 items, and zero fallback at the final health check.
+- `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.

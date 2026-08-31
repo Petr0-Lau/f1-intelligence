@@ -306,3 +306,14 @@
 - **Result:** `verified` no source adapter, schema, API contract, historical row, or AI provider changed. Post-deploy Today/Latest medians were 475.41/471.53 ms in six-request samples; no material regression was established.
 - **Commit:** `f638941 fix(heuristic): avoid invented race context for accidents`
 - **Ceiling:** `unverified` broader multilingual incident semantics and generic-title coverage; keep this lexical guard narrow until a labelled headline benchmark exists.
+
+## 028 — Clarify observed Verstappen silly-season headlines
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the remote Today 30-card sample contained 16 generic fallback titles, including two real Verstappen headlines repeating the same `马克斯·维斯塔潘相关报道出现新进展` card title. Both source headlines explicitly described a quiet driver-market period after a Verstappen deal.
+- **Hypothesis:** a phrase gate requiring `silly season`, `verstappen`, and `deal` can produce a specific Chinese title without broad semantic translation or historical writes.
+- **Change:** added one deterministic `_translate_title()` branch and included the same phrase in the existing display-only historic retranslation gate.
+- **Validation:** `verified` local 86 tests, remote 70 tests, compileall, mobile typecheck, service restart, Twikit health, database integrity, six-request API latency samples, and real Expo Web Today/detail DOM smoke all passed.
+- **Result:** `verified` the fixed remote sample changed generic display titles 16 → 14 (two cards now read `马克斯·维斯塔潘新合同或令车手市场趋于平静`); API latency stayed in the existing ~0.46–0.47 s range, and stored Stories/Content were not rewritten. No provider call or new source request was made.
+- **Commit:** `9fa46b4 fix(heuristic): clarify Verstappen silly-season headlines`
+- **Ceiling:** `unverified` broader generic-title coverage, semantic accuracy outside this exact phrase family, long-run engagement, live-provider quality, and complete List freshness.

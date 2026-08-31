@@ -18,3 +18,5 @@ The obsolete Twikit List-timeline call is recorded in `EXPERIMENTS.md` as an ups
 - **Experiment:** the API re-ran entity extraction and the current heuristic for every generic historic title during list/detail serialization, without changing stored rows.
 - **Result:** remote Today and Latest latency rose from roughly 450 ms to about 1.4 s median. This was a clear performance regression, so the broad path was not retained.
 - **Follow-up:** `c3cb995` gates display reparsing to the four measured phrase families; final stabilized medians returned to 463.22 ms (Today) and 460.48 ms (Latest). No production data was rewritten.
+
+Iteration 028 added no rejected experiment; the phrase gate was accepted after the fixed-sample replay and remote regression checks.

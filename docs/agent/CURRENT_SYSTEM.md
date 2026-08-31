@@ -65,6 +65,9 @@
 - `verified` Iteration 027 tightens the deterministic accident headline boundary: `injured` alone no longer implies a crash, `pit` requires a word boundary, idiomatic `by accident` is excluded, and watercraft incidents do not inherit a Grand Prix context. A neutral `F1` subject is used when no driver/team is identified.
 - `verified` Replaying the same 15 real accident/injury titles that exposed the issue reduced invented default race context 8 → 0, injured-only false accidents 2 → 0, `hospital`→strategy false positives 1 → 0, and idiomatic `by accident` crashes 1 → 0. Event-specific Dutch GP crash output remained intact; no stored rows were rewritten.
 - `verified` Iteration 027 remote tests (70), local tests (86), compileall, and mobile typecheck passed. The service is active/enabled and Twikit is primary healthy with 0 fallback; full List freshness remains `timeline_unverified`.
+- `verified` Iteration 028 adds one bounded deterministic headline branch for the observed `silly season` + Verstappen + deal wording. The API display gate includes the same phrase, so two historic generic cards render a specific title without changing stored Stories.
+- `verified` Iteration 028 remote health remained active/enabled: Twikit primary healthy, 97 items in the latest direct read, 0 new, 97 duplicates, 0 fallback, and `timeline_unverified` full-List freshness. Database integrity remained 0 duplicate links, 0 orphan Stories, and 0 relevant-unlinked Content.
+- `unverified` Iteration 028 only measures this exact phrase family; broader generic-title semantics, multilingual headline quality, and complete List freshness remain open.
 
 ## Overnight operating rule
 

@@ -266,3 +266,17 @@ The guard is intentionally limited to the single measured phrase and two-entity 
 | Test / compile status | — | 86 local + 70 remote passed; compileall and mobile typecheck passed | `verified` |
 
 The replay fixes observed false claims in the deterministic headline path. Broader multilingual accident semantics and live-provider quality remain `unverified`; no historic title backfill was attempted.
+
+## Observed Verstappen silly-season headline coverage — iteration 028
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Today API sample | 30 cards | 30 cards | `verified` same remote `/api/stories?section=today&limit=30` sample |
+| Generic title count (all generic fallback patterns) | 16 | 14 | `verified` display replay and post-deploy API response; two exact `silly season` cards became specific |
+| Specific title | — | `马克斯·维斯塔潘新合同或令车手市场趋于平静` | `verified` deterministic replay of two real source headlines |
+| Stored Story/Content counts | 2,564 / 3,554 before observation | 2,564 / 3,556 after scheduler observation | `verified` remote read-only query; no Story or title rewrite |
+| Database integrity | 0 / 0 / 0 | 0 / 0 / 0 | `verified` duplicate links / orphan Stories / relevant-unlinked Content |
+| API latency (Today / Latest / Developing) | — | 468.03 / 471.56 / 465.52 ms medians | `verified` six sequential localhost requests per section |
+| Test status | — | 86 local + 70 remote; compileall and mobile typecheck passed | `verified` |
+
+The gate is intentionally limited to the exact observed wording. It is a display/future-intake improvement, not a claim of general Chinese headline accuracy.
