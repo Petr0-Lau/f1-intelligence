@@ -4,6 +4,7 @@ from email.message import Message
 
 from backend.sources import rss
 from backend.sources.base import SourceConfig
+from backend.sources.normalize import canonicalize_url
 
 
 class _Response:
@@ -70,3 +71,9 @@ def test_empty_feed_error_keeps_transport_diagnostics(monkeypatch):
     assert "status=202" in message
     assert "content_type=text/html" in message
     assert "bytes=0" in message
+
+
+def test_canonicalize_escapes_spaces_in_source_paths():
+    assert canonicalize_url("https://www.espn.com/f1/story/_/id/123/max verstappen") == (
+        "https://www.espn.com/f1/story/_/id/123/max%20verstappen"
+    )
