@@ -45,6 +45,16 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 | Current-display replay candidates returning `SAME_STORY` | 38 / 51 | `verified` lower bound; later Story display updates hide five original titles, so this is not a historic repair count |
 | Historical Story merges performed | 0 | `verified` no migration or production data update |
 
+## Twikit full-List freshness instrumentation — iteration 009
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| List members observed | 80 | `verified` first live `/api/health` snapshot after deployment at 2026-08-31T01:15:52Z |
+| Members read in current rotation | 0 / 80 | `verified` first post-refresh snapshot; member metadata was cached and the first account read was pending |
+| Completed full rotations | 0 | `verified` same snapshot; full-list freshness remains unmeasured |
+| Oldest unread-member age | 12 seconds | `verified` conservative rotation-start age in the same snapshot |
+| Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds and `fallback_count=0` |
+
 ## Not yet measured
 
 - `unverified` 24-hour source success rate, latency, duplicate rate, and breaking-news latency.

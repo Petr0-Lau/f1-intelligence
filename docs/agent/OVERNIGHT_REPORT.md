@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 7
-- Accepted: 7
+- Iterations: 9
+- Accepted: 9
 - Rejected: 0
 - Production incidents: no API outage observed; one local Web CORS failure was found and fixed (`unverified` over a longer window)
 
 ## Morning Brief
 
-昨晚保留了 7 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取、泛化标题卡片不再重复空泛导语，以及未来同标题跨来源证据不再因缺少主题标签而被拆开。3 条历史确认不一致和 1,926 条重复正文已修复；服务器测试通过。标题的中文生成质量仍需受预算约束的真实样本评估，不能直接改写历史标题或提高合并阈值。
+昨晚保留了 9 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取、泛化标题卡片不再重复空泛导语、未来同标题跨来源证据不再因缺少主题标签而被拆开，以及新增的只读健康/去重探针和完整 List 轮转新鲜度监测。3 条历史确认不一致和 1,926 条重复正文已修复；服务器测试通过。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题的中文生成质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -22,7 +22,8 @@
 - `verified` 桌面与 390px Web 视图使用真实数据通过首屏和 Story 详情交互检查，未见应用控制台错误；本地预览重启留下一个 Metro 断连告警。
 - `verified` 最新 50 条卡片有 45 条使用泛化标题；这些卡片现展示已有的原始来源标题，而不是重复同一条中文模板导语。桌面和 390px Web 检查通过。
 - `verified` 生产库发现 51 组完全相同的跨来源标题被历史拆分为不同 Story；新匹配器对其中满足保守护栏的未来证据会返回 `SAME_STORY`。历史库未改动。
-- `unverified` AI quality, model cost, full-list X freshness, and浏览器加载性能分布。
+- `verified` 生产服务已暴露 List 轮转监测：首个部署后快照为 80 个成员、0/80 已读、0 次完整轮转、未读成员最老等待 12 秒，主 Twikit 健康且无回退。
+- `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
 
@@ -53,6 +54,10 @@ AI rewriting is disabled, so deterministic templates collapse many multilingual 
 ### Exact-title cross-source attachment
 
 The current matcher ignored a precise duplicate when it lacked a recognized topic. A real Liam Lawson report from two sources reproduced that failure. Exact, specific titles now attach only with a shared extracted entity; broad roundups remain non-mutating. The deployed classifier returns `SAME_STORY` for the actual pair. No historic Stories were merged.
+
+### Full-List freshness observability
+
+The member-rotation workaround had no evidence about slowest-member staleness. The reader now reports per-List progress and conservative unread-member age in `/api/health`, counting only successful reads. The first live snapshot is healthy but has completed 0 of 80 members; continued heartbeats must observe the existing 120-second cadence before making any scheduling change.
 
 ## Rejected experiments
 

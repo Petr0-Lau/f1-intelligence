@@ -208,6 +208,72 @@ def test_list_rate_limit_is_not_replaced_with_member_requests(monkeypatch):
     assert gql.member_calls == 0
 
 
+def test_list_rotation_tracks_full_list_freshness(monkeypatch):
+    fake_utils = ModuleType("twikit.utils")
+    fake_utils.find_dict = lambda value, key, _find_one=True: [value[key]] if key in value else []
+    monkeypatch.setitem(sys.modules, "twikit.utils", fake_utils)
+    monkeypatch.setattr(
+        "backend.sources.x_reader._parse_twikit_tweets",
+        lambda _client, entries: [item["entryId"] for item in entries],
+    )
+    gql = _ListGql()
+    reader = TwikitXReader()
+    client = _ListClient(gql)
+
+    # The refresh poll only caches members; it starts the rotation clock.
+    assert asyncio.run(reader._list_tweets(client, "list", 3)) == []
+    status = reader.list_status()["list"]
+    assert status["member_count"] == 2
+    assert status["members_read_this_rotation"] == 0
+    assert status["full_rotations_completed"] == 0
+    assert status["current_rotation_started_at"] is not None
+
+    assert asyncio.run(reader._list_tweets(client, "list", 3)) == ["tweet-a"]
+    assert asyncio.run(reader._list_tweets(client, "list", 3)) == ["tweet-b"]
+    status = reader.list_status()["list"]
+    assert status["full_rotations_completed"] == 1
+    assert status["members_read_this_rotation"] == 0
+    assert status["oldest_member_age_seconds"] is not None
+
+    assert asyncio.run(reader._list_tweets(client, "list", 3)) == ["tweet-a"]
+    status = reader.list_status()["list"]
+    assert status["members_read_this_rotation"] == 1
+    assert status["full_rotations_completed"] == 1
+
+
+def test_list_rotation_does_not_count_failed_member_read(monkeypatch):
+    fake_utils = ModuleType("twikit.utils")
+    fake_utils.find_dict = lambda value, key, _find_one=True: [value[key]] if key in value else []
+    monkeypatch.setitem(sys.modules, "twikit.utils", fake_utils)
+    reader = TwikitXReader()
+    client = _ListClient(_ListGql())
+
+    assert asyncio.run(reader._list_tweets(client, "list", 3)) == []
+
+    async def fail(_client, user_id, _count):
+        raise RuntimeError(f"read failed for {user_id}")
+
+    monkeypatch.setattr(reader, "_user_tweets_by_id", fail)
+    with pytest.raises(RuntimeError, match="read failed"):
+        asyncio.run(reader._list_tweets(client, "list", 3))
+    status = reader.list_status()["list"]
+    assert status["members_read_this_rotation"] == 0
+    assert status["full_rotations_completed"] == 0
+    assert status["oldest_member_age_seconds"] == 0
+
+
+def test_list_rotation_freshness_includes_unread_members(monkeypatch):
+    reader = TwikitXReader()
+    reader._list_member_cache["list"] = ["a", "b"]
+    reader._list_rotation_started_at["list"] = 100.0
+    reader._list_last_read_at["list"] = {"a": 109.0}
+    monkeypatch.setattr("backend.sources.x_reader.time.monotonic", lambda: 120.0)
+
+    status = reader.list_status()["list"]
+
+    assert status["oldest_member_age_seconds"] == 20
+
+
 def test_tweet_id_is_deduplicated_across_x_sources(tmp_path):
     connection = connect(tmp_path / "f1.db")
     migrate(connection)

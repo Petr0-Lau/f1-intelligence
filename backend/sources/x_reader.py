@@ -312,6 +312,10 @@ class TwikitXReader:
         self._list_member_offsets: dict[str, int] = {}
         self._list_member_refreshed_at: dict[str, float] = {}
         self._list_timeline_unavailable: set[str] = set()
+        self._list_last_read_at: dict[str, dict[str, float]] = {}
+        self._list_rotation_started_at: dict[str, float] = {}
+        self._list_reads_this_rotation: dict[str, int] = {}
+        self._list_rotations_completed: dict[str, int] = {}
 
     def _client(self) -> Any:
         try:
@@ -398,6 +402,11 @@ class TwikitXReader:
         self._list_member_cache[list_id] = members
         self._list_member_offsets[list_id] = self._list_member_offsets.get(list_id, 0) % len(members)
         self._list_member_refreshed_at[list_id] = time.monotonic()
+        # A refreshed member set starts a fresh rotation pass for freshness
+        # measurement, so the current pass never reports stale ages.
+        self._list_last_read_at[list_id] = {}
+        self._list_reads_this_rotation[list_id] = 0
+        self._list_rotation_started_at[list_id] = time.monotonic()
         return members, True
 
     async def _list_member_tweets(self, client: Any, list_id: str, count: int) -> list[Any]:
@@ -406,8 +415,54 @@ class TwikitXReader:
             logger.info("[x-reader] refreshed List members; deferring timeline read to the next poll")
             return []
         offset = self._list_member_offsets.get(list_id, 0) % len(members)
+        member = members[offset]
         self._list_member_offsets[list_id] = (offset + 1) % len(members)
-        return await self._user_tweets_by_id(client, members[offset], count)
+        items = await self._user_tweets_by_id(client, member, count)
+        # Only successful reads advance freshness; a failed request must remain
+        # visible as stale instead of making the rotation look complete.
+        now = time.monotonic()
+        self._list_last_read_at.setdefault(list_id, {})[member] = now
+        self._list_rotation_started_at.setdefault(list_id, now)
+        reads = self._list_reads_this_rotation.get(list_id, 0) + 1
+        if reads >= len(members):
+            # One full pass over every member completed: full-list freshness is
+            # bounded by this rotation's slowest member.
+            self._list_rotations_completed[list_id] = self._list_rotations_completed.get(list_id, 0) + 1
+            self._list_reads_this_rotation[list_id] = 0
+            self._list_rotation_started_at[list_id] = now
+        else:
+            self._list_reads_this_rotation[list_id] = reads
+        return items
+
+    def list_status(self) -> dict[str, Any]:
+        """Rotation-based full-List freshness measurement (ISSUE-002).
+
+        `oldest_member_age_seconds` is the age of the member that has been
+        waiting the longest since its last poll, the conservative bound on
+        how stale the slowest List member can be.
+        """
+        now = time.monotonic()
+        result: dict[str, Any] = {}
+        for list_id, members in self._list_member_cache.items():
+            read_at = self._list_last_read_at.get(list_id, {})
+            started = self._list_rotation_started_at.get(list_id)
+            ages = [now - ts for ts in read_at.values()]
+            if started and len(read_at) < len(members):
+                # Members not read in this rotation have been waiting since
+                # it started; omitting them would under-report List staleness.
+                ages.append(now - started)
+            result[list_id] = {
+                "member_count": len(members),
+                "members_read_this_rotation": self._list_reads_this_rotation.get(list_id, 0),
+                "full_rotations_completed": self._list_rotations_completed.get(list_id, 0),
+                "current_rotation_started_at": (
+                    datetime.now(timezone.utc) - timedelta(seconds=now - started)
+                ).isoformat()
+                if started
+                else None,
+                "oldest_member_age_seconds": round(max(ages)) if ages else None,
+            }
+        return result
 
     async def _list_tweets(self, client: Any, list_id: str, count: int) -> list[Any]:
         if list_id in self._list_timeline_unavailable:
@@ -766,6 +821,11 @@ class XReaderRouter:
             "cooldown_until": (datetime.now(timezone.utc) + timedelta(seconds=remaining)).isoformat()
             if remaining > 0
             else None,
+            "list_freshness": (
+                self.primary.list_status()
+                if hasattr(self.primary, "list_status")
+                else {}
+            ),
         }
 
 

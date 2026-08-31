@@ -84,3 +84,13 @@
 - **Change:** add a read-only SQLite exact-title replay (`backend.dedupe_benchmark`) and a health assessor (`backend.health_check`) that can merge `/api/health`, report full-List freshness, and return exit code 2 when the API is unreachable. No production data or network source is modified by either probe.
 - **Validation:** `verified` 22 targeted tests, `verified` full suite 61 tests, and `verified` `python3 -m compileall backend`; the local replay measured 23 groups / 46 rows, 15 guard-eligible, with all eligible pairs returning `SAME_STORY`.
 - **Ceiling / side effect:** the probes do not prove live-provider quality or full-List freshness by themselves; the database replay is a narrow snapshot, and the API check requires `--api` for in-process X state.
+
+## 009 — Full-List rotation freshness instrumentation
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** the deployed Twikit workaround restored primary List ingestion but could not show how stale the slowest member was across the complete private List.
+- **Evidence:** the production reader was healthy with no Agent-Reach fallback, while full-List freshness remained `unverified`; the configured List has 80 authenticated members and the legacy timeline endpoint still returns HTTP 404.
+- **Hypothesis:** tracking successful member reads, rotation progress, completed rotations, and the conservative age of unread members in the existing `/api/health` payload will make the ceiling measurable without increasing request count or changing source priority.
+- **Change:** add in-memory rotation counters to `TwikitXReader.list_status()`, expose them through `XReaderRouter.status()`, and count only successful member reads. Unread members contribute their wait since rotation start, preventing freshness under-reporting.
+- **Validation:** `verified` 23 targeted tests, `verified` full suite 63 tests, and `verified` compile check passed. `verified` deployment remained active; the first live snapshot reported 80 members, 0/80 reads, 0 full rotations, primary healthy, and 0 fallback. The full rotation remains intentionally unverified and no request cadence was changed.
+- **Ceiling / side effect:** counters are process-local and reset on service restart; they are monitoring evidence, not historical freshness. A full 80-member pass requires continued observation at the existing 120-second source interval.
