@@ -230,3 +230,14 @@
 - **Validation:** `verified` 4 focused scheduler tests, 77 local tests, compileall, mobile typecheck, 4 deployed scheduler tests, 57 deployed tests, and deployed compileall passed. The remote source row persisted 3600 seconds; no new `f1-analysis` failure appeared after restart during the observation window. Twikit stayed healthy primary with zero fallback; no schema or data mutation occurred.
 - **Metric / ceiling:** `inferred` maximum invalid-attempt opportunities fall from 72/day to 24/day under a continuously due source. Long-run failure rate and coverage/recovery latency remain unmeasured; re-evaluate after at least 24 hours or a successful feed recovery.
 - **Commit:** `ef1747d fix(sources): slow repeated F1 Analysis rate limits`
+
+## 021 — Category-aware Today ranking
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` all 2,547 production Stories carried the schema default `importance_score=0.5`; Today therefore had no stored importance signal and its top 20 contained 16 generic-title cards.
+- **Evidence:** `verified` the remote Today top 100 had one stored importance value, while the same API sample showed a freshness-led mix dominated by 11 BREAKING cards in its top 20. The database contained no duplicate links, orphan Stories, or relevant-unlinked Content.
+- **Hypothesis:** derive a bounded category/status importance component at read time for default rows. This should move confirmed, official, technical, regulation, and multi-source Stories above routine breaking cards without a risky historical backfill.
+- **Change:** add category weights and small status bonuses to `story_score`; preserve any explicitly stored non-default score. Add a regression that confirmed FIA outranks routine BREAKING when both are equally fresh.
+- **Validation:** `verified` 23 focused and 78 local tests, compileall, mobile typecheck, 58 deployed tests, deployed compileall, active/enabled service, and real Web Today/Story-detail smoke all passed. In the fixed remote sample, generic Today top-20 cards fell 16 → 11, category mix shifted to DRIVER 11 / TECHNICAL 3 / FIA 3 / TEAM 2 / RACE_WEEKEND 1, and computed-score uniqueness rose 94 → 99. A transient initial copy to the remote repository root was removed before the correct module-path deployment; no service data changed.
+- **Metric / ceiling:** `verified` stabilized Latest latency remained 429.31 ms median versus 429.16 ms baseline; database integrity stayed 0/0/0. This is a conservative read-time ranking signal, not a labelled 0–100 editorial judge; category heuristics and multilingual importance remain uncalibrated, and stored historical `importance_score` values are still 0.5.
+- **Commit:** `075fad3 fix(ranking): restore category-aware Today ordering`

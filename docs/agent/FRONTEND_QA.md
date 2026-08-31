@@ -75,3 +75,9 @@
 - `verified` Local Expo Web loaded real API data on Today and opened the first Story detail; the compact Story-first layout and `原始标题` fallback remained visible.
 - `verified` Story detail exposed `正文`, coverage status, source previews, and original-source links. Browser console error logs were empty; the optional missing editorial draft request remains an expected 404 handled by the client.
 - `verified` `npm run typecheck` passed. No frontend or API payload consumed by the UI changed; this iteration only changed RSS scheduling.
+
+## 2026-08-31 iteration 021 check
+
+- `verified` Local Expo Web rendered the real Today feed after the ranking change; the TOP STORIES cards moved from newest generic updates to higher-signal Norris contract, team-order, radio, technical, and penalty items.
+- `verified` The first Story opened its detail view with `正文`, coverage status, source preview, and original-source link; browser error logs were empty. The optional editorial-draft request remained an expected handled 404.
+- `verified` `npm run typecheck` passed. No frontend code or payload contract changed; only server-side Today ordering changed.

@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 20
-- Accepted: 19
+- Iterations: 21
+- Accepted: 20
 - Rejected: 1
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 20 轮观察/实验，保留 19 项、拒绝 1 项；期间另完成一项小型启发式 follow-up，修正西班牙语标题中的错误 Spa-Francorchamps 实体。第 20 轮发现 `f1-analysis` 在 24 小时内出现 3 次 HTTP 失败（最新为 429），将其轮询从 1200 秒退避至 3600 秒，保留源启用和恢复路径。第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 21 轮观察/实验，保留 20 项、拒绝 1 项；期间另完成一项小型启发式 follow-up，修正西班牙语标题中的错误 Spa-Francorchamps 实体。第 21 轮发现生产 Story 的重要性字段全部停留在默认值，导致 Today 近似按新鲜度排序；新增保守的类别/状态读时权重后，固定样本的泛化标题卡片从 16/20 降至 11/20。第 20 轮的 `f1-analysis` 退避仍保留，第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -45,6 +45,8 @@
 - `verified` 迭代 020 将 `f1-analysis` 间隔从 1200 秒改为 3600 秒；重启后数据库已持久化新间隔、源仍启用，观测窗口未出现新的该源失败。
 - `verified` 迭代 020 的 Twikit primary 仍 healthy、直接 timeline 状态仍为 `timeline_unverified`、无回退；数据库完整性仍为 0 重复/孤立关系。
 - `verified` 迭代 020 的本地/远端测试（77/57）、compileall、移动端 typecheck、真实 Web 首页/Story 详情和截图均通过。
+- `verified` 迭代 021 的 Today 排序在不改写历史数据的前提下使用类别/状态权重；固定样本泛化标题 top-20 为 16 → 11，数据库重复/孤立关系保持 0，稳定 Latest API 延迟中位数为 429.31 ms（基线 429.16 ms）。
+- `verified` 迭代 021 重启后服务 active/enabled，Twikit primary healthy、直接 timeline 为 `timeline_unverified`、94 条重复推文、0 fallback；本地/远程测试、compileall、移动端 typecheck 和真实 Web Story 详情烟测通过。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -150,6 +152,12 @@ The live process was successfully receiving direct List timeline results, but th
 The fixed Spanish-title replay contained one false `Spa-Francorchamps` entity caused by substring matching. ASCII alias word boundaries reduced that count to zero; the regression, full test suite, compile check, and mobile typecheck passed. No stored evidence was rewritten.
 
 - **Commit:** `ff012de fix(heuristic): bound ASCII circuit aliases`
+
+### Category-aware Today ranking
+
+All 2,547 production Stories had the stored default importance value, so the Today top 20 was freshness-led and contained 16 generic-title cards. Read-time category/status weighting reduced that fixed sample to 11 generic cards and promoted higher-signal DRIVER/TECHNICAL/FIA items; no historical score or Story data was rewritten. The labelled importance benchmark and multilingual calibration remain open.
+
+- **Commit:** `075fad3 fix(ranking): restore category-aware Today ordering`
 
 ## Rejected experiments
 

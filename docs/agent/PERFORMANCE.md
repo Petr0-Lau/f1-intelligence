@@ -64,3 +64,10 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Post-deploy remote `/api/stories?section=latest&limit=20` samples: 418.96–594.93 ms (five localhost samples; median 439.48 ms).
 - `verified` The `f1-analysis` interval change adds no per-request work and reduced only the source's scheduling opportunities; no database or provider path changed. This sample does not establish a latency regression.
 - `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.
+
+## Observation — iteration 021
+
+- `verified` Post-deploy remote `/api/health` samples: 4.05–38.18 ms (12 samples; median 4.61 ms, one cold/contended first sample).
+- `verified` Post-deploy remote `/api/stories?section=latest&limit=20` samples: 420.19–512.13 ms (12 samples; median 429.31 ms), versus the 429.16 ms five-sample baseline.
+- `verified` Read-time ranking adds a bounded arithmetic lookup per Story and no database, source, or provider request; the stabilized sample does not show a latency regression.
+- `unverified` P50/P95 long-run distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and memory trend.

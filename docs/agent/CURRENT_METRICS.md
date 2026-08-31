@@ -164,3 +164,14 @@ Latest source-health observation: `verified` at 2026-08-31T03:31Z, 30 enabled RS
 | --- | ---: | --- |
 | False `Spa-Francorchamps` entity in fixed Spanish title replay | 1 → 0 | `verified` same remote Latest-50 replay before/after `ff012de` |
 | Stored Story/Content rows rewritten | 0 | `verified` code path changed only future deterministic enrichment |
+
+## Category-aware Today ranking — iteration 021
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Production Stories with stored `importance_score=0.5` | 2,547 / 2,547 | unchanged | `verified` read-only database/API check; no backfill performed |
+| Generic-title cards in Today top 20 | 16 / 20 | 11 / 20 | `verified` fixed remote sample before/after deployment |
+| Today top-20 category mix | BREAKING 11, DRIVER 5, TEAM 2, RACE_WEEKEND 1, TECHNICAL 1 | DRIVER 11, TECHNICAL 3, FIA 3, TEAM 2, RACE_WEEKEND 1 | `verified` same API sample |
+| Distinct computed scores in Today top 100 | 94 | 99 | `verified` API replay; stored importance remains the default |
+| Database integrity (duplicate links / orphan Stories / relevant-unlinked Content) | 0 / 0 / 0 | 0 / 0 / 0 | `verified` remote query after restart |
+| Latest API latency median (20 rows) | 429.16 ms | 429.31 ms | `verified` five-sample baseline vs stabilized post-deploy sample; no regression established |
