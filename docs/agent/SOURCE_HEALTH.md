@@ -31,6 +31,7 @@
 - `verified` Iteration 020 found three `f1-analysis` failures in the preceding 24-hour journal window (two prior HTTP failures and HTTP 429 at 2026-08-31T04:02:06Z); its persisted interval changed 1200 → 3600 seconds while the source stayed enabled.
 - `verified` After the iteration 020 restart, no new `f1-analysis` failure appeared during the observation window; the source row retained its prior success and 429 failure timestamps, and the interval remained 3600 seconds. Twikit direct timeline remained healthy with zero fallback.
 - `verified` At the latest check, 30 sources were enabled and 28 healthy. ESPN remained HTTP 403 at 3600 seconds; NewsOnF1 had recovered to healthy at 3600 seconds.
+- `verified` Iteration 022 did not change source adapters or polling. After the controlled restart, 30 sources remained enabled with 28 healthy; ESPN remained HTTP 403 and F1 Analysis remained HTTP 429, both at 3600 seconds. Twikit primary was healthy with 94 tweets observed (1 new, 93 duplicates), zero consecutive failures, zero fallback, and direct List freshness still `timeline_unverified` after one 94-item read.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
 ## Policy

@@ -27,3 +27,5 @@ Iteration 020 changed only the `f1-analysis` RSS polling interval after repeated
 The follow-up heuristic entity guard (`ff012de`) fixed one observed Spanish-title false positive (`spa` inside `España`) through ASCII word boundaries. It used no provider call and does not establish multilingual entity recall.
 
 Iteration 021 changed only read-time ranking weights for the existing deterministic category/status fields. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed. The weights are an interim unlabelled signal, not an AI quality score.
+
+Iteration 022 changed only the deterministic non-F1 relevance boundary to ignore observed broadcaster branding when checking title anchors. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed. The one-card sample improvement is a visibility/intake measure, not a semantic headline-quality score.

@@ -71,3 +71,9 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Post-deploy remote `/api/stories?section=latest&limit=20` samples: 420.19–512.13 ms (12 samples; median 429.31 ms), versus the 429.16 ms five-sample baseline.
 - `verified` Read-time ranking adds a bounded arithmetic lookup per Story and no database, source, or provider request; the stabilized sample does not show a latency regression.
 - `unverified` P50/P95 long-run distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and memory trend.
+
+## Observation — iteration 022
+
+- `verified` Remote `/api/health` samples after restart: 5.73–53.48 ms (6 samples; median 6.26 ms, one cold sample).
+- `verified` Remote `/api/stories?section=latest&limit=20` samples: 425.67–482.00 ms (6 samples; median 432.53 ms), close to the iteration 021 429.31 ms median; this small sample does not establish a regression.
+- `verified` The broadcaster-brand guard is an in-memory string check and adds no source, database, or provider request. Long-run latency and memory distributions remain unmeasured.

@@ -241,3 +241,13 @@
 - **Validation:** `verified` 23 focused and 78 local tests, compileall, mobile typecheck, 58 deployed tests, deployed compileall, active/enabled service, and real Web Today/Story-detail smoke all passed. In the fixed remote sample, generic Today top-20 cards fell 16 → 11, category mix shifted to DRIVER 11 / TECHNICAL 3 / FIA 3 / TEAM 2 / RACE_WEEKEND 1, and computed-score uniqueness rose 94 → 99. A transient initial copy to the remote repository root was removed before the correct module-path deployment; no service data changed.
 - **Metric / ceiling:** `verified` stabilized Latest latency remained 429.31 ms median versus 429.16 ms baseline; database integrity stayed 0/0/0. This is a conservative read-time ranking signal, not a labelled 0–100 editorial judge; category heuristics and multilingual importance remain uncalibrated, and stored historical `importance_score` values are still 0.5.
 - **Commit:** `075fad3 fix(ranking): restore category-aware Today ordering`
+
+## 022 — Broadcaster brand no longer anchors non-F1 promotions
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the remote Latest 100 contained one clear IndyCar/Milwaukee promotional card from `@SkySportsF1`. The card was visible because the broadcaster's `Sky Sports F1` brand text satisfied the title-level F1 anchor even though the story itself was not F1 coverage.
+- **Hypothesis:** stripping only the observed broadcaster brand spellings before checking for an F1 anchor will hide this non-F1 promotion while preserving actual F1 titles and F1 crossover reporting.
+- **Change:** the shared `is_explicit_non_f1_only` helper now removes `SkySportsF1` and `Sky Sports F1` from anchor detection. No database, scheduler, source, or provider behavior changed.
+- **Validation:** `verified` local focused tests (33 passed), full local suite (79 passed), compileall, mobile typecheck, deployed focused tests (24 passed), deployed full suite (59 passed), deployed compileall, active/enabled service, and post-restart health all passed. The same remote Latest 100 changed from 1 to 0 explicit IndyCar/Milwaukee/MotoGP/Formula E/NASCAR marker cards. Database integrity remained 0 duplicate links, 0 orphan Stories, and 0 relevant-unlinked Content.
+- **Metric / ceiling:** `verified` one measured marker card was removed from the fixed Latest 100 sample; this is a narrow visibility/intake regression fix, not evidence of complete multilingual series detection. Full frontend visual smoke and broader non-F1 recall remain unverified.
+- **Commit:** `a068cc0 fix(relevance): ignore broadcaster brand as F1 anchor`

@@ -81,3 +81,4 @@
 - `verified` Local Expo Web rendered the real Today feed after the ranking change; the TOP STORIES cards moved from newest generic updates to higher-signal Norris contract, team-order, radio, technical, and penalty items.
 - `verified` The first Story opened its detail view with `正文`, coverage status, source preview, and original-source link; browser error logs were empty. The optional editorial-draft request remained an expected handled 404.
 - `verified` `npm run typecheck` passed. No frontend code or payload contract changed; only server-side Today ordering changed.
+- `verified` Iteration 022 changed only backend relevance filtering; `npm run typecheck` passed and no frontend files or UI payload contracts changed. The prior real-data desktop/390px Story-detail smoke remains the applicable visual baseline; no new screenshot or browser-performance claim is made for this backend-only round.

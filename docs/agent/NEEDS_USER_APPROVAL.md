@@ -8,3 +8,5 @@
 - **Safe state until approval:** retain the deterministic pipeline and the `原始标题` display fallback; do not make paid-model calls.
 
 This file is the required stop point for destructive data operations, security or account changes, credentials, external publication, paid-resource purchases, or a paid-model budget increase. Do not implement those actions autonomously.
+
+Iteration 022 required no new approval. The existing bounded live-provider budget decision remains pending; no paid-model call was made.

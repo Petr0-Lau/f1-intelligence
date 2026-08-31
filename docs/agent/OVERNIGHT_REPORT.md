@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 21
-- Accepted: 20
+- Iterations: 22
+- Accepted: 21
 - Rejected: 1
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 21 轮观察/实验，保留 20 项、拒绝 1 项；期间另完成一项小型启发式 follow-up，修正西班牙语标题中的错误 Spa-Francorchamps 实体。第 21 轮发现生产 Story 的重要性字段全部停留在默认值，导致 Today 近似按新鲜度排序；新增保守的类别/状态读时权重后，固定样本的泛化标题卡片从 16/20 降至 11/20。第 20 轮的 `f1-analysis` 退避仍保留，第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 22 轮观察/实验，保留 21 项、拒绝 1 项；第 22 轮修正了 `SkySportsF1` 品牌词误作 F1 主题锚点的问题，使固定远端 Latest 100 中明确的 IndyCar/Milwaukee 宣传卡从 1 降至 0，同时保留真实 F1 标题与 Hadjar/MotoGP 交叉报道。第 21 轮的类别/状态 Today 排序、第 20 轮的 `f1-analysis` 退避和第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -47,6 +47,8 @@
 - `verified` 迭代 020 的本地/远端测试（77/57）、compileall、移动端 typecheck、真实 Web 首页/Story 详情和截图均通过。
 - `verified` 迭代 021 的 Today 排序在不改写历史数据的前提下使用类别/状态权重；固定样本泛化标题 top-20 为 16 → 11，数据库重复/孤立关系保持 0，稳定 Latest API 延迟中位数为 429.31 ms（基线 429.16 ms）。
 - `verified` 迭代 021 重启后服务 active/enabled，Twikit primary healthy、直接 timeline 为 `timeline_unverified`、94 条重复推文、0 fallback；本地/远程测试、compileall、移动端 typecheck 和真实 Web Story 详情烟测通过。
+- `verified` 迭代 022 部署后服务 active/enabled；远端 Latest 100 的显式 IndyCar/Milwaukee/MotoGP/Formula E/NASCAR 标记卡从 1 降至 0，Twikit primary healthy（94 条观察、1 条新增、93 条重复、0 fallback），数据库完整性仍为 0 重复关系、0 孤立 Story、0 relevant-unlinked Content；完整 List 新鲜度仍为 `timeline_unverified`。
+- `verified` 迭代 022 的远端全量测试 59 项、compileall、移动端 typecheck 通过；只改动确定性相关性边界，未调用 AI、未改写数据库、未新增来源请求。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -158,6 +160,12 @@ The fixed Spanish-title replay contained one false `Spa-Francorchamps` entity ca
 All 2,547 production Stories had the stored default importance value, so the Today top 20 was freshness-led and contained 16 generic-title cards. Read-time category/status weighting reduced that fixed sample to 11 generic cards and promoted higher-signal DRIVER/TECHNICAL/FIA items; no historical score or Story data was rewritten. The labelled importance benchmark and multilingual calibration remain open.
 
 - **Commit:** `075fad3 fix(ranking): restore category-aware Today ordering`
+
+### Broadcaster-brand non-F1 boundary
+
+`@SkySportsF1` 的品牌文本让一条明确的 IndyCar/Milwaukee 直播宣传通过了 F1 标题锚点。共享边界现在只在锚点判断前移除观察到的 `SkySportsF1`/`Sky Sports F1` 品牌词；同一远端 Latest 100 样本从 1 条显式跨系列宣传卡变为 0 条，F1 标题和交叉报道回归保持通过。未删除历史证据。
+
+- **Commit:** `a068cc0 fix(relevance): ignore broadcaster brand as F1 anchor`
 
 ## Rejected experiments
 

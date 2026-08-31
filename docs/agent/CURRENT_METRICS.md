@@ -175,3 +175,12 @@ Latest source-health observation: `verified` at 2026-08-31T03:31Z, 30 enabled RS
 | Distinct computed scores in Today top 100 | 94 | 99 | `verified` API replay; stored importance remains the default |
 | Database integrity (duplicate links / orphan Stories / relevant-unlinked Content) | 0 / 0 / 0 | 0 / 0 / 0 | `verified` remote query after restart |
 | Latest API latency median (20 rows) | 429.16 ms | 429.31 ms | `verified` five-sample baseline vs stabilized post-deploy sample; no regression established |
+
+## Broadcaster-brand non-F1 boundary — iteration 022
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Explicit IndyCar/Milwaukee/MotoGP/Formula E/NASCAR marker cards in remote Latest 100 | 1 | 0 | `verified` same API sample before/after deployment; the removed row was a SkySportsF1 IndyCar/Milwaukee promotion |
+| F1 crossover guard | pass | pass | `verified` focused regression keeps `@SkySportsF1: F1 qualifying is live from Monza` and Hadjar/MotoGP crossover items eligible |
+| Database integrity (duplicate links / orphan Stories / relevant-unlinked Content) | 0 / 0 / 0 | 0 / 0 / 0 | `verified` remote read-only query after restart |
+| Remote deployed tests | — | 59 passed | `verified` full `.venv/bin/python -m pytest -q`; 4 known FastAPI deprecation warnings |

@@ -43,6 +43,8 @@
 - `verified` After the iteration 019 restart, the service remained active/enabled; two observed direct timeline reads returned 94 items each, Twikit stayed healthy primary, and `fallback_count=0`.
 - `verified` A follow-up heuristic guard now requires word boundaries for ASCII team/circuit aliases, preventing `spa` in `España` from becoming a false Spa-Francorchamps entity; non-ASCII aliases retain substring matching.
 - `verified` Today ranking now derives a bounded category/status importance component for rows still carrying the schema default `0.5`; explicitly stored non-default scores remain authoritative and no historical rows are rewritten.
+- `verified` The shared non-F1 boundary now removes `SkySportsF1`/`Sky Sports F1` broadcaster branding before checking for a real F1 title anchor, so an IndyCar/Milwaukee promotion is not admitted solely by the account name; explicit F1 titles and crossover entities remain eligible.
+- `verified` After iteration 022 deployment, the remote service remained active/enabled; the Latest 100 sample contained 0 explicit IndyCar/Milwaukee/MotoGP/Formula E/NASCAR marker cards, down from 1 before deployment. No stored evidence was deleted.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule
