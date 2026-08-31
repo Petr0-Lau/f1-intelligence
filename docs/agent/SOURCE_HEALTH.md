@@ -47,6 +47,10 @@
 - `verified` Iteration 026 changed no source adapter or cadence. After deployment, the remote service continued ingesting with Twikit as the primary; the measured duplicate pair came from existing RSS/X evidence and the new classifier added no source request. A later source snapshot still showed ESPN HTTP 403 and TheJudge13 HTTP 429; both remain enabled/observed rather than changed in this round.
 - `unverified` Iteration 026 does not establish source recovery, complete private-List freshness, or daily reliability/latency/duplication rates.
 
+- `verified` Iteration 027 changed no source adapter, source priority, or polling cadence. Final snapshot: 30 enabled sources, 29 healthy; ESPN remains the only enabled unhealthy RSS source with HTTP 403 and a 3600-second interval.
+- `verified` Twikit remained the primary healthy reader after restart: 97 tweets in the latest direct timeline read, 0 new, 97 duplicates, zero fallback, and `timeline_unverified` List freshness.
+- `unverified` Iteration 027 does not establish complete private-List freshness or daily per-source success, latency, duplication, original-reporting, or reliability rates.
+
 ## Policy
 
 Use current observed success, latency, parse failure, duplication, and editorial value as evidence weights. Do not infer truth from a source score, auto-disable a source from a single failed request, or introduce unauthorized scraping paths.

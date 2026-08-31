@@ -295,3 +295,14 @@
 - **Result:** `verified` the pair now classifies `SAME_STORY` at 0.99 and a read-only attach replay selects the existing Story. Historic duplicate cards remain because no risky historical merge was performed.
 - **Commits:** `09a3bf4 fix(stories): merge observed social article pair`
 - **Ceiling:** `unverified` broader multilingual/fuzzy clustering precision, recall, and long-run duplicate reduction. Keep the guard narrow until a labelled benchmark exists.
+
+## 027 — Prevent false accident context in deterministic headlines
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the same 15 real production accident/injury titles exposed four deterministic errors: 8 invented the default `大奖赛` context, 2 treated `injured` alone as a crash, 1 matched `pit` inside `hospital` and produced a strategy headline, and 1 treated idiomatic `by accident` as a crash.
+- **Hypothesis:** accident output should require explicit crash vocabulary and should never invent a race context or interpret an idiom as an incident; lexical strategy checks need word boundaries.
+- **Change:** require `crash`/`accident`/related incident terms, exclude `by accident`, suppress event context for watercraft incidents, use `F1` when no driver/team is known, and match `pit` as a word.
+- **Validation:** `verified` the fixed 15-row production replay reduced all four error counts to 0 while retaining the explicit Dutch GP crash output; local full tests (86), remote tests (70), compileall, mobile typecheck, service restart, API smoke, database integrity, and real Expo Web DOM Story-detail smoke all passed.
+- **Result:** `verified` no source adapter, schema, API contract, historical row, or AI provider changed. Post-deploy Today/Latest medians were 475.41/471.53 ms in six-request samples; no material regression was established.
+- **Commit:** `f638941 fix(heuristic): avoid invented race context for accidents`
+- **Ceiling:** `unverified` broader multilingual incident semantics and generic-title coverage; keep this lexical guard narrow until a labelled headline benchmark exists.

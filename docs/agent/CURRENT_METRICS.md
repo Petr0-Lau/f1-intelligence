@@ -250,3 +250,19 @@ The source recheck is a point-in-time observation. It does not justify changing 
 | Test / compile status | — | 86 local + 70 remote passed; compileall and mobile typecheck passed | `verified` |
 
 The guard is intentionally limited to the single measured phrase and two-entity agreement. Broader fuzzy clustering remains `unverified` and requires a labelled benchmark.
+
+## Accident headline accuracy guard — iteration 027
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Fixed real accident/injury title sample | 15 | 15 | `verified` same production Content IDs replayed read-only before/after deployment |
+| Invented default race context (`在大奖赛发生事故`) | 8 | 0 | `verified` deterministic replay; no source or database writes |
+| `injured`-only false accident titles | 2 | 0 | `verified` replay of two real Hadjar headlines |
+| `hospital` substring triggering strategy title | 1 | 0 | `verified` replay of a real Katsuta headline |
+| Idiomatic `by accident` classified as a crash | 1 | 0 | `verified` replay of a real X headline |
+| Explicit Dutch GP crash retained as event-specific accident | pass | pass | `verified` regression title |
+| API Today / Latest median latency | — | 475.41 / 471.53 ms | `verified` six sequential localhost requests after deployment; no API code changed |
+| Database integrity (duplicate links / orphan Stories / relevant-unlinked Content) | 0 / 0 / 0 | 0 / 0 / 0 | `verified` remote read-only query |
+| Test / compile status | — | 86 local + 70 remote passed; compileall and mobile typecheck passed | `verified` |
+
+The replay fixes observed false claims in the deterministic headline path. Broader multilingual accident semantics and live-provider quality remain `unverified`; no historic title backfill was attempted.

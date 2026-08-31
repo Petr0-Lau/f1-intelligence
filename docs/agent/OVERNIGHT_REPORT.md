@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 26
-- Accepted: 25
+- Iterations: 27
+- Accepted: 26
 - Rejected: 2
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 26 轮观察/实验，保留 25 项、拒绝 2 项；第 26 轮针对真实 RacingNews365 文章与其社交转发被拆成两个 Story 的问题，增加了只对已观察 `power and influence` 短语、至少两个共享实体且标题重叠度足够时才返回 `SAME_STORY` 的护栏。原始回放从 `RELATED_STORY/0.542` 变为 `SAME_STORY/0.99`，临时内存 attach 也选择已有 Story；历史两条卡片未合并，生产证据未改写。第 25 轮的标题短语修复、第 24 轮的正文语言边界、第 23 轮的社交宣传降权、第 22 轮的 `SkySportsF1` 非 F1 边界和第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 27 轮观察/实验，保留 26 项、拒绝 2 项；第 27 轮修复了真实事故/伤情标题的四类启发式误判：无赛事时硬填“大奖赛”、把 `injured` 单独当事故、把 `hospital` 内的 `pit` 当策略、以及把 `by accident` 当碰撞。固定 15 条真实标题回放中四项误判均由 8/2/1/1 降至 0；显式荷兰大奖赛事故仍保留。第 26 轮的跨来源 Story 护栏、第 25 轮标题短语修复、第 24 轮正文语言边界和第 19 轮 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -59,6 +59,7 @@
 - `verified` 轮后 2026-08-31T05:56Z 复核发现 30 个启用源中 28 个 healthy：ESPN 仍为空 feed，TheJudge13 出现 HTTP 429；Twikit 仍为 healthy primary（384 观察、2 新增、382 重复、0 fallback），数据库增至 3,537 Contents，其余完整性仍为 0。该 429 仅记录为待观察信号，本轮不调整来源。
 - `verified` 迭代 026 部署后服务恢复 active/enabled；Twikit primary 仍 healthy、0 fallback，直接 List freshness 仍为 `timeline_unverified`。远端只读回放确认实测文章/社交对现在会被归为同一 Story，生产数据库仍保留 2,558 Stories、2,642 Story-content links，重复/孤立/relevant-unlinked 均为 0。
 - `verified` 迭代 026 的本地/远端测试（86/70）、compileall、移动端 typecheck 和真实 Expo Web DOM 烟测通过；首页仍可见历史重复卡片，这是未执行历史合并的预期结果。
+- `verified` 迭代 027 的固定 15 条真实事故/伤情标题回放消除了四类误判；本地/远端测试（86/70）、compileall、移动端 typecheck、真实 Expo Web 首页/详情 DOM 烟测和数据库完整性检查通过。最终服务 active/enabled，Twikit primary healthy、97 条最新读取、0 fallback；30 个启用源中 29 个健康，ESPN 仍为 HTTP 403。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -201,6 +202,12 @@ All 2,547 production Stories had the stored default importance value, so the Tod
 
 - **Commit:** `09a3bf4 fix(stories): merge observed social article pair`
 
+### Accident headline accuracy guard
+
+真实生产标题回放发现启发式事故分支有四类可复现误判：默认填入“大奖赛”、把 `injured` 单独当事故、把 `hospital` 中的 `pit` 识别为策略、以及把 `by accident` 当碰撞。现在要求明确事故词，排除该习语；水上摩托事故不继承赛事上下文；未知主体使用中性 `F1`；`pit` 要求单词边界。固定 15 条真实 Content 回放中四项错误分别由 8/2/1/1 降至 0，显式荷兰大奖赛事故保持通过；未改写历史数据。
+
+- **Commit:** `f638941 fix(heuristic): avoid invented race context for accidents`
+
 ## Rejected experiments
 
 ### Experiment 016 — Mixed-coverage body replay
@@ -212,6 +219,8 @@ All 2,547 production Stories had the stored default importance value, so the Tod
 为修复历史泛化标题，API 曾对每条泛化 Story 重跑实体提取与启发式翻译；远端 Today/Latest 延迟从约 450 ms 上升到约 1.4 秒中位数，形成明确性能回归，已拒绝。最终只对四组已测短语门控重解析，延迟恢复到约 463/460 ms；没有生产数据改写。
 
 第 26 轮没有新增拒绝实验；仅保留上述窄匹配护栏，未执行历史数据合并。
+
+第 27 轮没有新增拒绝实验；事故标题修复通过固定回放和远端回归后保留，未执行历史标题回填。
 
 ## Needs user decision
 

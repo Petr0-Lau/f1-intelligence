@@ -62,6 +62,10 @@
 - `verified` The real RacingNews365 article and its `@Racingnews365c` List post previously classified as `RELATED_STORY` at 0.542 and occupied two Stories; the deployed replay now classifies them as `SAME_STORY` at 0.99. A temporary in-memory attach replay selected the existing Story; production rows were not merged or rewritten.
 - `verified` Iteration 026 remote tests (70), local tests (86), compileall, and mobile typecheck passed. The service remains active/enabled and Twikit remains primary healthy with zero fallback; full List freshness remains `timeline_unverified`.
 
+- `verified` Iteration 027 tightens the deterministic accident headline boundary: `injured` alone no longer implies a crash, `pit` requires a word boundary, idiomatic `by accident` is excluded, and watercraft incidents do not inherit a Grand Prix context. A neutral `F1` subject is used when no driver/team is identified.
+- `verified` Replaying the same 15 real accident/injury titles that exposed the issue reduced invented default race context 8 → 0, injured-only false accidents 2 → 0, `hospital`→strategy false positives 1 → 0, and idiomatic `by accident` crashes 1 → 0. Event-specific Dutch GP crash output remained intact; no stored rows were rewritten.
+- `verified` Iteration 027 remote tests (70), local tests (86), compileall, and mobile typecheck passed. The service is active/enabled and Twikit is primary healthy with 0 fallback; full List freshness remains `timeline_unverified`.
+
 ## Overnight operating rule
 
 Each heartbeat observes first, selects at most one high-value hypothesis, makes a reversible branch-local change only when a measurable baseline exists, tests it, and records keep/revert evidence. Level 3 operations and paid-model expansion require an entry in `NEEDS_USER_APPROVAL.md`.

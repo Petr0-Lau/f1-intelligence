@@ -108,3 +108,10 @@
 - `verified` The first Story detail opened with title, `导语`, conservative `正文`, coverage status, source previews, and original-source links; no visible application error or framework overlay appeared.
 - `verified` `npm run typecheck` passed. No frontend files, routes, or payload contracts changed; the experiment is an ingestion/matching boundary.
 - `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit.
+
+## 2026-08-31 iteration 027 check
+
+- `verified` Local Expo Web rendered the deployed real-data Today feed; cards showed titles, leads, entities, source counts, and relative update times without a visible error overlay.
+- `verified` Clicking the first card opened Story detail with title, `导语`, conservative `正文`, coverage status, source preview, and original-source links.
+- `verified` `npm run typecheck` passed. No frontend files, routes, or API payload contracts changed; the experiment is deterministic headline enrichment only.
+- `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit.

@@ -37,3 +37,5 @@ Iteration 024 added a deterministic write/display guard for source-language heur
 Iteration 025 added four deterministic branches for observed English headline phrase families and a bounded display-only replay for historic generic titles. The fixed sample and production replay improved template rates, but this is not an accuracy or readability judge. AI remains disabled; no provider tokens, prompt calls, retries, or cost were used. Multilingual semantic quality and live-provider quality remain unverified.
 
 Iteration 026 changed only deterministic Story matching for one observed article/social pair. AI remains disabled; no provider tokens, prompts, retries, quality scores, or cost were used. The pair replay improvement is a clustering signal, not an AI-quality measurement.
+
+Iteration 027 changed only deterministic headline classification. It removed four observed lexical false positives in a fixed real-title replay; AI remains disabled, with no provider tokens, prompts, retries, quality scores, or cost. This is an accuracy guard, not evidence of live-provider quality or multilingual semantic coverage.
