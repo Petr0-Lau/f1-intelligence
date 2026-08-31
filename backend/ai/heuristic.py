@@ -106,7 +106,7 @@ STOPWORDS = {
 }
 
 NON_F1_SERIES = (
-    "indycar", "indy nxt", "nascar", "motogp", "moto gp", "formula e", "formula-e",
+    "indy", "indycar", "indy nxt", "nascar", "motogp", "moto gp", "formula e", "formula-e",
     "etrc", "world endurance", "wec", "rally", "rallying", "wrc",
 )
 
@@ -199,6 +199,20 @@ def tokenize(value: str) -> set[str]:
 
 def _contains_term(text: str, term: str) -> bool:
     return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text) is not None
+
+
+def is_explicit_non_f1_only(title: str, entity_names: set[str] | None = None) -> bool:
+    """Return true only for a title anchored to another racing series."""
+    lowered = title.casefold()
+    explicit_non_f1 = any(_contains_term(lowered, term) for term in NON_F1_SERIES)
+    title_f1_anchor = any(
+        _contains_term(lowered, term)
+        for term in ("formula 1", "formula one", "f1", "grand prix")
+    )
+    meaningful_entities = {
+        normalize_name(name) for name in (entity_names or set())
+    } - {"fia"}
+    return explicit_non_f1 and not title_f1_anchor and not meaningful_entities
 
 
 def _find_entities(text: str) -> list[Entity]:
@@ -295,11 +309,9 @@ def enrich(raw: RawContent, source_tier: str) -> Enrichment:
     topics = match_topics(match_text)
     entities = _find_entities(match_text)
     meaningful_entities = [entity for entity in entities if entity.normalized_name != "fia"]
-    title_lower = match_text.casefold()
-    explicit_non_f1 = any(_contains_term(title_lower, term) for term in NON_F1_SERIES)
-    title_f1_anchor = any(_contains_term(title_lower, term) for term in ("formula 1", "formula one", "f1", "grand prix"))
-    relevant = (relevance > 0 or bool(meaningful_entities)) and not (
-        explicit_non_f1 and not title_f1_anchor and not meaningful_entities
+    relevant = (relevance > 0 or bool(meaningful_entities)) and not is_explicit_non_f1_only(
+        match_text,
+        {entity.normalized_name for entity in meaningful_entities},
     )
     certainty, confirmation = _certainty(raw.title, source_tier == "OFFICIAL")
     title_zh = _translate_title(raw.title, entities)

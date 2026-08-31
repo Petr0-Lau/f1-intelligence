@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from fastapi.testclient import TestClient
 
-from backend.ai.heuristic import enrich
+from backend.ai.heuristic import enrich, is_explicit_non_f1_only
 from backend.ranking import story_score
 from backend.sources.base import RawContent
 from backend.ingestion import _content_id
@@ -153,6 +153,23 @@ def test_non_f1_series_item_is_not_relevant_without_an_f1_title_anchor():
         discovered_at="2026-08-26T00:00:00+00:00", fetched_at="2026-08-26T00:00:00+00:00",
     )
     assert not enrich(raw, "SPECIALIST_MEDIA").is_f1_relevant
+
+
+def test_indy_item_with_f1_term_in_body_is_not_relevant():
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="8b",
+        url="https://example.com/indy", canonical_url="https://example.com/indy",
+        title="Indy: O’Ward recovers from bad pit stop to win Milwaukee race 2",
+        content="The footer also links to Formula 1 coverage.", author=None, language="en",
+        published_at="2026-08-26T00:00:00+00:00", discovered_at="2026-08-26T00:00:00+00:00",
+        fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    assert not enrich(raw, "SPECIALIST_MEDIA").is_f1_relevant
+
+
+def test_historic_non_f1_visibility_guard_preserves_f1_crossover():
+    assert is_explicit_non_f1_only("Palou wins the Indy title", set())
+    assert not is_explicit_non_f1_only("Tsunoda considers IndyCar as F1 options narrow", {"yuki tsunoda"})
 
 
 def test_f1_crossover_with_non_f1_series_remains_relevant():
