@@ -96,7 +96,9 @@ def _needs_conservative_body(body: str, provider_status: str, coverage: str) -> 
     return (
         provider_status != "live"
         and coverage == "FULLTEXT"
-        and _ascii_letter_ratio(body) >= 0.50
+        # Heuristic source-language text is emitted at the start of the draft;
+        # sampling avoids scanning every long body while preserving the guard.
+        and _ascii_letter_ratio(body[:256]) >= 0.50
     )
 
 
