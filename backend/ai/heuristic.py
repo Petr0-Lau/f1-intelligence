@@ -107,7 +107,7 @@ STOPWORDS = {
 
 NON_F1_SERIES = (
     "indy", "indycar", "indy nxt", "nascar", "motogp", "moto gp", "formula e", "formula-e",
-    "etrc", "world endurance", "wec", "rally", "rallying", "wrc",
+    "etrc", "world endurance", "wec", "rally", "rallying", "wrc", "euro rx", "euro rx1", "euro-rx",
 )
 
 TRANSLATIONS = {

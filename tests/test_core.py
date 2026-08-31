@@ -167,6 +167,18 @@ def test_indy_item_with_f1_term_in_body_is_not_relevant():
     assert not enrich(raw, "SPECIALIST_MEDIA").is_f1_relevant
 
 
+def test_euro_rx_item_with_f1_term_in_body_is_not_relevant():
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="8c",
+        url="https://example.com/euro-rx", canonical_url="https://example.com/euro-rx",
+        title="Pailler delivers home masterclass to claim maiden Euro RX victory in France",
+        content="The footer also links to Formula 1 coverage.", author=None, language="en",
+        published_at="2026-08-26T00:00:00+00:00", discovered_at="2026-08-26T00:00:00+00:00",
+        fetched_at="2026-08-26T00:00:00+00:00",
+    )
+    assert not enrich(raw, "SPECIALIST_MEDIA").is_f1_relevant
+
+
 def test_historic_non_f1_visibility_guard_preserves_f1_crossover():
     assert is_explicit_non_f1_only("Palou wins the Indy title", set())
     assert not is_explicit_non_f1_only("Tsunoda considers IndyCar as F1 options narrow", {"yuki tsunoda"})
