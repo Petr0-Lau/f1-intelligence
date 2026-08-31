@@ -359,3 +359,5 @@ Final source-health recheck after the six-request/API window: `verified` 13/30 e
 | Test status | 87 local + 71 remote | 87 local + 71 remote; compileall and typecheck passed | `verified` code and remote verification |
 
 Latency and source-count changes are observational only; the accepted experiment is limited to the fixed Audi title family.
+
+Final post-report recheck: `verified` service remained active, Twikit was healthy at 186 observed / 0 new / 186 duplicate tweets after two direct reads with zero fallback, enabled RSS health was 29/30, and the database had 3,597 Contents, 2,596 Stories, 2,684 Claims, 2,684 Story-content links, and 53 Story-event links. Integrity remained 0 duplicate links / 0 orphan Stories / 0 orphan Story-content links.

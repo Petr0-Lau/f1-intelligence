@@ -152,3 +152,4 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Six sequential remote localhost requests measured Today 482.62 ms, Latest 479.12 ms, and Developing 475.18 ms medians. The small change versus iteration 032 remains scheduler-contended and is not attributed to the title branch.
 - `verified` Service stayed active and `/api/health` stayed responsive; Twikit recovered healthy with a 11,037 ms poll, 93 observed tweets, zero new, and zero fallback. Source health fluctuated during the window, so no performance tuning was attempted.
 - `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
+- `verified` Final post-report runtime recheck remained responsive with Twikit healthy at 186 observed tweets and two direct reads; no latency or fallback regression was observed after the Audi deployment.

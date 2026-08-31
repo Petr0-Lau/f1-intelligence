@@ -103,3 +103,5 @@ Each heartbeat observes first, selects at most one high-value hypothesis, makes 
 - `verified` One exact `Audi issue dampener following bright F1 run` predicate now produces `奥迪连续四场得分后为近期F1势头降温` at intake and through the existing read-time display boundary. Historic Stories remain separate and unchanged.
 - `verified` The fixed replay reduced generic display titles 62 → 60; no source, schema, API contract, prompt, provider, or budget change was made.
 - `verified` Twikit recovered after the prior transient timeout and finished healthy with 93 observed/0 new/93 duplicate tweets and zero fallback; full List freshness remains `timeline_unverified`.
+
+- `verified` Final post-report recheck: Twikit remained healthy with 186 observed/0 new/186 duplicate tweets, two direct 93-item reads, zero fallback, and `timeline_unverified` freshness; 29/30 enabled RSS sources were healthy with ESPN as the sole empty-feed error.
