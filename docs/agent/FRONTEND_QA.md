@@ -57,3 +57,9 @@
 
 - `verified` No frontend code changed. The existing real-data Today/Story-detail smoke and `npm run typecheck` baseline remain applicable.
 - `verified` NewsOnF1 scheduling changed only backend polling cadence; no UI route, payload, or rendering contract changed.
+
+## 2026-08-31 iteration 018 check
+
+- `verified` Local Expo Web rendered the real Today feed; the captured viewport showed the compact masthead/card hierarchy and the generic-title/source-headline fallback with no visible app error.
+- `verified` Clicking the first real Story opened Detail with `正文`, coverage status, source previews, and original-source links. No application error or framework overlay appeared.
+- `verified` `npm run typecheck` passed. No frontend code changed; the stored API sample still shows 38/50 generic titles because this experiment only changes future enrichment.

@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 17
-- Accepted: 16
+- Iterations: 18
+- Accepted: 17
 - Rejected: 1
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 17 轮观察/实验，保留 16 项、拒绝 1 项。第 17 轮确认 NewsOnF1 应用路径读取超时（20.6 秒），仅将其轮询间隔从 1200 秒退避到 3600 秒，保留来源启用和恢复路径；没有删除数据或扩大请求。第 16 轮混合正文候选因原始 Feed 噪声及一条无关 MotoGP 内容仍被拒绝。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 18 轮观察/实验，保留 17 项、拒绝 1 项。第 18 轮针对真实 Latest 50 中的日文标题，增加了受观察样本约束的实体/谓词覆盖；固定回放的泛化率从 64% 降至 56%，没有回写历史 Story。第 17 轮的 NewsOnF1 退避仍保留。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -36,6 +36,9 @@
 - `verified` 迭代 016 的本地真实 Web 烟测仍能打开 Today 与 Story 详情；没有前端代码改动。
 - `verified` 迭代 017 部署后服务 active/enabled；NewsOnF1 仍启用且数据库间隔为 3600 秒。最新 Twikit 快照（03:15:27Z）为 primary healthy、184 条重复推文、0 新增、0 回退；完整 List 新鲜度仍未验证。
 - `verified` 迭代 017 的最新生产数据库（03:17Z）为 3,513 Contents、2,543 Stories、2,625 Claims、2,625 Story-content links、51 Story-event links；相关内容无孤立链接，重复 Story-content links 为 0。
+- `verified` 迭代 018 部署后服务 active/enabled；远端数据库（03:31Z）为 3,517 Contents、2,543 Stories、2,625 Claims、2,625 Story-content links、51 Story-event links，完整性查询仍为 0 重复/孤立关系。
+- `verified` 迭代 018 后 Twikit primary healthy（03:29:16Z），94 条重复推文、0 新增、0 回退；固定远端 Latest 50 仍有 38 条历史泛化标题，未做历史改写。
+- `verified` 迭代 018 的本地真实 Web 首屏/Story 详情和 `npm run typecheck` 通过；截图中明确暴露了上述泛化标题问题，未见应用错误。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -113,6 +116,16 @@ Fix: `verified` changed only the NewsOnF1 scheduler interval from 1200 to 3600 s
 Result: `verified` local (72 tests), focused deployed tests (3), compile checks, active service, and persisted interval passed. `inferred` invalid-attempt opportunities over two hours fall from at most 6 to at most 2; the long-run coverage/recovery trade-off remains unmeasured.
 
 - **Commit:** `d9bd053 fix(sources): back off unreachable NewsOnF1`
+
+### Observed Japanese headline coverage
+
+Problem: `verified` the fixed remote Latest 50 contained 38/50 generic Chinese titles, including Japanese F1 headlines with identifiable names, teams, an event, and explicit signals.
+
+Fix: `verified` added only the observed Japanese aliases, the `イタリアGP` event spelling, non-ASCII alias matching, and bounded title outputs for title contention, upgrades, and performance/future signals.
+
+Result: `verified` same-sample deterministic replay improved from 32/50 to 28/50 generic titles (64% → 56%). Local 73 tests, deployed 55 tests, compile checks, service health, and no-data-mutation checks passed. Live provider quality remains unverified.
+
+- **Commit:** `56e9ed3 fix(heuristic): cover observed Japanese headlines`
 
 ## Rejected experiments
 

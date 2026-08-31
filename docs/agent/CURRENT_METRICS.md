@@ -1,29 +1,29 @@
 # Current Metrics
 
-Captured from the running server on 2026-08-31T03:17Z. These are a baseline snapshot, not an SLO or a 24-hour rate.
+Captured from the running server on 2026-08-31T03:31Z. These are a baseline snapshot, not an SLO or a 24-hour rate.
 
 | Metric | Value | Evidence |
 | --- | ---: | --- |
-| Contents | 3,513 | `verified` latest production database count at 2026-08-31T03:17Z |
-| Stories | 2,543 | `verified` latest production database count at 2026-08-31T03:17Z |
-| Claims | 2,625 | `verified` latest production database count at 2026-08-31T03:17Z |
-| Story-content links | 2,625 | `verified` latest production database count at 2026-08-31T03:17Z |
-| Story-event links | 51 | `verified` latest production database count at 2026-08-31T03:17Z |
-| Available full text | 3,211 | `verified` latest production database count at 2026-08-31T03:17Z |
-| RSS-only / blocked / failed full text | 100 / 120 / 82 | `verified` latest production database count at 2026-08-31T03:17Z |
-| Developing timelines | 19 | `verified` latest production database count at 2026-08-31T03:17Z |
-| Duplicate story-content links | 0 | `verified` latest integrity query at 2026-08-31T03:17Z |
-| Orphan story/content links | 0 / 0 | `verified` latest integrity query at 2026-08-31T03:17Z |
-| RSS source health | 28 healthy, 2 unhealthy (ESPN and NewsOnF1) | `verified` live source query at 2026-08-31T03:17Z; both intervals persisted at 3600s |
-| X source health | 1 healthy, 47 disabled per-source entries | `verified` live snapshot at 2026-08-31T03:15Z |
-| `/api/health` | 21.96–28.16 ms | `verified` three production localhost samples at 2026-08-31T03:16Z |
-| `/api/stories?section=latest&limit=20` | 437.30–601.27 ms | `verified` three production localhost samples at 2026-08-31T03:16Z |
+| Contents | 3,517 | `verified` latest production database count at 2026-08-31T03:31Z |
+| Stories | 2,543 | `verified` latest production database count at 2026-08-31T03:31Z |
+| Claims | 2,625 | `verified` latest production database count at 2026-08-31T03:31Z |
+| Story-content links | 2,625 | `verified` latest production database count at 2026-08-31T03:31Z |
+| Story-event links | 51 | `verified` latest production database count at 2026-08-31T03:31Z |
+| Available full text | 3,215 | `verified` latest production database count at 2026-08-31T03:31Z |
+| RSS-only / blocked / failed full text | 100 / 120 / 82 | `verified` latest production database count at 2026-08-31T03:31Z |
+| Developing timelines | 19 | `verified` latest production database count at 2026-08-31T03:31Z |
+| Duplicate story-content links | 0 | `verified` latest integrity query at 2026-08-31T03:31Z |
+| Orphan story/content links | 0 / 0 | `verified` latest integrity query at 2026-08-31T03:31Z |
+| RSS source health | 28 healthy, 2 unhealthy (ESPN and NewsOnF1) | `verified` live source query at 2026-08-31T03:31Z; both intervals persisted at 3600s |
+| X source health | 1 healthy, 47 disabled per-source entries | `verified` live snapshot at 2026-08-31T03:29Z |
+| `/api/health` | 14.64–15.41 ms | `verified` five production localhost samples at 2026-08-31T03:30Z |
+| `/api/stories?section=latest&limit=20` | 428.55–518.86 ms | `verified` five production localhost samples at 2026-08-31T03:30Z |
 | Confirmed Story displays marked unconfirmed | 3 → 0 | `verified` before/after production integrity query |
 | Live client first screen | failed → rendered | `verified` desktop and 390px Web QA against real API |
 | Exact duplicate paragraphs in heuristic FULLTEXT bodies | 3,710 → 0 | `verified` production scan and post-cleanup query |
-| Heuristic body coverage | 2,274 FULLTEXT / 10 MIXED / 259 RSS_ONLY | `verified` current production database snapshot at 2026-08-31T03:17Z |
+| Heuristic body coverage | 2,274 FULLTEXT / 10 MIXED / 259 RSS_ONLY | `verified` current production database snapshot at 2026-08-31T03:31Z |
 
-Latest source-health observation: `verified` at 2026-08-31T03:17Z, 30 enabled RSS sources include 28 healthy and 2 unhealthy — ESPN (`HTTPError`/empty parsed feed after WAF responses) and NewsOnF1 (`TimeoutError` after a prior success), both with persisted 3600-second intervals. This is a current observation, not a daily success rate.
+Latest source-health observation: `verified` at 2026-08-31T03:31Z, 30 enabled RSS sources include 28 healthy and 2 unhealthy — ESPN (`HTTPError`/empty parsed feed after WAF responses) and NewsOnF1 (`TimeoutError` after a prior success), both with persisted 3600-second intervals. This is a current observation, not a daily success rate.
 
 ## NewsOnF1 timeout backoff — iteration 017
 
@@ -33,6 +33,15 @@ Latest source-health observation: `verified` at 2026-08-31T03:17Z, 30 enabled RS
 | NewsOnF1 interval | 1200 → 3600 seconds | `verified` registry, deployed service, and persisted production source row |
 | Expected invalid attempts per two hours | ≤6 → ≤2 | `inferred` scheduler ceiling from the interval change; long-run count remains unmeasured |
 | Source disabled / data deleted | 0 / 0 | `verified` source remains enabled and production counts were not mutated |
+
+## Japanese headline coverage — iteration 018
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| Stored generic titles in fixed remote Latest 50 | 38 / 50 | `verified` post-deploy API sample; historical Stories were not rewritten |
+| Generic titles after deterministic replay | 32 → 28 / 50 | `verified` same 50 `title_en` values; incremental change from iteration 015 baseline |
+| Generic fallback rate | 64% → 56% | `verified` fixed replay; 4 additional titles became specific |
+| Provider calls / database mutations | 0 / 0 | `verified` heuristic-only code path and unchanged Story count |
 
 ## Headline replay — iteration 015
 

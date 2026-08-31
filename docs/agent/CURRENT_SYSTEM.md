@@ -34,6 +34,9 @@
 - `verified` Iteration 017 keeps NewsOnF1 enabled but persists a 3600-second fetch interval after the observed application-path read timeout; this reduces retry pressure while retaining recovery.
 - `verified` After the iteration 017 restart, the service is active/enabled and Twikit remains the active healthy primary: the latest snapshot saw 184 duplicate tweets, 0 new, 0 consecutive failures, and `fallback_count=0`.
 - `verified` The latest production source query has 28/30 enabled RSS sources healthy; ESPN remains HTTP 403 and NewsOnF1 remains a timeout state with a prior success and the new 3600-second interval.
+- `verified` Iteration 018 extends the deterministic heuristic only for observed Japanese F1 names, the Italian GP spelling, and explicit Japanese headline signals; it affects future intake and does not rewrite stored Stories.
+- `verified` Replaying the same 50 remote `title_en` values through the deployed heuristic reduced generic fallback titles from 32 to 28 (64% to 56%); the stored API sample remains 38/50 because no historical rows were mutated.
+- `verified` After the iteration 018 restart, the service is active/enabled and Twikit remains primary healthy: the latest snapshot saw 94 duplicate tweets, 0 new, 0 consecutive failures, and `fallback_count=0`.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule

@@ -23,6 +23,8 @@
 - `verified` Iteration 017 observed a 20.6s NewsOnF1 application-path read timeout plus slow/empty direct probes. The source remains enabled with a persisted 3600-second interval (previously 1200s); no immediate retry appeared after restart.
 - `verified` Latest post-restart Twikit snapshot at 2026-08-31T03:15:27Z: primary healthy, 184 tweets received (0 new, 184 duplicates), 6,398 ms poll latency, zero consecutive failures, and zero Agent-Reach fallback. Full List freshness remains unverified.
 - `verified` Latest source query at 2026-08-31T03:17Z: 28/30 enabled RSS sources healthy; ESPN remains HTTP 403 and NewsOnF1 remains timeout state with a prior success.
+- `verified` Iteration 018 changed only deterministic headline enrichment; source adapters and polling cadence were unchanged. After restart, Twikit remained primary healthy at 2026-08-31T03:29:16Z with 94 duplicate tweets, 0 new, and zero fallback.
+- `verified` The post-deploy source query still reports 28/30 enabled RSS sources healthy; ESPN remains HTTP 403 and NewsOnF1 remains a timeout state at the persisted 3600-second interval.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
 ## Policy

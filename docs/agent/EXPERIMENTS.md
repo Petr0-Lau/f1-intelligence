@@ -185,3 +185,15 @@
 - **Metric:** `inferred` invalid-attempt ceiling over two hours falls from at most 6 to at most 2 (3× fewer opportunities). Long-run success/coverage and exact retry counts remain unmeasured.
 - **Ceiling / side effect:** recovery can be delayed by up to one hour when the feed returns; do not disable or promote the source without a longer success/coverage sample.
 - **Commit:** `d9bd053 fix(sources): back off unreachable NewsOnF1`
+
+## 018 — Observed Japanese headline coverage
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** the real remote Latest 50 still had 38/50 generic Chinese titles; several Japanese F1 headlines contained identifiable drivers, teams, an event, and explicit signals but were reduced to a generic fallback.
+- **Evidence:** `verified` the remote API sample at 2026-08-31T03:22Z contained five such Japanese headlines (Norris, Perez, Piastri, Mercedes, and a Ferrari/Italian GP engine update). The existing deterministic replay baseline was 32/50 generic after iteration 015.
+- **Hypothesis:** adding only the observed Japanese aliases, the Japanese Italian-GP spelling, and three bounded signal groups will make those headlines more informative without provider calls or changing Story matching.
+- **Change:** add non-ASCII driver matching, Japanese driver/team aliases, `イタリアGP`, and explicit title outputs for title contention, upgrades, and performance/future signals. No historical Story rows were rewritten.
+- **Validation:** `verified` focused tests (21 passed), full local suite (73 passed), compileall, diff check, deployed focused tests (21 passed), deployed full suite (55 passed), deployed compileall, active/enabled service, and five real API latency samples. Replaying the same 50 remote titles after deployment produced 28/50 generic titles (32 → 28).
+- **Metric:** `verified` fixed-sample generic fallback decreased 64% → 56% (4 additional titles), while the stored API sample remains 38/50 because historical data was preserved.
+- **Ceiling / side effect:** this is a narrow observed-language patch; Japanese semantic coverage outside these signals and all other languages remain unmeasured. Do not expand aliases without another labelled sample.
+- **Commit:** `56e9ed3 fix(heuristic): cover observed Japanese headlines`

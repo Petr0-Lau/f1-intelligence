@@ -43,3 +43,10 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Remote `/api/stories?section=latest&limit=20` samples: 437.30–601.27 ms (three localhost samples at 03:16Z).
 - `verified` Remote uvicorn RSS: 110,884 KiB (approximately 108.3 MiB) at 03:17Z.
 - `verified` NewsOnF1 backoff adds no code-path work per request; it reduces opportunities for a blocking 20.6s failed source read. Long-run scheduler latency and coverage impact remain unmeasured.
+
+## Observation — iteration 018
+
+- `verified` Post-deploy remote `/api/health` samples: 14.64–15.41 ms (five localhost samples at 03:30Z), versus the pre-deploy 19.27–24.37 ms sample range.
+- `verified` Post-deploy remote `/api/stories?section=latest&limit=20` samples: 428.55–518.86 ms (five localhost samples at 03:30Z), versus the pre-deploy 431.83–467.47 ms range; this small sample does not establish a regression.
+- `verified` Remote uvicorn RSS: 107,532 KiB (approximately 105.0 MiB) at 03:31Z.
+- `verified` Japanese alias/predicate matching is local deterministic work; no source request, provider call, or schema change was added. Long-run latency and scheduler distributions remain unmeasured.
