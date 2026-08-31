@@ -385,3 +385,14 @@
 - **Result:** `verified` fixed replay generic titles 61 → 60; the post-deploy rolling API sample rendered `拉尔夫·舒马赫遭遇喷气式摩托艇事故` and measured 59/100 generic titles after new data arrived. No provider or extra source request was introduced.
 - **Commit:** `ae074f3 fix(headlines): clarify Ralf Schumacher jet-ski accident`
 - **Ceiling:** `unverified` broader multilingual semantics, global accuracy/readability, live-provider quality, and complete List freshness. Keep this predicate bounded until a labelled benchmark exists.
+
+## 035 — Clarify Italian Grand Prix schedule headline
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the real Today 100 contained a two-source `2026 F1 Italian Grand Prix - Monza Time Schedule` Story with available fulltext, but the card title was the generic `意大利大奖赛相关报道出现新进展`.
+- **Hypothesis:** a narrow 2026 Italian Grand Prix + Monza + schedule predicate can expose the concrete timetable without broad translation or database mutation.
+- **Change:** added one deterministic `_translate_title()` branch and the identical existing read-time display gate. No source, schema, API, provider, budget, or stored-row change.
+- **Validation:** `verified` local 87 tests, remote 71 tests, compileall, service restart, source/health checks, database integrity, six-request API sampling, mobile typecheck, and real Expo Web Today/detail DOM smoke passed; browser error/warn logs were empty.
+- **Result:** `verified` fixed replay generic titles 59 → 58; the post-deploy rolling API sample rendered `2026年F1意大利大奖赛蒙扎赛程一览` and measured 57/100 generic titles after new data arrived. No provider or extra source request was introduced.
+- **Commit:** `982e248 fix(headlines): clarify Italian GP schedule`
+- **Ceiling:** `unverified` broader multilingual semantics, global accuracy/readability, live-provider quality, and complete List freshness. Keep this predicate bounded until a labelled benchmark exists.

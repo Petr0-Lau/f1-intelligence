@@ -2,14 +2,28 @@
 
 ## Summary
 
-- Iterations: 34
-- Accepted: 33
+- Iterations: 35
+- Accepted: 34
 - Rejected: 2
-- Production incidents: 2 short remote restart startup windows during deployment (service recovered, no data loss observed)
+- Production incidents: 3 short remote restart startup windows during deployment (service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 34 轮观察/实验，保留 33 项、拒绝 2 项；第 34 轮针对固定 Today 100 中一条两来源 Ralf Schumacher 喷气式摩托艇事故 BREAKING Story 的泛化标题，加入精确标题护栏。固定回放的泛化标题由 61 降至 60，真实 API 卡片显示具体中文标题；没有新增来源或模型调用。远端重启后 Twikit 恢复 healthy（91 条、0 新、0 fallback），完整 List 轮转尚未完成，不能宣称实时覆盖。
+昨晚完成 35 轮观察/实验，保留 34 项、拒绝 2 项；第 35 轮针对固定 Today 100 中一条由 GPToday 与 RacingNews365 双来源提供的意大利大奖赛赛程 Story 的泛化标题，加入精确标题护栏。固定回放的泛化标题由 59 降至 58，真实 API 卡片显示“2026年F1意大利大奖赛蒙扎赛程一览”；没有新增来源或模型调用。远端重启后 Twikit 恢复 healthy（184 条、1 新、0 fallback），完整 List 轮转尚未完成，不能宣称实时覆盖。
+
+## Iteration 035 — Italian Grand Prix schedule headline coverage
+
+Problem: `verified` the real Today 100 snapshot contained a two-source `2026 F1 Italian Grand Prix - Monza Time Schedule` Story with available fulltext, but the card displayed `意大利大奖赛相关报道出现新进展`.
+
+Hypothesis: `verified` a narrow 2026 Italian Grand Prix + Monza + schedule predicate can expose the concrete timetable without broad translation or historical mutation.
+
+Change: `verified` added the deterministic branch and reused the existing read-time display gate. No source, schema, API, provider, budget, or stored-row change.
+
+Result: `verified` fixed replay generic display titles 59 → 58; the post-deploy rolling API sample rendered `2026年F1意大利大奖赛蒙扎赛程一览` and measured 57/100 generic titles after new data arrived. Remote/local tests (71/87), compileall, mobile typecheck, API sampling, database integrity, and real Expo Web DOM smoke passed. Commit: `982e248`.
+
+Ceiling: `unverified` broader multilingual headline accuracy, live-provider quality, and complete List freshness; keep this exact predicate bounded until a labelled benchmark exists.
+
+Final post-report recheck: `verified` service remained active/enabled and `/api/health` stayed `ok`; Twikit was healthy at 184 observed / 1 new / 183 duplicate tweets, zero fallback, two direct 92-item reads, and `timeline_unverified` freshness. Enabled RSS health was 29/30 with ESPN as the sole empty-feed error. Database counts were 3,609 Contents, 2,603 Stories, 2,692 Claims, 2,692 Story-content links, and 55 Story-event links; integrity stayed clean.
 
 ## Iteration 034 — Ralf Schumacher jet-ski accident headline coverage
 

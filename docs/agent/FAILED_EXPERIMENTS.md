@@ -32,3 +32,5 @@ Iteration 032 added no rejected product experiment. An initial test insertion us
 Iteration 033 added no rejected product experiment. The exact Audi branch passed focused/full tests, remote regression, and the fixed replay; no failed production code or data mutation was retained.
 
 Iteration 034 added no rejected product experiment. The Ralf Schumacher jet-ski accident predicate passed the fixed replay, remote tests, API checks, and DOM smoke; no historical title backfill or data merge was attempted.
+
+Iteration 035 added no rejected product experiment. The Italian Grand Prix schedule predicate passed the fixed replay, remote tests, API checks, and DOM smoke; no historical title backfill or data merge was attempted.

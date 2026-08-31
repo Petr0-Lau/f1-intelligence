@@ -100,6 +100,13 @@ No performance change is justified by one sample. Collect a repeatable distribut
 
 - `verified` Final post-report runtime remained responsive and active; Twikit poll latency was 9,783 ms with healthy primary, 367 observed tweets, 2 new, and zero fallback. This is an upstream monitor signal, not a performance regression attributed to the headline branch.
 
+## Observation — iteration 035
+
+- `verified` The exact Italian GP schedule branch and display gate are bounded string checks; they add no source request, provider call, schema change, database query, or API payload field.
+- `verified` Six sequential remote localhost requests measured Today 487.65 ms, Latest 486.56 ms, and Developing 486.78 ms medians. Compared with the same-round pre-deploy 488.26/486.22/486.73 ms sample, the small variance is scheduler-contended and does not establish a material regression.
+- `verified` Service stayed active and `/api/health` stayed responsive after restart; Twikit recovered healthy with a 2,016 ms poll, 184 observed tweets, 1 new, and zero fallback. No performance tuning was attempted.
+- `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
+
 ## Observation — iteration 031
 
 - `verified` The new branch and display gate are bounded string checks; they add no source request, provider call, schema change, or API payload field.

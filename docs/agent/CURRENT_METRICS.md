@@ -379,3 +379,21 @@ Final post-report recheck: `verified` service remained active, Twikit was health
 The accepted change is limited to one observed headline family; no provider call, source request, schema change, historical write, or data merge was made.
 
 Final post-report recheck: `verified` service remained active/enabled; Twikit was healthy at 367 observed / 2 new / 365 duplicate tweets with zero fallback, four direct reads and 93 items in the latest read; 29/30 enabled RSS sources were healthy with ESPN as the sole empty-feed error. Database counts were 3,603 Contents, 2,599 Stories, 2,687 Claims, 2,687 Story-content links, and 53 Story-event links; integrity remained 0 duplicate links / 0 orphan Stories / 0 orphan Story-content links / 0 relevant-unlinked Content.
+
+## Italian Grand Prix schedule headline coverage — iteration 035
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Fixed Today sample generic Chinese titles | 59 / 100 | 58 / 100 | `verified` same `/tmp/f1-today-035b.json` replay through the display boundary |
+| Observed Italian GP schedule card | 1 generic | 1 concrete | `verified` Story `story_0cc77f9e1c40` renders `2026年F1意大利大奖赛蒙扎赛程一览`; two linked sources have `AVAILABLE` fulltext |
+| Remote API median latency (Today / Latest / Developing) | 488.26 / 486.22 / 486.73 ms | 487.65 / 486.56 / 486.78 ms | `verified` six sequential localhost requests per section; scheduler-contended, no material regression established |
+| Stored Contents / Stories | 3,605 / 2,600 | 3,609 / 2,603 | `verified` remote read-only counts; scheduler added four Contents and three Stories during the window |
+| Claims / Story-content / Story-event links | 2,688 / 2,688 / 53 | 2,692 / 2,692 / 55 | `verified` remote read-only counts |
+| Database integrity | 0 / 0 / 0 | 0 / 0 / 0 | `verified` duplicate links / orphan Stories / orphan Story-content links |
+| Enabled RSS source health | 29 / 30 healthy | 29 / 30 healthy | `verified` ESPN remains the sole enabled empty-feed error |
+| Twikit primary | healthy, 461 observed / 4 new / 457 duplicate | healthy, 184 observed / 1 new / 183 duplicate | `verified` final `/api/health`; zero fallback, two direct 92-item reads, `timeline_unverified` |
+| Test status | 87 local + 71 remote | 87 local + 71 remote; compileall and typecheck passed | `verified` |
+
+The accepted change is limited to one observed schedule headline family; no provider call, source request, schema change, historical write, or data merge was made.
+
+Final post-report recheck: `verified` service remained active/enabled; Twikit was healthy at 184 observed / 1 new / 183 duplicate tweets with zero fallback and `timeline_unverified` freshness; 29/30 enabled RSS sources were healthy. Database counts were 3,609 Contents, 2,603 Stories, 2,692 Claims, 2,692 Story-content links, and 55 Story-event links; integrity remained clean.
