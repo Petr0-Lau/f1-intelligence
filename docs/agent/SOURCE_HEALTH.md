@@ -72,3 +72,9 @@ Use current observed success, latency, parse failure, duplication, and editorial
 - `verified` 30 sources were enabled and 29 healthy after deployment; `espn-f1` remained the sole enabled empty-feed error.
 - `verified` Twikit remained the active primary: 186 observations, 1 new, 185 duplicates, zero fallback, zero consecutive failures, and `timeline_unverified` freshness. The latest poll was healthy but latency was 16,726 ms; this is a monitor signal, not a new tuning experiment.
 - `unverified` Full List freshness, source-level daily success rates, and breaking-news latency remain unmeasured. No source priority or interval changed this iteration.
+
+## Iteration 032 observation
+
+- `verified` The post-deploy source snapshot had 30 enabled RSS sources, 24 healthy, and six error rows from transient TLS/URL timeouts or the existing ESPN empty-feed condition. No source priority, interval, enabled state, or adapter changed in this headline experiment.
+- `verified` Twikit remained the active primary with no Agent-Reach fallback; after restart its first poll timed out once, leaving `primary_health=degraded`, `consecutive_failures=1`, and no successful post-restart read in the final snapshot. This is a monitor signal, not evidence to expand requests or switch providers.
+- `unverified` Full private-List freshness, per-source daily rates, breaking-news latency, and reliability scores remain unmeasured. The existing `timeline_unverified` boundary is preserved.

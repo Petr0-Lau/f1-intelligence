@@ -89,3 +89,10 @@ Each heartbeat observes first, selects at most one high-value hypothesis, makes 
 - `verified` The same narrow predicate is allowed at the read-time display boundary for historic generic rows; it does not broaden generic replay or change API contracts.
 - `verified` Remote service restarted active with Twikit primary healthy and zero fallback; no source or model call was added.
 - `unverified` This covers only the observed Antonelli phrase family; broader multilingual headline accuracy and full List freshness remain open.
+
+## Iteration 032 — Pirelli/Alonso safety headline coverage
+
+- `verified` A fixed 100-card Today snapshot contained two identical Pirelli/Fernando Alonso safety-report cards using the generic Chinese fallback; the concrete source headline names unusual failure and resumed safety talks.
+- `verified` One narrow Pirelli + Alonso + safety-talks + failure predicate now produces `费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论` at intake and at the existing read-time display boundary. Historic Stories remain separate and unchanged.
+- `verified` The fixed replay reduced generic display titles 64 → 62; both matching cards became concrete. No source, schema, API contract, prompt, provider, or budget change was made.
+- `unverified` The final remote restart snapshot had Twikit primary `degraded` after one timeout with no fallback; full List freshness and broader multilingual headline quality remain open.

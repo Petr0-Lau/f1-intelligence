@@ -325,3 +325,19 @@ The guard remains limited to the measured phrase plus two concrete entities and 
 | Test status | — | 87 local + 71 remote; compileall and mobile typecheck passed | `verified` |
 
 The branch is intentionally limited to the measured driver/year/difficulty combination; no live AI tokens or extra source requests were used.
+
+## Pirelli/Alonso safety headline coverage — iteration 032
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Fixed Today sample generic Chinese titles | 64 / 100 | 62 / 100 | `verified` replay of `/tmp/f1-today-032.json` through the display boundary |
+| Observed Pirelli/Alonso safety cards | 2 generic | 2 concrete | `verified` both IDs in the fixed replay render the same factual safety headline |
+| Remote API median latency (Today / Latest / Developing) | 522.13 / 493.67 / 482.65 ms | 473.76 / 472.20 / 472.47 ms | `verified` six sequential localhost requests per section; scheduler-contended sample |
+| Stored Contents / Stories | 3,582 / 2,581 | 3,582 / 2,581 | `verified` remote read-only counts; no historical write or migration |
+| Claims / Story-content / Story-event links | 2,669 / 2,669 / 53 | 2,669 / 2,669 / 53 | `verified` remote read-only counts |
+| Database integrity | 0 / 0 / 0 | 0 / 0 / 0 | `verified` duplicate links / orphan Stories / orphan Story-content links |
+| Enabled RSS source health | 29 / 30 healthy | 24 / 30 healthy | `verified` post-deploy source snapshot; six transient/error rows, ESPN empty-feed persists |
+| Twikit primary | healthy, 466 observed / 1 new / 465 duplicate | degraded after 1 timeout, no fallback | `verified` final `/api/health`; full List freshness remains `timeline_unverified` |
+| Test status | 87 local + 71 remote | 87 local + 71 remote; compileall and typecheck passed | `verified` code and remote verification |
+
+The headline result is a fixed-snapshot template-rate improvement, not a global accuracy or readability score. Source and Twikit health were observed only; no cadence or fallback change was attempted.

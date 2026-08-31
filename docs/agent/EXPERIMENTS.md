@@ -350,3 +350,15 @@
 - **Result:** `verified` the fixed 100-card replay reduced generic titles 65 → 63; two observed live cards now display `基米·安东内利将2025赛季困难转化为2026年争冠动力`. A later rolling sample measured 64 generic cards, so this is a narrow phrase-rate result rather than a global quality claim.
 - **Commit:** `6295062 fix(headlines): clarify Antonelli 2025 to 2026 story`
 - **Ceiling:** `unverified` broader multilingual semantics, live-provider quality, and long-run readability. Keep the predicate narrow until a labelled headline benchmark exists.
+
+## 032 — Clarify Pirelli/Alonso safety headlines
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` two identical cards in a fixed 100-story Today snapshot represented the same Pirelli/Fernando Alonso safety report but displayed the generic `费尔南多·阿隆索相关报道出现新进展` title.
+- **Evidence:** `verified` the source headline was `Pirelli open to resuming key F1 safety talks after unusual Fernando Alonso failure`; both stored rows were independently replayed as `SAME_STORY/1.0`, so this experiment targets title clarity rather than historical merging.
+- **Hypothesis:** a narrow Pirelli + Alonso + `safety talks` + `failure` predicate can expose the concrete event without broad translation or risky merges.
+- **Change:** added one deterministic `_translate_title()` branch and the identical read-time display gate. No source, schema, API, prompt, provider, budget, or stored-row change.
+- **Validation:** `verified` local 30 focused / 87 full tests, remote 71 tests, compileall, mobile typecheck, service restart, database integrity, six-request API sampling, and real Expo Web Today/detail DOM smoke passed; browser error/warn logs were empty.
+- **Result:** `verified` the fixed 100-card replay changed generic display titles 64 → 62; both observed cards render `费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论`. Remote API remained responsive; no source or AI request was added.
+- **Commit:** `64e26dd fix(headlines): clarify Pirelli Alonso safety story`
+- **Ceiling:** `unverified` broader multilingual semantics, global accuracy/readability, live-provider quality, and complete List freshness. Keep the predicate bounded until a labelled benchmark exists.

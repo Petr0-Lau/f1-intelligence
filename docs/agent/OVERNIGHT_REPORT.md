@@ -2,20 +2,28 @@
 
 ## Summary
 
-- Iterations: 31
-- Accepted: 30
+- Iterations: 32
+- Accepted: 31
 - Rejected: 2
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 31 轮观察/实验，保留 30 项、拒绝 2 项；第 31 轮针对真实 Today 样本中英语/葡萄牙语/意大利语 Antonelli“2025 困难→2026 争冠”标题均被泛化的问题，加入窄实体 + 年份 + 困难信号护栏。固定 100 卡片回放的泛化标题由 65 降至 63，两张实时卡片获得具体中文标题；没有新增来源或模型调用。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文中文质量仍需受预算约束的真实样本评估。
+昨晚完成 32 轮观察/实验，保留 31 项、拒绝 2 项；第 32 轮针对固定 Today 100 卡片中两张 Pirelli/Fernando Alonso 安全报道使用泛化标题的问题，加入窄实体 + `safety talks` + `failure` 护栏。固定回放的泛化标题由 64 降至 62，两张卡片获得具体中文标题；没有新增来源或模型调用。远端重启后的 Twikit 首次轮询出现一次 timeout，仍未触发 Agent-Reach fallback，完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖。
 
 ## System Health
 
-- `verified` Iteration 031 final runtime: service active, 30 sources enabled / 29 healthy (`espn-f1` is the only enabled empty-feed error), Twikit primary healthy with 186 observations (1 new, 185 duplicates), zero fallback, and `timeline_unverified` full-List freshness. The final Twikit poll latency was 16,726 ms and is recorded for monitoring, not treated as a code regression.
-- `verified` Iteration 031 database: 3,582 Contents, 2,581 Stories, 2,669 Claims, 2,669 Story-content links, 53 Story-event links; duplicate Story-content links and orphan Stories/links were 0/0/0.
-- `verified` Iteration 031 API medians after restart were 488.29/488.09/492.65 ms for Today/Latest/Developing (six sequential samples each); this small scheduler-contended increase did not trigger rollback. Local/remote tests, compileall, mobile typecheck, and real Expo Web DOM smoke passed.
+- `verified` Iteration 032 final runtime: service active, `/api/health` status `ok`, 30 sources enabled, and Twikit primary still active with no Agent-Reach fallback. The post-restart snapshot recorded one Twikit timeout (`primary_health=degraded`, `consecutive_failures=1`); full List freshness remains `timeline_unverified`.
+- `verified` Iteration 032 database: 3,582 Contents, 2,581 Stories, 2,669 Claims, 2,669 Story-content links, 53 Story-event links; duplicate Story-content links and orphan Stories/links were 0/0/0.
+- `verified` Iteration 032 API medians after deployment were 473.76/472.20/472.47 ms for Today/Latest/Developing (six sequential samples each); this scheduler-contended sample is not claimed as a code-level latency improvement. Local/remote tests, compileall, mobile typecheck, and real Expo Web DOM smoke passed.
+
+### Pirelli/Alonso safety headline coverage
+
+Problem: `verified` two identical cards in a fixed Today snapshot used `费尔南多·阿隆索相关报道出现新进展` despite a source headline naming an unusual failure and resumed safety talks.
+
+Fix: `verified` added one deterministic Pirelli + Alonso + `safety talks` + `failure` branch and reused the existing read-time display gate. Historic Stories and source evidence were not rewritten.
+
+Result: `verified` fixed-snapshot generic titles fell 64 → 62; both observed cards render `费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论`. No source, AI, schema, or API contract change was made. Commit: `64e26dd`.
 
 - `verified` RSS snapshot at 2026-08-31T02:02Z: 29 of 30 enabled sources healthy; ESPN remains an empty/WAF feed and is still enabled with a 3600-second interval. The earlier F1 Analysis 429 recovered; no new retry was logged after the restart during the observation window.
 - `verified` Twikit primary累计观察到 117 条推文、10 条新增、无 Agent-Reach 回退；重启后计数已归零但健康状态正常。
@@ -272,6 +280,10 @@ Result: `verified` the fixed 100-card replay reduced generic titles from 65 to 6
 第 29 轮没有新增拒绝实验；两个 Norris 合同短语门控通过固定样本、远端测试与 DOM 烟测后保留，未执行历史标题回填。
 
 第 30 轮没有新增拒绝产品实验；实现中的一次缺失导入由本地测试即时发现并修正，最终远端测试与回放通过，未保留数据变更。
+
+第 31 轮没有新增拒绝实验；意大利语变体测试暴露 `momenti difficili` 与显式 `2025` 标记的差异，护栏在提交前收紧。
+
+第 32 轮没有新增拒绝产品实验；初始测试插入误用了其他函数的 `common` fixture，`NameError` 在本地测试中被发现并修正，未保留失败状态。
 
 ## Needs user decision
 

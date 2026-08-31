@@ -105,6 +105,13 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Service restart recovered; Twikit primary was healthy with zero fallback at the final check, although the observed poll latency was 16,726 ms and remains a monitoring signal.
 - `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
 
+## Observation — iteration 032
+
+- `verified` The new Pirelli/Alonso branch and display gate are bounded string checks; they add no source request, provider call, schema change, database query, or API payload field.
+- `verified` Six sequential remote localhost requests measured Today 473.76 ms, Latest 472.20 ms, and Developing 472.47 ms medians. This was faster than the prior 522.13/493.67/482.65 ms sample but remains scheduler-contended and does not prove a code-level latency improvement.
+- `verified` The service stayed active and `/api/health` stayed responsive after restart; Twikit had one timeout and no fallback in the final snapshot. This is an upstream monitor signal, not a headline-code regression.
+- `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
+
 ## Observation — iteration 026
 
 - `verified` The new matching guard runs in-memory during candidate classification and adds no API serialization, source, database, provider, or frontend request. Remote Today/Latest list samples after deployment were 484.05/489.63 ms medians (10 requests each), versus the prior iteration's approximately 463/460 ms samples; this small scheduler-contended sample does not establish a material regression.
