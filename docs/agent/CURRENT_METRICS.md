@@ -310,3 +310,18 @@ The gate is intentionally limited to the two observed Norris phrase families. It
 | Test status | — | 87 local + 71 remote; compileall and mobile typecheck passed | `verified` |
 
 The guard remains limited to the measured phrase plus two concrete entities and title overlap; historic rows are intentionally not rewritten.
+
+## Multilingual Antonelli headline coverage — iteration 031
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Real Today sample | 100 cards | 100 cards | `verified` remote `/api/stories?section=today&limit=100` before/after deployment |
+| Generic Chinese titles | 65 | 63 | `verified` fixed sample replay; a later rolling sample was 64 |
+| Observed Antonelli difficulty cards | 2 generic cards | 2 specific cards | `verified` Portuguese and Italian rows now render `基米·安东内利将2025赛季困难转化为2026年争冠动力`; English variant passes the same replay |
+| API median latency (Today / Latest / Developing) | 476.580 / 469.531 / 476.911 ms | 488.29 / 488.09 / 492.65 ms | `verified` six sequential remote localhost requests after restart; small scheduler-contended increase, no material regression established |
+| Stored Contents / Stories | 3,568 / 2,571 | 3,582 / 2,581 | `verified` remote read-only counts; scheduler observed new evidence, no migration or manual backfill |
+| Claims / Story-content / Story-event links | 2,657 / 2,657 / 51 | 2,669 / 2,669 / 53 | `verified` remote read-only counts |
+| Database integrity | 0 / 0 / 0 | 0 / 0 / 0 | `verified` duplicate Story-content links / orphan Stories / orphan Story-content links |
+| Test status | — | 87 local + 71 remote; compileall and mobile typecheck passed | `verified` |
+
+The branch is intentionally limited to the measured driver/year/difficulty combination; no live AI tokens or extra source requests were used.

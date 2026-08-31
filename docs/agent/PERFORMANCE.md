@@ -98,6 +98,13 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` The phrase gate adds no source, database, provider, or frontend request; health remained roughly 4–7 ms in the final checks.
 - `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
 
+## Observation — iteration 031
+
+- `verified` The new branch and display gate are bounded string checks; they add no source request, provider call, schema change, or API payload field.
+- `verified` Six sequential remote localhost requests measured Today 488.29 ms, Latest 488.09 ms, and Developing 492.65 ms medians after deployment. Compared with the prior 476.580/469.531/476.911 ms sample, this small scheduler-contended increase does not establish a material regression.
+- `verified` Service restart recovered; Twikit primary was healthy with zero fallback at the final check, although the observed poll latency was 16,726 ms and remains a monitoring signal.
+- `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
+
 ## Observation — iteration 026
 
 - `verified` The new matching guard runs in-memory during candidate classification and adds no API serialization, source, database, provider, or frontend request. Remote Today/Latest list samples after deployment were 484.05/489.63 ms medians (10 requests each), versus the prior iteration's approximately 463/460 ms samples; this small scheduler-contended sample does not establish a material regression.

@@ -2,16 +2,20 @@
 
 ## Summary
 
-- Iterations: 30
-- Accepted: 29
+- Iterations: 31
+- Accepted: 30
 - Rejected: 2
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 30 轮观察/实验，保留 29 项、拒绝 2 项；第 30 轮针对真实数据中同一 Liam Lawson/Red Bull 事件被拆成 3 个 Story 的问题，加入窄短语 + 标题实体护栏。六个方向性回放由 `RELATED_STORY/0.333` 变为 `SAME_STORY/0.99–1.0`，只读 attach 回放选择已有 Story，历史数据未合并。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文中文质量仍需受预算约束的真实样本评估。
+昨晚完成 31 轮观察/实验，保留 30 项、拒绝 2 项；第 31 轮针对真实 Today 样本中英语/葡萄牙语/意大利语 Antonelli“2025 困难→2026 争冠”标题均被泛化的问题，加入窄实体 + 年份 + 困难信号护栏。固定 100 卡片回放的泛化标题由 65 降至 63，两张实时卡片获得具体中文标题；没有新增来源或模型调用。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
+
+- `verified` Iteration 031 final runtime: service active, 30 sources enabled / 29 healthy (`espn-f1` is the only enabled empty-feed error), Twikit primary healthy with 186 observations (1 new, 185 duplicates), zero fallback, and `timeline_unverified` full-List freshness. The final Twikit poll latency was 16,726 ms and is recorded for monitoring, not treated as a code regression.
+- `verified` Iteration 031 database: 3,582 Contents, 2,581 Stories, 2,669 Claims, 2,669 Story-content links, 53 Story-event links; duplicate Story-content links and orphan Stories/links were 0/0/0.
+- `verified` Iteration 031 API medians after restart were 488.29/488.09/492.65 ms for Today/Latest/Developing (six sequential samples each); this small scheduler-contended increase did not trigger rollback. Local/remote tests, compileall, mobile typecheck, and real Expo Web DOM smoke passed.
 
 - `verified` RSS snapshot at 2026-08-31T02:02Z: 29 of 30 enabled sources healthy; ESPN remains an empty/WAF feed and is still enabled with a 3600-second interval. The earlier F1 Analysis 429 recovered; no new retry was logged after the restart during the observation window.
 - `verified` Twikit primary累计观察到 117 条推文、10 条新增、无 Agent-Reach 回退；重启后计数已归零但健康状态正常。
@@ -237,6 +241,17 @@ The real Today 30-card sample contained two Norris/McLaren contract headlines wi
 Three real Stories represented one Liam Lawson/Red Bull `most challenging` event across GPToday, RacingNews365, and the X List. The previous stored-entity replay returned `RELATED_STORY/0.333`; a phrase-specific guard now recovers title entities and returns `SAME_STORY/0.99–1.0` while retaining two-entity and title-overlap gates. A transaction-rolled-back attach replay selected the existing Story; historic rows remain unchanged.
 
 - **Commit:** `90c288a fix(stories): merge observed Lawson return pair`
+
+### Multilingual Antonelli headline coverage
+
+Problem: `verified` a real Today sample contained Portuguese and Italian Antonelli reports (with an English benchmark variant) whose concrete 2025/2026 difficulty context was hidden behind generic Chinese titles.
+
+Fix: `verified` added one narrow deterministic branch requiring the Antonelli entity, both years, and an observed difficulty signal; the same predicate is used only by the existing historic display gate.
+
+Result: `verified` the fixed 100-card replay reduced generic titles from 65 to 63, and two live cards now render `基米·安东内利将2025赛季困难转化为2026年争冠动力`. Remote tests, compileall, service health, database integrity, API sampling, mobile typecheck, and real Expo Web DOM smoke passed. No new source or AI call was made.
+
+- **Commit:** `6295062 fix(headlines): clarify Antonelli 2025 to 2026 story`
+- **Ceiling:** `unverified` broader multilingual headline accuracy, live-provider quality, and complete List freshness; this phrase family remains intentionally bounded.
 
 ## Rejected experiments
 

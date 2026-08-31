@@ -82,3 +82,10 @@
 ## Overnight operating rule
 
 Each heartbeat observes first, selects at most one high-value hypothesis, makes a reversible branch-local change only when a measurable baseline exists, tests it, and records keep/revert evidence. Level 3 operations and paid-model expansion require an entry in `NEEDS_USER_APPROVAL.md`.
+
+## Iteration 031 — multilingual Antonelli headline coverage
+
+- `verified` The deterministic headline path now recognizes the observed Kimi Antonelli 2025-difficulty/2026-championship wording in English, Portuguese, and Italian when the driver, both years, and a difficulty signal are present.
+- `verified` The same narrow predicate is allowed at the read-time display boundary for historic generic rows; it does not broaden generic replay or change API contracts.
+- `verified` Remote service restarted active with Twikit primary healthy and zero fallback; no source or model call was added.
+- `unverified` This covers only the observed Antonelli phrase family; broader multilingual headline accuracy and full List freshness remain open.

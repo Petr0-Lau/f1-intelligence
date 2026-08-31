@@ -339,3 +339,14 @@
 - **Result:** `verified` all six directional pair replays now return `SAME_STORY` at 0.99–1.0. The production database still preserves the three historic rows, generic-title display count stayed 67/100, and API medians remained 476.580/469.531/476.911 ms for Today/Latest/Developing. No provider call or extra source request was made.
 - **Commit:** `90c288a fix(stories): merge observed Lawson return pair`
 - **Ceiling:** `unverified` broader fuzzy/multilingual clustering precision, recall, long-run duplicate reduction, live-provider quality, and complete List freshness. Keep this phrase-specific guard bounded until a labelled benchmark exists.
+
+## 031 — Clarify multilingual Antonelli 2025-to-2026 headlines
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` a rolling real Today sample contained two generic Antonelli cards for the same 2025-difficulty/2026-championship theme; the English, Portuguese, and Italian source variants carried concrete years and difficulty wording.
+- **Hypothesis:** a bounded driver + year pair + difficulty-signal predicate can produce one factual Chinese headline for this observed family without broad multilingual guessing.
+- **Change:** added one deterministic `_translate_title()` branch and the identical predicate to the existing read-time display gate. No schema, source, API, prompt, provider, or budget change.
+- **Validation:** `verified` local 87 tests, remote 71 tests, compileall, service restart, source/health checks, database integrity, API latency sampling, mobile typecheck, and real Expo Web Today/detail DOM smoke passed; browser error/warn logs were empty.
+- **Result:** `verified` the fixed 100-card replay reduced generic titles 65 → 63; two observed live cards now display `基米·安东内利将2025赛季困难转化为2026年争冠动力`. A later rolling sample measured 64 generic cards, so this is a narrow phrase-rate result rather than a global quality claim.
+- **Commit:** `6295062 fix(headlines): clarify Antonelli 2025 to 2026 story`
+- **Ceiling:** `unverified` broader multilingual semantics, live-provider quality, and long-run readability. Keep the predicate narrow until a labelled headline benchmark exists.

@@ -129,6 +129,13 @@
 - `verified` Browser error/warn logs were empty and `npm run typecheck` passed. No frontend files, routes, or API payload contracts changed; this was a backend matching experiment.
 - `unverified` The DOM smoke did not prove that the three historic Lawson cards were visually merged; the experiment intentionally leaves historic rows separate and only changes future attachment behavior. This was not a screenshot, browser-performance profile, or mobile-device visual audit.
 
+## 2026-08-31 iteration 031 check
+
+- `verified` Local Expo Web rendered the deployed real-data Today feed and exposed the normal card hierarchy with titles, leads, entities, source counts, and update times.
+- `verified` Clicking the first card opened Story detail with `Story`, `导语`, `正文`, `SOURCES`, source preview, and original-source links. Browser error/warn logs were empty.
+- `verified` `npm run typecheck` passed. No frontend files, routes, or API payload contracts changed; this was a backend deterministic headline experiment.
+- `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit; rolling card order means the two Antonelli cards were not required to be the first card.
+
 ## 2026-08-31 iteration 027 check
 
 - `verified` Local Expo Web rendered the deployed real-data Today feed; cards showed titles, leads, entities, source counts, and relative update times without a visible error overlay.

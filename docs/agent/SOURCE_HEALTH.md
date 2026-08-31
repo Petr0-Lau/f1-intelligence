@@ -66,3 +66,9 @@
 ## Policy
 
 Use current observed success, latency, parse failure, duplication, and editorial value as evidence weights. Do not infer truth from a source score, auto-disable a source from a single failed request, or introduce unauthorized scraping paths.
+
+## Iteration 031 observation
+
+- `verified` 30 sources were enabled and 29 healthy after deployment; `espn-f1` remained the sole enabled empty-feed error.
+- `verified` Twikit remained the active primary: 186 observations, 1 new, 185 duplicates, zero fallback, zero consecutive failures, and `timeline_unverified` freshness. The latest poll was healthy but latency was 16,726 ms; this is a monitor signal, not a new tuning experiment.
+- `unverified` Full List freshness, source-level daily success rates, and breaking-news latency remain unmeasured. No source priority or interval changed this iteration.
