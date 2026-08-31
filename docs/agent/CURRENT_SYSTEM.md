@@ -20,7 +20,7 @@
 - `verified` The heuristic editorial path assigns each fact to one certainty-appropriate outline section and removes exact duplicate paragraphs before persisting a Story body.
 - `verified` The relevance boundary rejects explicit non-F1 series coverage unless the title supplies an F1 anchor or a recognized F1 entity; it acts before Story creation for future intake.
 - `verified` A specific, exact source title with a shared extracted entity now attaches as supporting evidence even when no topic marker was recognized; broad roundup titles remain non-mutating.
-- `verified` The deployed reader now exposes rotation-based full-List freshness in `/api/health` without changing the one-member-per-poll cadence. The first live snapshot saw 80 members, 0 members read in the new rotation, and 0 completed rotations.
+- `verified` The deployed reader now exposes rotation-based full-List freshness in `/api/health` without changing the one-member-per-poll cadence. The latest live snapshot saw 80 members, 1 member read in the new rotation, 0 completed rotations, primary healthy, and 0 fallback.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule

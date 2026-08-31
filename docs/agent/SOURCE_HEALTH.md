@@ -7,7 +7,7 @@
 - `verified` Twikit primary health: 38 received tweets, 1 new tweet, 37 duplicates, no Agent-Reach fallback after the compatibility deployment.
 - `verified` Later before-restart observation reached 117 received tweets and 10 new tweets with no fallback. The latest post-restart counters reset to zero but primary health is healthy.
 - `verified` Previous post-restart health snapshot: 137 received, 0 new, 137 duplicates, 1,658 ms poll latency, zero consecutive failures and zero fallback count. This is a single poll, not a full-List freshness measurement.
-- `verified` Latest post-instrumentation snapshot at 2026-08-31T01:15:52Z: primary healthy, 80 List members, 0 members read in the current rotation, 0 completed rotations, oldest unread-member age 12 seconds, and zero fallback count. This is an observation point; the complete 80-member rotation remains unverified.
+- `verified` Latest post-instrumentation snapshot at 2026-08-31T01:18:10Z: primary healthy, 80 List members, 1 member read in the current rotation, 0 completed rotations, oldest unread-member age 153 seconds, 19 tweets received (0 new, 19 duplicates), 1,501 ms poll latency, and zero fallback count. This is an observation point; the complete 80-member rotation remains unverified.
 - `verified` ESPN remains the only enabled source currently reporting an error: live checks observed WAF HTTP 202/403 and an empty parsed feed. NewsOnF1 recovered. Keep ESPN enabled pending a coverage/replacement measurement.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 

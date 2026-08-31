@@ -50,10 +50,10 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 | Metric | Value | Evidence |
 | --- | ---: | --- |
 | List members observed | 80 | `verified` first live `/api/health` snapshot after deployment at 2026-08-31T01:15:52Z |
-| Members read in current rotation | 0 / 80 | `verified` first post-refresh snapshot; member metadata was cached and the first account read was pending |
+| Members read in current rotation | 1 / 80 | `verified` latest live snapshot at 2026-08-31T01:18:10Z; one member timeline read succeeded |
 | Completed full rotations | 0 | `verified` same snapshot; full-list freshness remains unmeasured |
-| Oldest unread-member age | 12 seconds | `verified` conservative rotation-start age in the same snapshot |
-| Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds and `fallback_count=0` |
+| Oldest unread-member age | 153 seconds | `verified` conservative rotation-start age in the same snapshot |
+| Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds, `poll_latency_ms=1501`, and `fallback_count=0` |
 
 ## Not yet measured
 
