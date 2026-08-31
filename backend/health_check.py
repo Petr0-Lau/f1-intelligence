@@ -67,6 +67,14 @@ def assess(x_status: dict[str, Any], source_rows: Iterable[dict[str, Any]]) -> d
             "message": f"X primary has {x_status['consecutive_failures']} consecutive failure(s) pending",
         })
     for list_id, info in list_freshness.items():
+        if info.get("freshness_mode") == "timeline_unverified":
+            severity = max(severity, DEGRADED)
+            findings.append({
+                "id": "ISSUE-002",
+                "severity": "degraded",
+                "message": f"List {list_id} is using direct timeline reads; full-list member freshness remains unverified",
+            })
+            continue
         rotations = info.get("full_rotations_completed", 0)
         oldest = info.get("oldest_member_age_seconds")
         if rotations == 0:

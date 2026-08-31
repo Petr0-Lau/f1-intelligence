@@ -241,6 +241,27 @@ def test_list_rotation_tracks_full_list_freshness(monkeypatch):
     assert status["full_rotations_completed"] == 1
 
 
+def test_successful_list_timeline_reports_unverified_freshness(monkeypatch):
+    fake_utils = ModuleType("twikit.utils")
+    fake_utils.find_dict = lambda value, key, _find_one=True: [value[key]] if key in value else []
+    monkeypatch.setitem(sys.modules, "twikit.utils", fake_utils)
+    monkeypatch.setattr(
+        "backend.sources.x_reader._parse_twikit_tweets",
+        lambda _client, entries: [item["entryId"] for item in entries],
+    )
+
+    class SuccessfulGql:
+        async def list_latest_tweets_timeline(self, *_args):
+            return {"entries": [{"entryId": "tweet-a"}]}, None
+
+    reader = TwikitXReader()
+    assert asyncio.run(reader._list_tweets(_ListClient(SuccessfulGql()), "list", 3)) == ["tweet-a"]
+    status = reader.list_status()["list"]
+    assert status["freshness_mode"] == "timeline_unverified"
+    assert status["timeline_reads"] == 1
+    assert status["timeline_items_last_read"] == 1
+
+
 def test_list_rotation_does_not_count_failed_member_read(monkeypatch):
     fake_utils = ModuleType("twikit.utils")
     fake_utils.find_dict = lambda value, key, _find_one=True: [value[key]] if key in value else []

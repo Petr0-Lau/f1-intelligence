@@ -316,6 +316,9 @@ class TwikitXReader:
         self._list_rotation_started_at: dict[str, float] = {}
         self._list_reads_this_rotation: dict[str, int] = {}
         self._list_rotations_completed: dict[str, int] = {}
+        self._list_timeline_last_success_at: dict[str, float] = {}
+        self._list_timeline_reads: dict[str, int] = {}
+        self._list_timeline_items: dict[str, int] = {}
 
     def _client(self) -> Any:
         try:
@@ -435,15 +438,29 @@ class TwikitXReader:
         return items
 
     def list_status(self) -> dict[str, Any]:
-        """Rotation-based full-List freshness measurement (ISSUE-002).
+        """Report conservative full-List freshness state (ISSUE-002).
 
         `oldest_member_age_seconds` is the age of the member that has been
         waiting the longest since its last poll, the conservative bound on
-        how stale the slowest List member can be.
+        how stale the slowest List member can be. A successful direct timeline
+        read is reported separately because it does not prove member coverage.
         """
         now = time.monotonic()
         result: dict[str, Any] = {}
-        for list_id, members in self._list_member_cache.items():
+        list_ids = set(self._list_member_cache) | set(self._list_timeline_last_success_at)
+        for list_id in list_ids:
+            members = self._list_member_cache.get(list_id, [])
+            timeline_at = self._list_timeline_last_success_at.get(list_id)
+            if timeline_at is not None and not members:
+                result[list_id] = {
+                    "freshness_mode": "timeline_unverified",
+                    "last_timeline_success_at": (
+                        datetime.now(timezone.utc) - timedelta(seconds=now - timeline_at)
+                    ).isoformat(),
+                    "timeline_reads": self._list_timeline_reads.get(list_id, 0),
+                    "timeline_items_last_read": self._list_timeline_items.get(list_id, 0),
+                }
+                continue
             read_at = self._list_last_read_at.get(list_id, {})
             started = self._list_rotation_started_at.get(list_id)
             ages = [now - ts for ts in read_at.values()]
@@ -480,8 +497,15 @@ class TwikitXReader:
 
         items = find_dict(response, "entries", True)
         if not items:
+            self._list_timeline_last_success_at[list_id] = time.monotonic()
+            self._list_timeline_reads[list_id] = self._list_timeline_reads.get(list_id, 0) + 1
+            self._list_timeline_items[list_id] = 0
             return []
-        return _parse_twikit_tweets(client, items[0])
+        parsed = _parse_twikit_tweets(client, items[0])
+        self._list_timeline_last_success_at[list_id] = time.monotonic()
+        self._list_timeline_reads[list_id] = self._list_timeline_reads.get(list_id, 0) + 1
+        self._list_timeline_items[list_id] = len(parsed)
+        return parsed
 
     async def _read_with_client(self, client: Any, source: SourceConfig, count: int) -> list[Any]:
         list_id = clean_text(str(source.metadata.get("list_id") or ""))

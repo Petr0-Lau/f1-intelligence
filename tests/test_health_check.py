@@ -58,6 +58,17 @@ def test_issue_002_unmeasured_rotation_is_degraded():
     assert any(finding["id"] == "ISSUE-002" for finding in assessment["findings"])
 
 
+def test_issue_002_direct_timeline_is_degraded():
+    status = _x_status(list_freshness={"private-list": {
+        "freshness_mode": "timeline_unverified",
+        "timeline_reads": 4,
+        "timeline_items_last_read": 94,
+    }})
+    assessment = assess(status, _sources())
+    assert assessment["severity"] == DEGRADED
+    assert any("direct timeline" in finding["message"] for finding in assessment["findings"])
+
+
 def test_issue_003_espn_gap_is_degraded():
     assessment = assess(_x_status(), _sources({"id": "espn-f1", "health": "unhealthy"}))
     assert assessment["severity"] == DEGRADED
