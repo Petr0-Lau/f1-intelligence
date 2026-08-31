@@ -76,6 +76,23 @@ def test_observed_headline_verbs_produce_specific_driver_titles():
     assert commentary.title_zh == "利亚姆·劳森就F1相关议题作出回应"
 
 
+def test_observed_english_headline_phrases_produce_specific_titles():
+    common = dict(
+        source_id="test", source_name="Test", source_type="rss", external_id="phrase-title",
+        url="https://example.com/phrase-title", canonical_url="https://example.com/phrase-title",
+        content="F1 report.", author=None, language="en", published_at="2026-08-31T00:00:00+00:00",
+        discovered_at="2026-08-31T00:00:00+00:00", fetched_at="2026-08-31T00:00:00+00:00",
+    )
+    pressure = enrich(RawContent(**common, title="Lewis Hamilton is hoping Ferrari 'turn up the heat' in Mercedes title pursuit"), "SPECIALIST_MEDIA")
+    assert pressure.title_zh == "刘易斯·汉密尔顿希望法拉利在争冠中向梅赛德斯施压"
+    influence = enrich(RawContent(**common, title="Lando Norris wielding new 'power and influence' at McLaren"), "SPECIALIST_MEDIA")
+    assert influence.title_zh == "兰多·诺里斯在迈凯伦获得更大话语权"
+    tribute = enrich(RawContent(**common, title="Ferrari set to honour Michael Schumacher with special Monza livery"), "SPECIALIST_MEDIA")
+    assert tribute.title_zh == "法拉利将在蒙扎以特别涂装致敬迈克尔·舒马赫"
+    charge = enrich(RawContent(**common, title="Kimi Antonelli is using 'bad moments' to inspire historic F1 title charge"), "SPECIALIST_MEDIA")
+    assert charge.title_zh == "基米·安东内利借低谷冲击F1冠军"
+
+
 def test_observed_japanese_headlines_keep_entities_and_specific_signals():
     common = dict(
         source_id="test", source_name="Test", source_type="rss", external_id="jp-title",

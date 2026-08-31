@@ -296,6 +296,14 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
         season = re.search(r"season\s+(\d+)", lowered)
         season_text = f"第{season.group(1)}季" if season else "新一季"
         return f"F1纪录片《Drive to Survive》{season_text}或将聚焦哪些故事"
+    if "turn up the heat" in lowered and "ferrari" in lowered and "mercedes" in lowered:
+        return "刘易斯·汉密尔顿希望法拉利在争冠中向梅赛德斯施压"
+    if "power and influence" in lowered and "mclaren" in lowered:
+        return "兰多·诺里斯在迈凯伦获得更大话语权"
+    if "set to honour" in lowered and "michael schumacher" in lowered and "monza" in lowered:
+        return "法拉利将在蒙扎以特别涂装致敬迈克尔·舒马赫"
+    if "bad moments" in lowered and "title charge" in lowered:
+        return "基米·安东内利借低谷冲击F1冠军"
     if "radio" in lowered or "team order" in lowered:
         return f"{subject}回应{event or '大奖赛'}无线电或车队指令争议"
     if "abuse" in lowered and "steward" in lowered:
