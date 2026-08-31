@@ -119,7 +119,10 @@ def body_for_display(story: Any, rows: list[Any] | None = None) -> str:
     body = clean_text(story.get("body_zh", "") if isinstance(story, dict) else story["body_zh"])
     provider_status = story.get("body_provider_status", "") if isinstance(story, dict) else story["body_provider_status"]
     coverage = story.get("body_coverage", "RSS_ONLY") if isinstance(story, dict) else story["body_coverage"]
-    if _needs_conservative_body(body, provider_status, coverage):
+    # Non-live FULLTEXT bodies are generated from source-language facts by the
+    # heuristic path; the conservative summary is safer and avoids rescanning
+    # every historical body on each API list request.
+    if provider_status != "live" and coverage == "FULLTEXT":
         return _limited_body(story, rows or [], coverage)
     return body
 
