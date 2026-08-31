@@ -36,7 +36,7 @@
 - `verified` Final health check at 2026-08-31T04:53:11Z: Twikit primary healthy, 282 tweets observed (0 new, 282 duplicates), zero consecutive failures, zero fallback, and three direct timeline reads with 94 items in the last read. Complete List freshness remains unverified.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
-- `verified` Iteration 024 source snapshot after restart: 30 sources enabled and 28 healthy; ESPN remains an RSS empty-feed/HTTP 403 failure at the persisted 3600-second interval, while F1 Analysis was healthy at this observation despite its prior HTTP 429 history. Twikit primary remained healthy with 96 tweets observed (0 new, 96 duplicates), zero consecutive failures, zero fallback, and one direct timeline read of 96 items.
+- `verified` Iteration 024 source snapshot after restart: 30 sources enabled and 29 healthy; ESPN remains an RSS empty-feed/HTTP 403 failure at the persisted 3600-second interval, while F1 Analysis was healthy at this observation despite its prior HTTP 429 history. Twikit primary remained healthy with 96 tweets observed (0 new, 96 duplicates), zero consecutive failures, zero fallback, and one direct timeline read of 96 items.
 - `unverified` Iteration 024 does not establish complete private-List freshness, per-source daily rates, publication latency, duplication rate, original-reporting rate, or reliability scores.
 
 ## Policy
