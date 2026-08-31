@@ -194,6 +194,8 @@ MATCH_TOPIC_PATTERNS = {
     "topic:race-result": ("victory", "wins", "race result", "podium", "finishes"),
 }
 
+GENERIC_TITLE_RE = re.compile(r"相关报道出现新进展|合同谈判出现新进展|引发关注|消息传出")
+
 
 def match_topics(text: str) -> set[str]:
     lowered = text.casefold()
@@ -337,6 +339,18 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
     if any(word in lowered for word in ("explains", "reveals", "warns", "claims", "says", "names", "why", "discusses", "plans", "affect")):
         return f"{subject}就{event or 'F1相关议题'}作出回应"
     return f"{subject}相关报道出现新进展"
+
+
+def title_for_display(story: dict) -> str:
+    """Use a newer deterministic title for historic generic fallback rows."""
+    stored = story.get("title_zh") or ""
+    title_en = story.get("title_en") or ""
+    if not title_en or not GENERIC_TITLE_RE.search(stored):
+        return stored
+    candidate = _translate_title(title_en, _find_entities(title_en))
+    if GENERIC_TITLE_RE.search(candidate):
+        return stored
+    return f"据报道：{candidate}" if stored.startswith("据报道：") else candidate
 
 
 def enrich(raw: RawContent, source_tier: str) -> Enrichment:

@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from fastapi.testclient import TestClient
 
-from backend.ai.heuristic import enrich, is_explicit_non_f1_only
+from backend.ai.heuristic import enrich, is_explicit_non_f1_only, title_for_display
 from backend.ranking import story_score
 from backend.sources.base import RawContent
 from backend.ingestion import _content_id
@@ -91,6 +91,16 @@ def test_observed_english_headline_phrases_produce_specific_titles():
     assert tribute.title_zh == "法拉利将在蒙扎以特别涂装致敬迈克尔·舒马赫"
     charge = enrich(RawContent(**common, title="Kimi Antonelli is using 'bad moments' to inspire historic F1 title charge"), "SPECIALIST_MEDIA")
     assert charge.title_zh == "基米·安东内利借低谷冲击F1冠军"
+
+
+def test_display_title_repairs_historic_generic_fallback_without_mutation():
+    story = {
+        "title_zh": "刘易斯·汉密尔顿相关报道出现新进展",
+        "title_en": "Lewis Hamilton is hoping Ferrari 'turn up the heat' in Mercedes title pursuit",
+    }
+    assert title_for_display(story) == "刘易斯·汉密尔顿希望法拉利在争冠中向梅赛德斯施压"
+    assert story["title_zh"] == "刘易斯·汉密尔顿相关报道出现新进展"
+    assert title_for_display({"title_zh": "法拉利确认蒙扎前翼升级", "title_en": "Ferrari front wing upgrade confirmed"}) == "法拉利确认蒙扎前翼升级"
 
 
 def test_observed_japanese_headlines_keep_entities_and_specific_signals():
