@@ -128,3 +128,15 @@
 - **Metric expectation:** failed ESPN attempts per two hours 12 observed → at most 2 under a stable 3600-second cadence; this longer-window reduction is not yet fully measured.
 - **Ceiling / side effect:** ESPN coverage remains unavailable; one-hour backoff can delay recovery if the feed returns. Reassess after a longer observation window or a lawful replacement benchmark.
 - **Commit:** `1fc6547 fix(sources): slow repeated ESPN failures`
+
+## 013 — Interrupted enrichment recovery
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** one real F1LATAM Content was present in production with `relevant=NULL`, `enrichment_json={}`, and no Story relation, so a write interruption had permanently removed it from the user-facing pipeline.
+- **Evidence:** `verified` production query found exactly 1 such row; its Spanish F1 title and body were independently re-enriched as `is_f1_relevant=true` with Norris, Hamilton, and Antonelli entities. The other 872 unlinked rows were explicitly `relevant=0` and are expected non-F1 evidence.
+- **Hypothesis:** a bounded retry for only `relevant IS NULL AND enrichment_json='{}'` rows can complete the missing deterministic stage without fetching again or spending live-model tokens.
+- **Change:** recover at most 20 rows per pass, use stored fulltext/raw fields through the `RawContent` boundary, apply deterministic enrichment, attach relevant rows to Story, and keep a process-local attempted set to avoid retry loops.
+- **Validation:** `verified` 1 targeted and 69 local tests before deployment; `verified` 1 targeted and 51 deployed-server tests plus compile check. The real row changed to `relevant=1`, structured enrichment, one Story link, and its Story body was generated; pending un-enriched rows changed 1 → 0 and relevant unlinked Content is 0. Service active/enabled, `/api/health` OK, and Twikit primary healthy with fallback=0.
+- **Metric:** recoverable pending F1 Content 1 → 0; relevant unlinked Content 1 → 0. No historical non-F1 evidence was changed.
+- **Ceiling / side effect:** failures that recur after a process restart can be retried once per process; a larger persistent retry ledger would require schema/operations evidence. Recovery is intentionally heuristic to avoid an unbounded AI call.
+- **Commit:** `ab5cf94 fix(ingestion): recover interrupted enrichment`

@@ -13,6 +13,7 @@
 - `verified` ESPN remains unhealthy: live checks observed WAF HTTP 202/403 and an empty parsed feed. A separate `f1-analysis` poll returned HTTP 429 at 2026-08-31T01:20:53Z. NewsOnF1 recovered. Keep both sources enabled pending repeated-rate-limit evidence and a lawful coverage/replacement measurement.
 - `verified` After repeated ESPN failures in the prior two-hour window, the registry and persisted source row now use a 3600-second interval (from 600); the source remains enabled. No new ESPN failure was logged during the approximately four-minute post-restart observation window, so the longer-term reduction is not yet measured.
 - `verified` Latest Twikit `/api/health` at 2026-08-31T02:02:11Z: primary healthy, 80 List members, 0/80 reads, 0 completed rotations, oldest unread-member age 61 seconds, 0 tweets received in that poll, 4164 ms latency, and zero fallback. Full-list freshness remains unverified.
+- `verified` Latest Twikit `/api/health` at 2026-08-31T02:21:20Z: primary healthy, 80 List members, 1/80 reads, 0 completed rotations, oldest unread-member age 136 seconds, 19 tweets received (0 new, 19 duplicates), 2038 ms latency, and zero fallback. Full-list freshness remains unverified.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
 ## Policy

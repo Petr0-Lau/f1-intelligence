@@ -25,3 +25,9 @@
 - `verified` Before experiment 011, the real remote today feed contained 1 Euro RX card in the first 30 results.
 - `verified` After adding bounded Euro RX markers, the local and remote today feeds contained 0 Euro RX cards in the first 30 results; the 390px screenshot and DOM had no Euro RX, Indy, or MotoGP cards and no application console errors.
 - `unverified` Other racing-series names not covered by the marker list still require sampled evidence before any further expansion.
+
+## 2026-08-31 ingestion-recovery baseline
+
+- `verified` Before starting the local backend, the real Expo Web page showed its explicit connection-error state (`Failed to fetch`); this was an environment baseline, not a product regression.
+- `verified` After starting the existing local API, the real Today page rendered current data with 13 accessible buttons; the first Story card opened a detail view containing `正文` and `SOURCES`, with no `Failed to fetch` text.
+- `verified` `npm run typecheck` passed. No frontend code changed in this iteration; the recovery experiment is backend-only.

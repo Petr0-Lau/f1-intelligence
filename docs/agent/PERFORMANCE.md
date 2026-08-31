@@ -8,3 +8,11 @@
 - `unverified` P50/P95 API latency, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.
 
 No performance change is justified by one sample. Collect a repeatable distribution before profiling or optimizing.
+
+## Baseline — iteration 013
+
+- `verified` Remote `/api/health` samples: 4.6–74.1 ms (three samples; the first sample includes process/cache variance).
+- `verified` Remote `/api/stories?section=latest&limit=20` samples: 407–564 ms (three samples).
+- `verified` Remote uvicorn RSS at observation: approximately 105.6 MiB.
+- `verified` Recovery adds no network fetch or live-model call; no latency regression was accepted from this backend-only change.
+- `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.
