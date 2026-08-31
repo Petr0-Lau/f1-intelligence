@@ -115,3 +115,5 @@ Use current observed success, latency, parse failure, duplication, and editorial
 
 - `verified` Final stopped-round snapshot kept 30 sources enabled and 29 healthy; `espn-f1` remained the sole enabled empty-feed error. Twikit primary was healthy at 644 observed / 3 new / 641 duplicates, seven direct 92-item reads, zero fallback, and `timeline_unverified` freshness.
 - `unverified` Full private-List freshness, per-source daily rates, breaking-news latency, and reliability scores remain unmeasured; no cadence or request expansion was made.
+
+- `verified` Final handoff check kept 30 sources enabled and 29 healthy; `espn-f1` remained the sole enabled empty-feed error. Twikit primary was healthy at 735 observed / 5 new / 730 duplicates, eight direct reads with 91 latest items, zero fallback, and `timeline_unverified` freshness.

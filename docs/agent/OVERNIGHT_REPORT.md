@@ -25,6 +25,8 @@ Ceiling: `unverified` broader multilingual headline accuracy, live-provider qual
 
 Final stopped-round recheck: `verified` service remained active/enabled and `/api/health` stayed `ok`; Twikit was healthy at 644 observed / 3 new / 641 duplicate tweets, seven direct 92-item reads, zero fallback, and `timeline_unverified` freshness. Enabled RSS health was 29/30 with ESPN as the sole empty-feed error. The rolling Today 100 still rendered the target concrete title (57 generic cards); database integrity remained clean at 0 duplicate links / 0 orphan Stories / 0 orphan links / 0 relevant-unlinked Content. Scheduler-window counts are observational, not a new benchmark.
 
+Final handoff check after the documentation commit: `verified` service remained active/enabled and `/api/health` stayed `ok`; Twikit was healthy at 735 observed / 5 new / 730 duplicate tweets, eight direct reads with 91 latest items, zero fallback, and `timeline_unverified` freshness. Enabled RSS health remained 29/30 with ESPN as the sole empty-feed error; Today 100 remained at 57 generic cards and the target concrete title. Database integrity remained clean at 0 duplicate links / 0 orphan Stories / 0 orphan links / 0 relevant-unlinked Content. This is an observational handoff snapshot, not a new iteration.
+
 ## Iteration 035 — Italian Grand Prix schedule headline coverage
 
 Problem: `verified` the real Today 100 snapshot contained a two-source `2026 F1 Italian Grand Prix - Monza Time Schedule` Story with available fulltext, but the card displayed `意大利大奖赛相关报道出现新进展`.
