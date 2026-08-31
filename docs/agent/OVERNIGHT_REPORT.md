@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 29
-- Accepted: 28
+- Iterations: 30
+- Accepted: 29
 - Rejected: 2
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 29 轮观察/实验，保留 28 项、拒绝 2 项；第 29 轮针对真实 Today 样本中两条 Norris/McLaren 合同报道的重复泛化标题，加入两个窄短语门控。固定 Today 30 条样本的泛化标题由 14 条降至 12 条；两条卡片现在显示具体的诺里斯合同标题。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文中文质量仍需受预算约束的真实样本评估。
+昨晚完成 30 轮观察/实验，保留 29 项、拒绝 2 项；第 30 轮针对真实数据中同一 Liam Lawson/Red Bull 事件被拆成 3 个 Story 的问题，加入窄短语 + 标题实体护栏。六个方向性回放由 `RELATED_STORY/0.333` 变为 `SAME_STORY/0.99–1.0`，只读 attach 回放选择已有 Story，历史数据未合并。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -69,6 +69,10 @@
 - `verified` Iteration 029 post-deploy health: service active/enabled; 30 enabled sources, 29 healthy (ESPN remains the only enabled empty-feed error); Twikit primary healthy with 194 tweets observed (2 new, 192 duplicates), zero fallback, two direct 97-item reads, and `timeline_unverified` freshness.
 - `verified` Iteration 029 remote database: 3,558 Contents, 2,565 Stories, 2,651 Claims, 2,651 Story-content links, and 51 Story-event links; orphan Stories, orphan Story-content links, and duplicate relation checks were 0/0/0.
 - `verified` Iteration 029 API medians from six sequential requests: Today 471.492 ms, Latest 470.923 ms, Developing 466.325 ms. Local Expo Web rendered the specific Norris card and opened Story detail; browser error/warn logs were empty; mobile typecheck passed.
+
+- `verified` Iteration 030 post-deploy health: service active/enabled; 30 enabled sources, 29 healthy (ESPN remains the only enabled empty-feed error); Twikit primary healthy with 94 tweets in the latest direct read, 0 new, 94 duplicates, zero fallback, and `timeline_unverified` freshness.
+- `verified` Iteration 030 remote database: 3,568 Contents, 2,571 Stories, 2,657 Claims, 2,657 Story-content links, and 51 Story-event links; duplicate Story-content pairs, orphan Stories, and orphan Story-content links were 0/0/0.
+- `verified` Iteration 030 API medians from six sequential requests: Today 476.580 ms, Latest 469.531 ms, Developing 476.911 ms. Local Expo Web opened a Story detail with title/lead/body/sources; browser error/warn logs were empty; mobile typecheck passed.
 
 ## Improvement kept
 
@@ -228,6 +232,12 @@ The real Today 30-card sample contained two Norris/McLaren contract headlines wi
 
 - **Commit:** `65b6f50 fix(heuristic): clarify Norris contract headlines`
 
+### Lawson cross-source Story protection
+
+Three real Stories represented one Liam Lawson/Red Bull `most challenging` event across GPToday, RacingNews365, and the X List. The previous stored-entity replay returned `RELATED_STORY/0.333`; a phrase-specific guard now recovers title entities and returns `SAME_STORY/0.99–1.0` while retaining two-entity and title-overlap gates. A transaction-rolled-back attach replay selected the existing Story; historic rows remain unchanged.
+
+- **Commit:** `90c288a fix(stories): merge observed Lawson return pair`
+
 ## Rejected experiments
 
 ### Experiment 016 — Mixed-coverage body replay
@@ -245,6 +255,8 @@ The real Today 30-card sample contained two Norris/McLaren contract headlines wi
 第 28 轮没有新增拒绝实验；窄短语门控通过固定样本、远端测试与 DOM 烟测后保留，未执行历史标题回填。
 
 第 29 轮没有新增拒绝实验；两个 Norris 合同短语门控通过固定样本、远端测试与 DOM 烟测后保留，未执行历史标题回填。
+
+第 30 轮没有新增拒绝产品实验；实现中的一次缺失导入由本地测试即时发现并修正，最终远端测试与回放通过，未保留数据变更。
 
 ## Needs user decision
 

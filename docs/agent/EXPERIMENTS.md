@@ -328,3 +328,14 @@
 - **Result:** `verified` the fixed remote sample changed generic display titles 14 → 12. The two cards now render `兰多·诺里斯新合同折射F1车手市场趋于沉寂` and `兰多·诺里斯确认签署迈凯伦新合同前曾获其他车队兴趣`; API medians remained 471.492/470.923/466.325 ms for Today/Latest/Developing, and no provider call or extra source request was made.
 - **Commit:** `65b6f50 fix(heuristic): clarify Norris contract headlines`
 - **Ceiling:** `unverified` broader generic-title coverage, multilingual semantic accuracy, long-run engagement, live-provider quality, and complete List freshness. Keep the phrase gate bounded until a labelled benchmark exists.
+
+## 030 — Merge the observed Lawson return pair conservatively
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` one Liam Lawson/Red Bull event existed as three historic Stories (GPToday, RacingNews365, and an X List post). The real RSS↔X pair shared `most challenging` and the same event, but the deployed classifier returned `RELATED_STORY/0.333` because the historic Story JSON lacked the later Lawson alias.
+- **Hypothesis:** adding this exact observed phrase and recovering entities from the Story title only inside the guard will return `SAME_STORY` while retaining the two-entity and 0.30 title-overlap safety gates.
+- **Change:** added `most challenging` to `OBSERVED_SHARED_PHRASES`; the guard unions stored Story entities with entities parsed from `story.title_en`. No schema, source, API, provider, or historical-row change.
+- **Validation:** `verified` local focused/full tests (39/87), remote full tests (71), compileall, mobile typecheck, service restart, Twikit health, six directional real-row replays, and an in-memory attach replay with transaction rollback all passed. The attach replay selected existing `story_ecc56e9adb45` with `BACKGROUND` and created 0 new Stories.
+- **Result:** `verified` all six directional pair replays now return `SAME_STORY` at 0.99–1.0. The production database still preserves the three historic rows, generic-title display count stayed 67/100, and API medians remained 476.580/469.531/476.911 ms for Today/Latest/Developing. No provider call or extra source request was made.
+- **Commit:** `90c288a fix(stories): merge observed Lawson return pair`
+- **Ceiling:** `unverified` broader fuzzy/multilingual clustering precision, recall, long-run duplicate reduction, live-provider quality, and complete List freshness. Keep this phrase-specific guard bounded until a labelled benchmark exists.

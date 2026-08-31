@@ -59,6 +59,10 @@
 - `verified` Final Twikit health after restart: primary healthy, 194 tweets observed (2 new, 192 duplicates), zero consecutive failures, zero Agent-Reach fallback, and two direct List reads with 97 items in the latest read. Full List freshness remains `timeline_unverified`.
 - `unverified` Iteration 029 does not establish complete private-List freshness or daily per-source success, latency, duplication, original-reporting, or reliability rates.
 
+- `verified` Iteration 030 changed no source adapter, source priority, or polling cadence. Final source query remained 30 enabled / 29 healthy; ESPN was the only enabled unhealthy source with an empty parsed feed (`ValueError`).
+- `verified` Final Twikit health after restart: primary healthy, 94 tweets observed (0 new, 94 duplicates), zero consecutive failures, zero Agent-Reach fallback, and one direct List read with 94 items. Full List freshness remains `timeline_unverified`.
+- `unverified` Iteration 030 does not establish complete private-List freshness or daily per-source success, latency, duplication, original-reporting, or reliability rates.
+
 ## Policy
 
 Use current observed success, latency, parse failure, duplication, and editorial value as evidence weights. Do not infer truth from a source score, auto-disable a source from a single failed request, or introduce unauthorized scraping paths.

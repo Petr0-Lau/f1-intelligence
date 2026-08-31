@@ -74,6 +74,11 @@
 - `verified` Iteration 029 database integrity remained clean: 3,558 Contents, 2,565 Stories, 2,651 Claims, 2,651 Story-content links, 51 Story-event links, 0 orphan Stories, and 0 orphan Story-content links.
 - `unverified` Iteration 029 measures only the two observed Norris phrase families; broader multilingual title quality, complete List freshness, and live-provider quality remain open.
 
+- `verified` Iteration 030 adds one narrowly observed Story-matching guard for the `most challenging` Liam Lawson/Red Bull wording. It recovers entities from the Story title only inside this guard, preserving the broader matcher and stored evidence.
+- `verified` On the three real Lawson Stories, all six directional pair replays now return `SAME_STORY` at 0.99–1.0; a read-only attach replay selects the existing `gptoday` Story with no new Story created.
+- `verified` Iteration 030 remote runtime stayed active/enabled with Twikit primary healthy, 94 tweets in the latest read, zero fallback, and `timeline_unverified` full-List freshness; database integrity remained 0 duplicate pairs / 0 orphan Stories / 0 orphan Story-content links.
+- `unverified` Historic duplicate Lawson rows remain intentionally unmerged; broader fuzzy/multilingual clustering and complete List freshness remain open.
+
 ## Overnight operating rule
 
 Each heartbeat observes first, selects at most one high-value hypothesis, makes a reversible branch-local change only when a measurable baseline exists, tests it, and records keep/revert evidence. Level 3 operations and paid-model expansion require an entry in `NEEDS_USER_APPROVAL.md`.

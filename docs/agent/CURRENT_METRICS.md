@@ -295,3 +295,18 @@ The gate is intentionally limited to the exact observed wording. It is a display
 | Test status | — | 86 local + 70 remote; compileall and mobile typecheck passed | `verified` |
 
 The gate is intentionally limited to the two observed Norris phrase families. It does not backfill historic Story titles or establish broad semantic headline quality.
+
+## Observed Lawson cross-source duplicate protection — iteration 030
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Real Lawson/Red Bull Stories for one observed event | 3 historic Stories | 3 historic Stories | `verified` production rows preserved; no risky historical merge |
+| Stored-entity pair classification (RSS ↔ X List) | `RELATED_STORY` / 0.333 | `SAME_STORY` / 0.99 | `verified` six directional replays against real production titles |
+| Read-only attach replay | no measured guard match | existing `story_ecc56e9adb45`, `BACKGROUND`, 0 new Stories | `verified` in-memory database copy; transaction rolled back |
+| Today generic titles (100-card sample) | 67 | 67 | `verified` unchanged; this experiment targets future Story attachment, not display reparsing |
+| Stored Contents / Stories | 3,561 / 2,567 | 3,568 / 2,571 | `verified` remote read-only counts; scheduler observed new evidence during the window |
+| Database integrity | 0 / 0 / 0 | 0 / 0 / 0 | `verified` duplicate Story-content pairs / orphan Stories / orphan Story-content links |
+| API median latency (Today / Latest / Developing) | — | 476.580 / 469.531 / 476.911 ms | `verified` six sequential remote localhost requests per section |
+| Test status | — | 87 local + 71 remote; compileall and mobile typecheck passed | `verified` |
+
+The guard remains limited to the measured phrase plus two concrete entities and title overlap; historic rows are intentionally not rewritten.
