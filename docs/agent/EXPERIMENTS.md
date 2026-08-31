@@ -74,3 +74,13 @@
 - **Validation:** `verified` the new positive regression failed before the change and passed after; a matching exact-roundup regression stays `RELATED_STORY`; local suite passed 47 tests and compile passed. `verified` the deployed classifier returns `SAME_STORY` at confidence 1.0 for the real Liam Lawson pair. The 38/51 current-display replay result is a lower bound, not an historic merge claim.
 - **Side effect:** no historical records were merged or deleted. Future event coverage still requires a larger human-labelled multi-language clustering benchmark before altering fuzzy thresholds.
 - **Commit:** `87c6618 fix(dedupe): attach exact specific source titles`
+
+## 008 — Read-only health and de-duplication probes
+
+- **Decision:** ACCEPTED
+- **Problem:** source-health and exact-title observations were one-off shell queries; there was no repeatable, non-mutating check for X fallback/rotation risk or for replaying historically split exact-title groups.
+- **Evidence:** the production snapshot contained 51 exact-title groups split across Stories; the local snapshot contained 23 groups / 46 rows. The live API also returned HTTP 503 when unavailable, and the first probe surfaced an unhandled traceback instead of a health result.
+- **Hypothesis:** small offline probes can make these observations repeatable and safe to run from a timer, while an unreachable API must produce an explicit unhealthy result.
+- **Change:** add a read-only SQLite exact-title replay (`backend.dedupe_benchmark`) and a health assessor (`backend.health_check`) that can merge `/api/health`, report full-List freshness, and return exit code 2 when the API is unreachable. No production data or network source is modified by either probe.
+- **Validation:** `verified` 22 targeted tests, `verified` full suite 61 tests, and `verified` `python3 -m compileall backend`; the local replay measured 23 groups / 46 rows, 15 guard-eligible, with all eligible pairs returning `SAME_STORY`.
+- **Ceiling / side effect:** the probes do not prove live-provider quality or full-List freshness by themselves; the database replay is a narrow snapshot, and the API check requires `--api` for in-process X state.
