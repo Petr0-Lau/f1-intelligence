@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 13
-- Accepted: 13
+- Iterations: 14
+- Accepted: 14
 - Rejected: 0
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚保留了 13 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取、泛化标题卡片不再重复空泛导语、未来同标题跨来源证据不再因缺少主题标签而被拆开，只读健康/去重探针、完整 List 轮转新鲜度监测、残留 Indy 历史卡片过滤、Euro RX 历史卡片过滤、ESPN 失败源的低频重试，以及中断后未处理 Content 的恢复。真实移动端首页的独立 Indy 卡片从 2 张降至 0 张，Euro RX 卡片从 1 张降至 0 张；历史证据未删除。部署过程中发生 1 次短暂重启事故，已恢复且未观察到数据丢失。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题的中文生成质量仍需受预算约束的真实样本评估。
+昨晚保留了 14 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取、泛化标题卡片不再重复空泛导语、未来同标题跨来源证据不再因缺少主题标签而被拆开，只读健康/去重探针、完整 List 轮转新鲜度监测、残留 Indy 历史卡片过滤、Euro RX 历史卡片过滤、ESPN 失败源的低频重试、中断后未处理 Content 的恢复，以及对真实 Milwaukee Mile/消费车型误入项的窄上下文护栏。远端 Latest 50 中这 3 条标记项从 3 降至 0；历史证据未删除。部署过程中发生 1 次短暂重启事故，已恢复且未观察到数据丢失。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题的中文生成质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -25,8 +25,9 @@
 - `verified` 重启前生产服务已暴露 List 轮转监测：快照为 80 个成员、3/80 已读、0 次完整轮转、未读成员最老等待 519 秒，主 Twikit 健康且无回退；52 条推文均为已知重复。
 - `verified` 读路径保守过滤了历史纯 Indy/MotoGP/Euro RX Stories：本地和远端 today 前 30 条中三类均为 0；没有修改或删除数据库证据。
 - `verified` 远端部署后 Twikit 主读恢复 healthy，最新快照为 80 个成员、0/80 已读、0 次完整轮转、未读成员最老等待 45 秒，计数因重启归零；无回退。
-- `verified` 远端本轮服务 active/enabled；`espn-f1` 的数据库间隔为 3600 秒，最近一次失败仍为 01:58:37Z，重启后日志未出现新的 ESPN 尝试。最新 Twikit 快照（02:21:20Z）为 primary healthy、80 个成员、1/80、0 次完整轮转、最老未读成员 136 秒、0 回退、轮询 2038 ms；仅见预期的旧 List timeline 404 兼容提示。
-- `verified` 远端数据库最新计数为 3494 Contents、2540 Stories、2622 Claims、2622 Story-content links、51 Story-event links；重复 Story-content links、孤立 Story 和 `relevant=1` 未关联 Content 均为 0。`relevant=NULL + enrichment_json={}` 待处理行由 1 降至 0。`/api/stories?section=latest&limit=20` 三次 localhost 样本为 407–564 ms。
+- `verified` 远端本轮服务 active/enabled；`espn-f1` 的数据库间隔为 3600 秒，最近一次失败仍为 01:58:37Z，重启后未见新的 ESPN 失败。最新 Twikit 快照（02:36:30Z）为 primary healthy、80 个成员、0/80、0 次完整轮转、最老未读成员 125 秒、0 回退、轮询 4423 ms；仅见预期的旧 List timeline 404 兼容提示。
+- `verified` 远端数据库最新计数为 3494 Contents、2540 Stories、2622 Claims、2622 Story-content links、51 Story-event links；重复 Story-content links、孤立 Story 和 `relevant=1` 未关联 Content 均为 0。`relevant=NULL + enrichment_json={}` 待处理行仍为 0。`/api/stories?section=latest&limit=20` 三次 localhost 样本为 423–435 ms。
+- `verified` 迭代 014 部署后，远端 Latest 50 中 Milwaukee Mile/RAV4/Civic/Super Duty 标记项为 0（部署前 3）；数据库数量未改变，未删除历史证据。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -82,6 +83,12 @@ Repeated ESPN failures were producing no content while the scheduler retried the
 One real F1LATAM Content had been committed before enrichment and Story attachment, leaving `relevant=NULL`, empty enrichment JSON, and no Story relation. The bounded recovery pass reuses the stored RawContent fields and deterministic enrichment without another fetch or live-model call. The row now has `relevant=1`, structured enrichment, one Story link, and a non-empty Story body; no relevant Content remains unlinked. This fixes the observed loss path while leaving the 872 explicit `relevant=0` non-F1 rows untouched.
 
 - **Commit:** `ab5cf94 fix(ingestion): recover interrupted enrichment`
+
+### Strong non-F1 context boundary
+
+The live Latest 50 contained two Milwaukee Mile/Indy reports and one consumer-vehicle price story. Because body aliases such as McLaren/Honda were enough to make the old historical guard keep them, the shared boundary now hides only these four observed strong context markers unless the title explicitly anchors F1. The remote sample changed 3 → 0 with unchanged database counts; no F1-anchor regression failed.
+
+- **Commit:** `54eb333 fix(relevance): reject observed non-F1 feed context`
 
 ## Rejected experiments
 

@@ -16,3 +16,11 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Remote uvicorn RSS at observation: approximately 105.6 MiB.
 - `verified` Recovery adds no network fetch or live-model call; no latency regression was accepted from this backend-only change.
 - `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.
+
+## Baseline — iteration 014
+
+- `verified` Remote `/api/health` samples: 4.25–4.61 ms (three localhost samples).
+- `verified` Remote `/api/stories?section=latest&limit=20` samples: 423–435 ms (three localhost samples).
+- `verified` Remote uvicorn RSS after controlled restart: 109,568 KiB (approximately 107.0 MiB).
+- `verified` The relevance guard performs an in-memory read filter and did not change database counts; no measurable API regression was observed against the previous 407–564 ms range.
+- `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.

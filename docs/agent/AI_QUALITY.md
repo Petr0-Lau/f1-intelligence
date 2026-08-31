@@ -9,3 +9,5 @@
 No prompt, provider, or retry policy will change until a bounded benchmark and a budget limit exist. A higher-cost live model is not an autonomous fallback.
 
 Iteration 013 recovery used the deterministic heuristic path only; no paid-model call was introduced.
+
+Iteration 014 changed only the deterministic relevance boundary; no AI provider, prompt, token, or cost behavior changed. Live headline quality remains `unverified` and AI stays disabled in production.

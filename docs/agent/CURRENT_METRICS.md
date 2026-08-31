@@ -4,20 +4,20 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 
 | Metric | Value | Evidence |
 | --- | ---: | --- |
-| Contents | 3,494 | `verified` latest production database count at 2026-08-31T02:21Z |
-| Stories | 2,540 | `verified` latest production database count at 2026-08-31T02:21Z |
-| Claims | 2,622 | `verified` latest production database count at 2026-08-31T02:21Z |
-| Story-content links | 2,622 | `verified` latest production database count at 2026-08-31T02:21Z |
-| Story-event links | 51 | `verified` latest production database count at 2026-08-31T02:21Z |
-| Available full text | 3,193 | `verified` latest production database count at 2026-08-31T02:21Z |
-| RSS-only / blocked / failed full text | 100 / 119 / 82 | `verified` latest production database count at 2026-08-31T02:21Z |
-| Developing timelines | 19 | `verified` latest production database count at 2026-08-31T02:21Z |
-| Duplicate story-content links | 0 | `verified` latest integrity query at 2026-08-31T02:21Z |
-| Orphan story/content links | 0 / 0 | `verified` latest integrity query at 2026-08-31T02:21Z |
-| RSS source health | 29 healthy, 1 unhealthy ESPN, 0 timeout in latest snapshot | `verified` live source query at 2026-08-31T02:21Z; F1 Analysis recovered |
-| X source health | 1 healthy, 47 disabled per-source entries | `verified` one live snapshot |
-| `/api/health` | 7.7–74.1 ms | `verified` three production localhost samples at 2026-08-31T02:21Z |
-| `/api/stories?section=latest&limit=20` | 407–564 ms | `verified` three production localhost samples at 2026-08-31T02:21Z |
+| Contents | 3,494 | `verified` latest production database count at 2026-08-31T02:38Z |
+| Stories | 2,540 | `verified` latest production database count at 2026-08-31T02:38Z |
+| Claims | 2,622 | `verified` latest production database count at 2026-08-31T02:38Z |
+| Story-content links | 2,622 | `verified` latest production database count at 2026-08-31T02:38Z |
+| Story-event links | 51 | `verified` latest production database count at 2026-08-31T02:38Z |
+| Available full text | 3,193 | `verified` latest production database count at 2026-08-31T02:38Z |
+| RSS-only / blocked / failed full text | 100 / 119 / 82 | `verified` latest production database count at 2026-08-31T02:38Z |
+| Developing timelines | 19 | `verified` latest production database count at 2026-08-31T02:38Z |
+| Duplicate story-content links | 0 | `verified` latest integrity query at 2026-08-31T02:38Z |
+| Orphan story/content links | 0 / 0 | `verified` latest integrity query at 2026-08-31T02:38Z |
+| RSS source health | 29 healthy, 1 unhealthy ESPN, 0 timeout in latest snapshot | `verified` live source query at 2026-08-31T02:38Z; F1 Analysis recovered |
+| X source health | 1 healthy, 47 disabled per-source entries | `verified` live snapshot at 2026-08-31T02:38Z |
+| `/api/health` | 4.25–4.61 ms | `verified` three production localhost samples at 2026-08-31T02:38Z |
+| `/api/stories?section=latest&limit=20` | 423–435 ms | `verified` three production localhost samples at 2026-08-31T02:38Z |
 | Confirmed Story displays marked unconfirmed | 3 → 0 | `verified` before/after production integrity query |
 | Live client first screen | failed → rendered | `verified` desktop and 390px Web QA against real API |
 | Exact duplicate paragraphs in heuristic FULLTEXT bodies | 3,710 → 0 | `verified` production scan and post-cleanup query |
@@ -77,8 +77,18 @@ Latest source-health observation: `verified` 30 enabled RSS sources include 29 h
 | Relevant Content without Story link | 1 → 0 | `verified` production query before/after deployment |
 | Unlinked Content total | 872 | `verified` current query; all 872 are explicit `relevant=0` non-F1 evidence and remain untouched |
 
+## Strong non-F1 context boundary — iteration 014
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| Marker cards in remote Latest 50 | 3 → 0 | `verified` API sample before/after deployment; Milwaukee Mile/consumer-vehicle titles are hidden at read time |
+| Stored Content/Story rows deleted | 0 | `verified` production counts unchanged at 3,494 / 2,540 |
+| F1-anchor regression | pass | `verified` Honda/F1 title remains eligible in the focused test |
+| Current remote Twikit state | healthy, 0 fallback | `verified` `/api/health` after controlled restart at 2026-08-31T02:36:30Z |
+
 ## Not yet measured
 
 - `unverified` 24-hour source success rate, latency, duplicate rate, and breaking-news latency.
 - `unverified` AI quality, token use, and cost: the live AI path is currently disabled.
 - `unverified` browser and mobile loading distribution: the completed desktop and 390px visual checks are smoke tests, not a performance distribution.
+- `unverified` false-negative rate outside the four observed strong non-F1 markers; collect a labelled multilingual sample before expanding the marker list.

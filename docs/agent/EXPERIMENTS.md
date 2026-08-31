@@ -140,3 +140,15 @@
 - **Metric:** recoverable pending F1 Content 1 → 0; relevant unlinked Content 1 → 0. No historical non-F1 evidence was changed.
 - **Ceiling / side effect:** failures that recur after a process restart can be retried once per process; a larger persistent retry ledger would require schema/operations evidence. Recovery is intentionally heuristic to avoid an unbounded AI call.
 - **Commit:** `ab5cf94 fix(ingestion): recover interrupted enrichment`
+
+## 014 — Strong non-F1 context boundary
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** the remote Latest 50 still exposed three clearly non-F1 items: two Milwaukee Mile/Indy race reports and one consumer-vehicle price article. Their body/entity aliases (`McLaren`, `Honda`) had allowed historical Stories to survive the existing title-only series guard.
+- **Evidence:** `verified` the pre-change remote API sample contained 3 marker cards: `Milwaukee Mile` (two titles), `Toyota RAV4/Honda Civic/Super Duty` (one title). Production counts were 3,494 Contents and 2,540 Stories; no data mutation was needed.
+- **Hypothesis:** four narrow, strong context markers can be treated as non-F1 unless the title explicitly anchors Formula 1; the guard should override incidental team aliases while preserving F1 crossover titles.
+- **Change:** add `Milwaukee Mile`, `RAV4`, `Civic`, and `Super Duty` to the existing shared `is_explicit_non_f1_only` boundary. This affects future intake and the conservative API read filter; it does not delete or rewrite stored evidence.
+- **Validation:** `verified` 20 focused tests, 70 local tests, local compile, diff check, 52 deployed tests, and remote compile passed. The post-deploy remote Latest 50 contained 0 marker cards (3 → 0), while a Honda/F1 positive regression stayed eligible. Service active/enabled; Twikit primary healthy with fallback 0.
+- **Metric:** marker-card exposure in the sampled Latest 50 decreased 3 → 0; database counts stayed unchanged.
+- **Ceiling / side effect:** marker coverage is intentionally narrow and multilingual false-negative rate is unmeasured. Do not expand the list without another labelled production sample.
+- **Commit:** `54eb333 fix(relevance): reject observed non-F1 feed context`

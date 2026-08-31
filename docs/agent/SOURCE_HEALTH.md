@@ -14,6 +14,8 @@
 - `verified` After repeated ESPN failures in the prior two-hour window, the registry and persisted source row now use a 3600-second interval (from 600); the source remains enabled. No new ESPN failure was logged during the approximately four-minute post-restart observation window, so the longer-term reduction is not yet measured.
 - `verified` Latest Twikit `/api/health` at 2026-08-31T02:02:11Z: primary healthy, 80 List members, 0/80 reads, 0 completed rotations, oldest unread-member age 61 seconds, 0 tweets received in that poll, 4164 ms latency, and zero fallback. Full-list freshness remains unverified.
 - `verified` Latest Twikit `/api/health` at 2026-08-31T02:21:20Z: primary healthy, 80 List members, 1/80 reads, 0 completed rotations, oldest unread-member age 136 seconds, 19 tweets received (0 new, 19 duplicates), 2038 ms latency, and zero fallback. Full-list freshness remains unverified.
+- `verified` Latest Twikit `/api/health` after iteration 014 restart at 2026-08-31T02:36:30Z: primary healthy, 80 List members, 0/80 reads in the reset rotation, 0 completed rotations, oldest unread-member age 125 seconds, 0 tweets received, 4,423 ms latency, and zero fallback. The List timeline 404 compatibility log is expected; full-list freshness remains unverified.
+- `verified` At the same post-deploy observation, enabled RSS health was 29 healthy / 1 unhealthy ESPN. ESPN's persisted interval remains 3600 seconds and no new failure appeared in the 30-minute post-deploy window.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
 ## Policy

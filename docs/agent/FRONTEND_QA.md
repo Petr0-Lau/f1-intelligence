@@ -31,3 +31,11 @@
 - `verified` Before starting the local backend, the real Expo Web page showed its explicit connection-error state (`Failed to fetch`); this was an environment baseline, not a product regression.
 - `verified` After starting the existing local API, the real Today page rendered current data with 13 accessible buttons; the first Story card opened a detail view containing `正文` and `SOURCES`, with no `Failed to fetch` text.
 - `verified` `npm run typecheck` passed. No frontend code changed in this iteration; the recovery experiment is backend-only.
+
+## 2026-08-31 strong non-F1 context check
+
+- `verified` The local Expo Web page still rendered the real Today data state with 13 accessible buttons, no `Failed to fetch` text, and no browser error logs after the backend relevance change.
+- `verified` The first Story detail still exposed `正文`, source links, and the optional timeline; the captured desktop viewport retained the intended compact editorial hierarchy.
+- `verified` The deployed remote Latest 50 contained 0 `Milwaukee Mile`, `RAV4`, `Civic`, or `Super Duty` marker cards after the change (3 before deployment).
+- `verified` `npm run typecheck` passed; no frontend files changed.
+- `unverified` The sample still contains 38 generic heuristic Chinese titles in Latest 50 (76%); this remains blocked on user-approved live AI budget and benchmark.
