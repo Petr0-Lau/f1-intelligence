@@ -195,6 +195,44 @@ def test_story_matching_does_not_merge_shared_team_into_different_event():
     assert confidence == 0.0
 
 
+def test_story_matching_merges_observed_social_article_pair():
+    story = {
+        "title_en": "@Racingnews365c: Lando is discovering the new \"power and influence\" he holds at McLaren - and using it",
+        "entities_json": '["mclaren", "lando norris"]',
+        "keywords_json": '["lando", "norris", "mclaren", "power", "influence"]',
+    }
+    raw = RawContent(
+        source_id="racingnews365", source_name="RacingNews365", source_type="rss", external_id="power-influence",
+        url="https://racingnews365.com/lando-norris-wielding-new-power-and-influence-at-mclaren",
+        canonical_url="https://racingnews365.com/lando-norris-wielding-new-power-and-influence-at-mclaren",
+        title="Lando Norris wielding new 'power and influence' at McLaren",
+        content="Lando Norris is wielding new power and influence at McLaren.", author=None, language="en",
+        published_at="2026-08-31T00:00:00+00:00", discovered_at="2026-08-31T00:00:00+00:00",
+        fetched_at="2026-08-31T00:00:00+00:00",
+    )
+    relationship, confidence = classify(enrich(raw, "TIER_1_MEDIA"), story)
+    assert relationship == "SAME_STORY"
+    assert confidence == 0.99
+
+
+def test_observed_shared_phrase_requires_two_matching_entities():
+    story = {
+        "title_en": "Lando Norris wielding new 'power and influence' at McLaren",
+        "entities_json": '["mclaren", "lando norris"]',
+        "keywords_json": '["lando", "norris", "mclaren", "power", "influence"]',
+    }
+    raw = RawContent(
+        source_id="test", source_name="Test", source_type="rss", external_id="power-influence-variant",
+        url="https://example.com/variant", canonical_url="https://example.com/variant",
+        title="Lando Norris discusses 'power and influence' at Mercedes",
+        content="A separate team context.", author=None, language="en",
+        published_at="2026-08-31T00:00:00+00:00", discovered_at="2026-08-31T00:00:00+00:00",
+        fetched_at="2026-08-31T00:00:00+00:00",
+    )
+    relationship, _ = classify(enrich(raw, "TIER_1_MEDIA"), story)
+    assert relationship != "SAME_STORY"
+
+
 def test_story_matching_preserves_opposite_claims():
     story = {
         "title_en": "FIA confirms front wing flex tests at Monza",

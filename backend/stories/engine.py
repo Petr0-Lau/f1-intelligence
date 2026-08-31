@@ -27,6 +27,10 @@ EVENT_SIGNIFICANCE = {
     "OFFICIAL_CONFIRMATION": "DECISIVE",
 }
 
+# Only promote a measured, distinctive phrase when at least two concrete
+# entities agree. A broader fuzzy-title merge needs a labelled benchmark.
+OBSERVED_SHARED_PHRASES = ("power and influence",)
+
 
 def _json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
@@ -88,6 +92,17 @@ def classify(enrichment: Enrichment, story: Any) -> tuple[str, float]:
     score = entity_overlap * 0.35 + title_overlap * 0.30 + term_overlap * 0.20 + min(len(topic_overlap), 2) * 0.075
     if _same_specific_title(enrichment.title_en, story["title_en"]) and entity_overlap >= 0.20:
         return "SAME_STORY", 1.0
+    shared_entities = (entities & story_entities) - EVENT_ENTITY_NAMES
+    if (
+        len(shared_entities) >= 2
+        and title_overlap >= 0.30
+        and any(
+            phrase in enrichment.title_en.casefold()
+            and phrase in story["title_en"].casefold()
+            for phrase in OBSERVED_SHARED_PHRASES
+        )
+    ):
+        return "SAME_STORY", 0.99
     if not entity_overlap and not topic_overlap:
         return "UNRELATED", 0.0
     if _is_broad_title(enrichment.title_en) or _is_broad_title(story["title_en"]):
