@@ -94,3 +94,14 @@
 - **Change:** add in-memory rotation counters to `TwikitXReader.list_status()`, expose them through `XReaderRouter.status()`, and count only successful member reads. Unread members contribute their wait since rotation start, preventing freshness under-reporting.
 - **Validation:** `verified` 23 targeted tests, `verified` full suite 63 tests, and `verified` compile check passed. `verified` deployment remained active; the first live snapshot reported 80 members, 0/80 reads, 0 full rotations, primary healthy, and 0 fallback. The full rotation remains intentionally unverified and no request cadence was changed.
 - **Ceiling / side effect:** counters are process-local and reset on service restart; they are monitoring evidence, not historical freshness. A full 80-member pass requires continued observation at the existing 120-second source interval.
+
+## 010 — Residual Indy visibility boundary
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** pure IndyCar content still appeared in the user-facing feed even after the broader non-F1 intake boundary had shipped.
+- **Evidence:** `verified` the real 390px Web feed showed 2 standalone Indy titles in the pre-change today top 30. A read-only local database query found 5 historic Stories whose linked content titles were all explicit non-F1 markers (2 Indy, 3 MotoGP); their old `relevant=1` flags were retained from the pre-boundary heuristic.
+- **Hypothesis:** recognizing standalone `Indy` and applying the same conservative title/entity rule at the read boundary will remove stale pure-series cards while preserving F1 crossover evidence.
+- **Change:** add `Indy` to `NON_F1_SERIES`, extract the shared `is_explicit_non_f1_only` helper, and filter only Stories for which every linked title is explicitly non-F1 and has no F1 anchor or recognized entity. No historical rows or evidence were deleted or rewritten.
+- **Validation:** `verified` 66 local tests and compile check passed; `verified` local API today top-30 standalone Indy count changed 2 → 0; `verified` 390px Browser DOM/screenshot had no Indy/MotoGP cards and no console errors; `verified` remote service restarted successfully and remote today top-30 Indy/MotoGP count is 0. The F1-crossover guard remains covered by regression tests.
+- **Ceiling / side effect:** the guard is intentionally conservative and does not classify `Euro RX`; one such card remains visible for observation. A deployment path mistake briefly caused a remote restart loop before the correct `backend/ai/` sync restored service; no data loss was observed.
+- **Commit:** `6fee3de fix(relevance): hide residual Indy stories`

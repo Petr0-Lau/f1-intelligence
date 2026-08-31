@@ -12,3 +12,10 @@
 - `verified` The only observed console warning was a Metro reconnect message left by restarting the local preview; no application error or framework overlay appeared.
 - `unverified` loading, empty, missing-image, breaking-news, long-body, and device-native behavior still need dedicated cases.
 - `open` Stored Chinese heuristic titles remain generic. The card-level source-title display is a safe reading aid, not a substitute for a bounded live-provider quality benchmark.
+
+## 2026-08-31 residual non-F1 check
+
+- `verified` Before experiment 010, the real 390px today feed exposed 2 standalone Indy cards in the first 30 API results, including generic Chinese Story titles.
+- `verified` After the boundary/read-guard change, the same local 390px Web flow rendered the feed and screenshot with 0 Indy or MotoGP cards, no application console errors, and no framework overlay.
+- `verified` The deployed remote today endpoint also returned 0 Indy and 0 MotoGP cards in the first 30 results after restart.
+- `unverified` `Euro RX` is still not covered by the current marker list; one matching card remains visible and is intentionally monitored rather than broadened without another labelled sample.

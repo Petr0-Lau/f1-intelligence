@@ -37,6 +37,8 @@ Latest source-health observation: `verified` 29 enabled RSS sources include 27 h
 | New-content relevance replay | 29 of 2,264 previously accepted items rejected | `verified` read-only production-database replay of the new rule |
 | Latest-card generic-title presentation benchmark | 45 / 50 generic cards; 45 had an existing source title | `verified` production API snapshot |
 | Generic-card repeated dek, after experiment 006 | observed → not present | `verified` desktop and 390px Browser QA against the real API |
+| Standalone Indy cards in today top 30 | 2 → 0 | `verified` local API before/after experiment 010 and 390px Browser QA |
+| Historic Stories hidden by conservative non-F1 read guard | 0 → 5 | `verified` read-only local database replay; stored content and Story evidence unchanged |
 
 ## Exact-title de-duplication baseline — iteration 007
 
@@ -52,9 +54,9 @@ Latest source-health observation: `verified` 29 enabled RSS sources include 27 h
 | Metric | Value | Evidence |
 | --- | ---: | --- |
 | List members observed | 80 | `verified` first live `/api/health` snapshot after deployment at 2026-08-31T01:15:52Z |
-| Members read in current rotation | 3 / 80 | `verified` latest live snapshot at 2026-08-31T01:22:28Z; three member timeline reads succeeded |
+| Members read in current rotation | 0 / 80 | `verified` latest post-deploy live snapshot at 2026-08-31T01:40:41Z; counters reset on restart |
 | Completed full rotations | 0 | `verified` same snapshot; full-list freshness remains unmeasured |
-| Oldest unread-member age | 519 seconds | `verified` conservative rotation-start age in the same snapshot |
+| Oldest unread-member age | 41 seconds | `verified` conservative rotation-start age in the latest post-deploy snapshot |
 | Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds, `poll_latency_ms=2830`, and `fallback_count=0` |
 
 ## Not yet measured
