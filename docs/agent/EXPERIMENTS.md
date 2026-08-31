@@ -116,3 +116,15 @@
 - **Validation:** `verified` 67 local tests and compile check passed; `verified` 49 tests in the deployed environment passed; `verified` local and remote today top-30 Euro RX count changed 1 → 0; `verified` 390px Browser DOM/screenshot contained no Euro RX, Indy, or MotoGP cards and no console errors; `verified` remote Twikit service restarted healthy with zero fallback.
 - **Ceiling:** other unlisted racing-series names remain unclassified; collect another labelled sample before expanding this list.
 - **Commit:** `d04d738 fix(relevance): filter residual Euro RX stories`
+
+## 012 — ESPN failure-source backoff
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** ESPN was repeatedly failing without producing content, adding avoidable scheduler work and upstream requests.
+- **Evidence:** `verified` the two-hour remote journal window contained repeated `espn-f1` failures (empty parsed feed `ValueError` and HTTP 403) and the live source row had no `last_success_at`; the source was still configured for 600 seconds.
+- **Hypothesis:** a bounded 3600-second interval will reduce invalid attempts 6x while keeping the source enabled for later recovery.
+- **Change:** change only `espn-f1.fetch_interval_seconds` from 600 to 3600; startup seeding persists the value to the existing source row. No source disable, parser change, or database deletion.
+- **Validation:** `verified` 68 local tests, `verified` 50 deployed-server tests, and `verified` compile check passed. The service is active/enabled; the remote row persisted interval 3600; `/api/health` remained OK; the latest Twikit snapshot was primary healthy with zero fallback. No new ESPN retry appeared in the four-minute post-restart observation window.
+- **Metric expectation:** failed ESPN attempts per two hours 12 observed → at most 2 under a stable 3600-second cadence; this longer-window reduction is not yet fully measured.
+- **Ceiling / side effect:** ESPN coverage remains unavailable; one-hour backoff can delay recovery if the feed returns. Reassess after a longer observation window or a lawful replacement benchmark.
+- **Commit:** `1fc6547 fix(sources): slow repeated ESPN failures`

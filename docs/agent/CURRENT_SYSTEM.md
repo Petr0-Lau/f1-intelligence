@@ -21,7 +21,9 @@
 - `verified` The relevance boundary rejects explicit non-F1 series coverage unless the title supplies an F1 anchor or a recognized F1 entity; it acts before Story creation for future intake.
 - `verified` The same relevance boundary now recognizes standalone `Indy` and bounded Euro RX title variants; the API read path hides only historic Stories whose linked titles are all explicit non-F1 markers, preserving stored evidence and F1 crossover items.
 - `verified` A specific, exact source title with a shared extracted entity now attaches as supporting evidence even when no topic marker was recognized; broad roundup titles remain non-mutating.
-- `verified` The deployed reader now exposes rotation-based full-List freshness in `/api/health` without changing the one-member-per-poll cadence. The latest live snapshot saw 80 members, 2 members read in the reset rotation, 0 completed rotations, primary healthy, and 0 fallback; the counters reset on restart.
+- `verified` The deployed reader now exposes rotation-based full-List freshness in `/api/health` without changing the one-member-per-poll cadence. A previous live snapshot saw 80 members, 2 members read in the reset rotation, 0 completed rotations, primary healthy, and 0 fallback; the counters reset on restart.
+- `verified` ESPN's repeated empty-feed/WAF failures are now polled every 3600 seconds instead of 600; the source remains enabled and startup seeding persists the interval. This is a request-volume mitigation, not a coverage recovery.
+- `verified` The latest remote health snapshot at 2026-08-31T02:02:11Z reports Twikit primary healthy, 80 members, 0/80 in the current rotation, 0 completed rotations, oldest unread age 61 seconds, and 0 fallback.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule

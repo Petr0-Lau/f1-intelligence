@@ -2,18 +2,18 @@
 
 ## Summary
 
-- Iterations: 11
-- Accepted: 11
+- Iterations: 12
+- Accepted: 12
 - Rejected: 0
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚保留了 11 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取、泛化标题卡片不再重复空泛导语、未来同标题跨来源证据不再因缺少主题标签而被拆开，只读健康/去重探针、完整 List 轮转新鲜度监测、残留 Indy 历史卡片过滤，以及 Euro RX 历史卡片过滤。真实移动端首页的独立 Indy 卡片从 2 张降至 0 张，Euro RX 卡片从 1 张降至 0 张；历史证据未删除。部署过程中发生 1 次短暂重启事故，已恢复且未观察到数据丢失。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题的中文生成质量仍需受预算约束的真实样本评估。
+昨晚保留了 12 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取、泛化标题卡片不再重复空泛导语、未来同标题跨来源证据不再因缺少主题标签而被拆开，只读健康/去重探针、完整 List 轮转新鲜度监测、残留 Indy 历史卡片过滤、Euro RX 历史卡片过滤，以及 ESPN 失败源的低频重试。真实移动端首页的独立 Indy 卡片从 2 张降至 0 张，Euro RX 卡片从 1 张降至 0 张；历史证据未删除。部署过程中发生 1 次短暂重启事故，已恢复且未观察到数据丢失。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题的中文生成质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
-- `verified` RSS snapshot: 27 of 29 sources healthy; ESPN remains an empty/WAF feed and F1 Analysis returned one HTTP 429. Both remain enabled pending repeated evidence and coverage comparison.
+- `verified` RSS snapshot at 2026-08-31T02:02Z: 29 of 30 enabled sources healthy; ESPN remains an empty/WAF feed and is still enabled with a 3600-second interval. The earlier F1 Analysis 429 recovered; no new retry was logged after the restart during the observation window.
 - `verified` Twikit primary累计观察到 117 条推文、10 条新增、无 Agent-Reach 回退；重启后计数已归零但健康状态正常。
 - `verified` Database links: no duplicate Story-content links and no orphan Story/content links.
 - `verified` 3 条“已确认 Claim / 未确认展示”不一致已降至 0，官方来源 Story 状态已恢复。
@@ -25,6 +25,8 @@
 - `verified` 重启前生产服务已暴露 List 轮转监测：快照为 80 个成员、3/80 已读、0 次完整轮转、未读成员最老等待 519 秒，主 Twikit 健康且无回退；52 条推文均为已知重复。
 - `verified` 读路径保守过滤了历史纯 Indy/MotoGP/Euro RX Stories：本地和远端 today 前 30 条中三类均为 0；没有修改或删除数据库证据。
 - `verified` 远端部署后 Twikit 主读恢复 healthy，最新快照为 80 个成员、0/80 已读、0 次完整轮转、未读成员最老等待 45 秒，计数因重启归零；无回退。
+- `verified` 远端本轮服务 active/enabled；`espn-f1` 的数据库间隔为 3600 秒，最近一次失败仍为 01:58:37Z，重启后日志未出现新的 ESPN 尝试。最新 Twikit 快照（02:02:11Z）为 primary healthy、80 个成员、0/80、0 次完整轮转、最老未读成员 61 秒、0 回退、轮询 4164 ms。
+- `verified` 远端数据库最新计数为 3494 Contents、2539 Stories、2621 Claims、2621 Story-content links、51 Story-event links；重复 Story-content links 和孤立链接均为 0。`/api/stories?section=latest&limit=20` 三次 localhost 样本为 372–531 ms。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -68,6 +70,12 @@ The real mobile feed exposed old pure Indy rows that had been accepted before th
 ### Euro RX visibility boundary
 
 One pure Euro RX Story remained after the previous boundary. The three observed Euro RX spellings now use the same conservative guard; local and remote top-30 samples have 0 Euro RX cards after the change, while historic evidence remains intact.
+
+### ESPN failure-source backoff
+
+Repeated ESPN failures were producing no content while the scheduler retried the feed every 600 seconds. The last two-hour log window contained repeated `ValueError` empty-feed failures and an HTTP 403, with no successful ESPN fetch. The source remains enabled, but its interval is now 3600 seconds so recovery remains possible while invalid requests fall by 6x. The registry regression, 68 local tests, 50 deployed tests, compile check, active service, and persisted database interval all passed. This is a bounded scheduling change; it does not claim ESPN coverage has recovered.
+
+- **Commit:** `1fc6547 fix(sources): slow repeated ESPN failures`
 
 ## Rejected experiments
 

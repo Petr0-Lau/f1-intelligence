@@ -4,26 +4,26 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 
 | Metric | Value | Evidence |
 | --- | ---: | --- |
-| Contents | 3,493 | `verified` latest production database count at 2026-08-31T01:21Z |
-| Stories | 2,538 | `verified` latest production database count at 2026-08-31T01:21Z |
-| Claims | 2,620 | `verified` latest production database count at 2026-08-31T01:21Z |
-| Story-content links | 2,620 | `verified` latest production database count at 2026-08-31T01:21Z |
-| Story-event links | 51 | `verified` latest production database count at 2026-08-31T01:21Z |
-| Available full text | 3,192 | `verified` latest production database count at 2026-08-31T01:21Z |
+| Contents | 3,494 | `verified` latest production database count at 2026-08-31T02:02Z |
+| Stories | 2,539 | `verified` latest production database count at 2026-08-31T02:02Z |
+| Claims | 2,621 | `verified` latest production database count at 2026-08-31T02:02Z |
+| Story-content links | 2,621 | `verified` latest production database count at 2026-08-31T02:02Z |
+| Story-event links | 51 | `verified` latest production database count at 2026-08-31T02:02Z |
+| Available full text | 3,193 | `verified` latest production database count at 2026-08-31T02:02Z |
 | RSS-only / blocked / failed full text | 100 / 119 / 82 | `verified` latest production database count at 2026-08-31T01:21Z |
 | Developing timelines | 19 | `verified` latest production database count at 2026-08-31T01:21Z |
 | Duplicate story-content links | 0 | `verified` latest integrity query |
 | Orphan story/content links | 0 / 0 | `verified` latest integrity query |
-| RSS source health | 27 healthy, 1 HTTP 403, 1 timeout | `verified` one live snapshot |
+| RSS source health | 29 healthy, 1 unhealthy ESPN, 0 timeout in latest snapshot | `verified` live source query at 2026-08-31T02:02Z; F1 Analysis recovered |
 | X source health | 1 healthy, 47 disabled per-source entries | `verified` one live snapshot |
-| `/api/health` | 7.409 ms | `verified` single production localhost sample at 2026-08-31T01:21Z |
-| `/api/stories?section=latest&limit=20` | 151.105 ms | `verified` single production localhost sample at 2026-08-31T01:21Z |
+| `/api/health` | 4.6–44.2 ms | `verified` three production localhost samples at 2026-08-31T02:03Z |
+| `/api/stories?section=latest&limit=20` | 372–531 ms | `verified` three production localhost samples at 2026-08-31T02:02Z |
 | Confirmed Story displays marked unconfirmed | 3 → 0 | `verified` before/after production integrity query |
 | Live client first screen | failed → rendered | `verified` desktop and 390px Web QA against real API |
 | Exact duplicate paragraphs in heuristic FULLTEXT bodies | 3,710 → 0 | `verified` production scan and post-cleanup query |
 | Heuristic body coverage | 1,930 FULLTEXT / 8 MIXED / 251 RSS_ONLY | `verified` current production database snapshot |
 
-Latest source-health observation: `verified` 29 enabled RSS sources include 27 healthy and 2 unhealthy — ESPN (`ValueError`, empty parsed feed after WAF responses) and F1 Analysis (HTTP 429 at 2026-08-31T01:20:53Z). This is a current observation, not a daily success rate.
+Latest source-health observation: `verified` 30 enabled RSS sources include 29 healthy and 1 unhealthy — ESPN (`ValueError`, empty parsed feed after WAF responses) with a persisted 3600-second interval. This is a current observation, not a daily success rate.
 
 ## Current snapshot — iteration 005
 
@@ -60,6 +60,14 @@ Latest source-health observation: `verified` 29 enabled RSS sources include 27 h
 | Completed full rotations | 0 | `verified` same snapshot; full-list freshness remains unmeasured |
 | Oldest unread-member age | 45 seconds | `verified` conservative rotation-start age in the latest post-experiment snapshot |
 | Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds, `poll_latency_ms=2694`, and `fallback_count=0` |
+
+## ESPN backoff — iteration 012
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| Observed ESPN failures in prior two-hour log window | 12 | `verified` repeated empty-feed/WAF failures before deployment |
+| ESPN fetch interval | 600 → 3600 seconds | `verified` registry and persisted production source row after restart |
+| Post-restart ESPN retries in observation window | 0 | `verified` no new ESPN failure log for approximately four minutes; longer-window reduction remains unmeasured |
 
 ## Not yet measured
 
