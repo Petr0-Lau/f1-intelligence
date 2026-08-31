@@ -69,6 +69,11 @@
 - `verified` Iteration 028 remote health remained active/enabled: Twikit primary healthy, 97 items in the latest direct read, 0 new, 97 duplicates, 0 fallback, and `timeline_unverified` full-List freshness. Database integrity remained 0 duplicate links, 0 orphan Stories, and 0 relevant-unlinked Content.
 - `unverified` Iteration 028 only measures this exact phrase family; broader generic-title semantics, multilingual headline quality, and complete List freshness remain open.
 
+- `verified` Iteration 029 adds two exact Norris contract-headline branches (`'dead' F1 driver market` and `interest from elsewhere`) plus the existing display-only phrase gate; the remote Today 30-card sample's generic fallback count moved 14 → 12, with stored Stories left unchanged by the display path.
+- `verified` Iteration 029 final runtime remained active/enabled: 30 sources enabled, 29 healthy with ESPN as the only enabled error; Twikit primary healthy with 194 tweets observed (2 new, 192 duplicates), zero fallback, and `timeline_unverified` freshness after two 97-item direct reads.
+- `verified` Iteration 029 database integrity remained clean: 3,558 Contents, 2,565 Stories, 2,651 Claims, 2,651 Story-content links, 51 Story-event links, 0 orphan Stories, and 0 orphan Story-content links.
+- `unverified` Iteration 029 measures only the two observed Norris phrase families; broader multilingual title quality, complete List freshness, and live-provider quality remain open.
+
 ## Overnight operating rule
 
 Each heartbeat observes first, selects at most one high-value hypothesis, makes a reversible branch-local change only when a measurable baseline exists, tests it, and records keep/revert evidence. Level 3 operations and paid-model expansion require an entry in `NEEDS_USER_APPROVAL.md`.

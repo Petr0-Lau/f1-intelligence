@@ -116,6 +116,13 @@
 - `verified` `npm run typecheck` passed. No frontend files, routes, or payload contracts changed; this was a backend deterministic display/intake experiment.
 - `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit.
 
+## 2026-08-31 iteration 029 check
+
+- `verified` Local Expo Web rendered the remote-data Today feed and displayed `兰多·诺里斯新合同折射F1车手市场趋于沉寂`; the second observed Norris contract title was confirmed in the post-deploy API payload.
+- `verified` Clicking the specific card opened Story detail with the title, `导语`, conservative `正文`, coverage status, source previews, and original-source links. Browser error/warn logs were empty.
+- `verified` `npm run typecheck` passed. No frontend files, routes, or API payload contracts changed; this was a backend deterministic display/intake experiment.
+- `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit.
+
 ## 2026-08-31 iteration 027 check
 
 - `verified` Local Expo Web rendered the deployed real-data Today feed; cards showed titles, leads, entities, source counts, and relative update times without a visible error overlay.

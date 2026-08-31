@@ -20,3 +20,5 @@ The obsolete Twikit List-timeline call is recorded in `EXPERIMENTS.md` as an ups
 - **Follow-up:** `c3cb995` gates display reparsing to the four measured phrase families; final stabilized medians returned to 463.22 ms (Today) and 460.48 ms (Latest). No production data was rewritten.
 
 Iteration 028 added no rejected experiment; the phrase gate was accepted after the fixed-sample replay and remote regression checks.
+
+Iteration 029 added no rejected experiment; the two Norris phrase gates passed the fixed replay, remote regression checks, and DOM smoke without a measurable latency regression.

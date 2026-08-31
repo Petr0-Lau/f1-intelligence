@@ -280,3 +280,18 @@ The replay fixes observed false claims in the deterministic headline path. Broad
 | Test status | — | 86 local + 70 remote; compileall and mobile typecheck passed | `verified` |
 
 The gate is intentionally limited to the exact observed wording. It is a display/future-intake improvement, not a claim of general Chinese headline accuracy.
+
+## Observed Norris contract headline coverage — iteration 029
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Today API sample | 30 cards | 30 cards | `verified` same remote `/api/stories?section=today&limit=30` sample after deployment |
+| Generic title count | 14 | 12 | `verified` deterministic display replay and post-deploy API response |
+| Specific Norris contract titles | 0 in the measured pair | 2 | `verified` `兰多·诺里斯新合同折射F1车手市场趋于沉寂`; `兰多·诺里斯确认签署迈凯伦新合同前曾获其他车队兴趣` |
+| Stored Contents / Stories | 3,556 / 2,564 | 3,558 / 2,565 | `verified` remote read-only counts; scheduler added evidence, no title rewrite |
+| Claims / Story-content / Story-event links | 2,650 / 2,650 / 51 | 2,651 / 2,651 / 51 | `verified` remote read-only counts |
+| Database integrity | 0 / 0 / 0 | 0 / 0 / 0 | `verified` orphan Stories / orphan Story-content links / duplicate relation check |
+| API median latency (Today / Latest / Developing) | — | 471.492 / 470.923 / 466.325 ms | `verified` six sequential remote localhost requests per section |
+| Test status | — | 86 local + 70 remote; compileall and mobile typecheck passed | `verified` |
+
+The gate is intentionally limited to the two observed Norris phrase families. It does not backfill historic Story titles or establish broad semantic headline quality.

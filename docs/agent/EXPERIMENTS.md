@@ -317,3 +317,14 @@
 - **Result:** `verified` the fixed remote sample changed generic display titles 16 → 14 (two cards now read `马克斯·维斯塔潘新合同或令车手市场趋于平静`); API latency stayed in the existing ~0.46–0.47 s range, and stored Stories/Content were not rewritten. No provider call or new source request was made.
 - **Commit:** `9fa46b4 fix(heuristic): clarify Verstappen silly-season headlines`
 - **Ceiling:** `unverified` broader generic-title coverage, semantic accuracy outside this exact phrase family, long-run engagement, live-provider quality, and complete List freshness.
+
+## 029 — Clarify observed Norris contract headlines
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the remote Today 30-card sample had two real Norris/McLaren contract reports sharing the generic fallback `兰多·诺里斯合同谈判出现新进展`; the observed English titles contained the concrete phrases `'dead' F1 driver market` and `interest from elsewhere`.
+- **Hypothesis:** two exact phrase gates can make these cards distinguishable while avoiding broad multilingual translation and historical writes.
+- **Change:** added two deterministic `_translate_title()` branches and included the same two phrases in the existing display-only historic retranslation gate; no source, schema, API contract, or stored-row change.
+- **Validation:** `verified` local focused/full tests (29/86), remote full tests (70), compileall, mobile typecheck, service restart, Twikit health, database integrity, six-request API latency samples, and real Expo Web Today/Story-detail DOM smoke all passed; browser error/warn logs were empty.
+- **Result:** `verified` the fixed remote sample changed generic display titles 14 → 12. The two cards now render `兰多·诺里斯新合同折射F1车手市场趋于沉寂` and `兰多·诺里斯确认签署迈凯伦新合同前曾获其他车队兴趣`; API medians remained 471.492/470.923/466.325 ms for Today/Latest/Developing, and no provider call or extra source request was made.
+- **Commit:** `65b6f50 fix(heuristic): clarify Norris contract headlines`
+- **Ceiling:** `unverified` broader generic-title coverage, multilingual semantic accuracy, long-run engagement, live-provider quality, and complete List freshness. Keep the phrase gate bounded until a labelled benchmark exists.
