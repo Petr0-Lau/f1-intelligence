@@ -133,6 +133,21 @@ def test_ranking_uses_category_and_confirmation_when_importance_is_default():
     assert story_score(important, now) > story_score(routine, now)
 
 
+def test_ranking_deprioritizes_obvious_social_promotions_only():
+    now = datetime(2026, 8, 26, tzinfo=timezone.utc)
+    promo = {
+        "title_en": "@McLarenF1: Things we love to see! 🧡🙌",
+        "importance_score": 0.5, "category": "DRIVER", "status": "REPORTED",
+        "source_count": 1, "velocity": 0, "last_updated_at": now.isoformat(),
+    }
+    news = {
+        "title_en": "@Racingnews365c: Lando confirms a new McLaren contract #F1",
+        "importance_score": 0.5, "category": "DRIVER", "status": "REPORTED",
+        "source_count": 1, "velocity": 0, "last_updated_at": now.isoformat(),
+    }
+    assert story_score(promo, now) < story_score(news, now)
+
+
 def test_story_matching_does_not_merge_shared_team_into_different_event():
     story = {
         "title_en": "McLaren appealing Monaco GP result",
