@@ -362,3 +362,15 @@
 - **Result:** `verified` the fixed 100-card replay changed generic display titles 64 → 62; both observed cards render `费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论`. Remote API remained responsive; no source or AI request was added.
 - **Commit:** `64e26dd fix(headlines): clarify Pirelli Alonso safety story`
 - **Ceiling:** `unverified` broader multilingual semantics, global accuracy/readability, live-provider quality, and complete List freshness. Keep the predicate bounded until a labelled benchmark exists.
+
+## 033 — Clarify Audi momentum warning
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` two GPToday/RacingNews365 cards in the latest Today sample shared `Audi issue dampener following bright F1 run`, but both displayed the generic `奥迪相关报道出现新进展` title.
+- **Evidence:** `verified` both linked rows contained the same full headline and available article evidence describing four consecutive scoring races followed by Allan McNish tempering expectations; the issue is title clarity, not a historical Story merge.
+- **Hypothesis:** an exact headline predicate can expose the concrete momentum warning without broad translation or database mutation.
+- **Change:** added one deterministic `_translate_title()` branch and the identical read-time display gate. No source, schema, API, provider, budget, or stored-row change.
+- **Validation:** `verified` local 30 focused / 87 full tests, remote 71 tests, compileall, mobile typecheck, service restart, database integrity, six-request API sampling, and real Expo Web Today/detail DOM smoke passed; browser error/warn logs were empty.
+- **Result:** `verified` the fixed 100-card replay changed generic display titles 62 → 60; both Audi cards render `奥迪连续四场得分后为近期F1势头降温`. Twikit recovered to healthy after one transient restart window; no new source or AI request was introduced.
+- **Commit:** `d56b9c6 fix(headlines): clarify Audi momentum warning`
+- **Ceiling:** `unverified` broader multilingual semantics, global accuracy/readability, live-provider quality, and complete List freshness. Keep the exact predicate bounded until a labelled benchmark exists.

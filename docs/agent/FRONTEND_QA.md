@@ -143,6 +143,13 @@
 - `verified` `npm run typecheck` passed. No frontend files, routes, or API payload contracts changed; this was a backend deterministic headline experiment.
 - `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit; the rolling feed did not place the Pirelli cards first.
 
+## 2026-08-31 iteration 033 check
+
+- `verified` Local Expo Web rendered the remote-data Today feed with the normal card hierarchy, titles, leads, entities, source counts, and relative update times after the Audi deployment.
+- `verified` Clicking the first real card opened Story detail with `Story`, `导语`, `正文`, `SOURCES`, source preview, and original-source links. Browser error/warn logs were empty.
+- `verified` `npm run typecheck` passed. No frontend files, routes, or API payload contracts changed; this was a backend deterministic headline experiment.
+- `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit; the rolling feed did not place the Audi cards first.
+
 ## 2026-08-31 iteration 027 check
 
 - `verified` Local Expo Web rendered the deployed real-data Today feed; cards showed titles, leads, entities, source counts, and relative update times without a visible error overlay.

@@ -80,3 +80,9 @@ Use current observed success, latency, parse failure, duplication, and editorial
 - `unverified` Full private-List freshness, per-source daily rates, breaking-news latency, and reliability scores remain unmeasured. The existing `timeline_unverified` boundary is preserved.
 
 - `verified` A later final recheck recorded only 13/30 enabled RSS sources healthy (17 timeout/empty-feed errors) and `backend.health_check --api` returned degraded; this is a live upstream/network snapshot after deployment, not caused by the headline-only change. No automatic source disable, cadence change, or fallback expansion was performed.
+
+## Iteration 033 observation
+
+- `verified` The final source snapshot had 30 enabled RSS sources, 22 healthy, with ESPN's empty feed and seven transient timeout rows. Health improved from the earlier 17/30 snapshot without any source priority, interval, enabled-state, or adapter change.
+- `verified` Twikit remained the active primary and recovered healthy after restart: 93 tweets observed (0 new, 93 duplicates), zero consecutive failures, zero fallback, one direct 93-item read, and `timeline_unverified` freshness.
+- `unverified` Full private-List freshness, per-source daily rates, breaking-news latency, and reliability scores remain unmeasured. Do not expand requests based on this snapshot.

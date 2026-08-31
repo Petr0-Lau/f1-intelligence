@@ -343,3 +343,19 @@ The branch is intentionally limited to the measured driver/year/difficulty combi
 The headline result is a fixed-snapshot template-rate improvement, not a global accuracy or readability score. Source and Twikit health were observed only; no cadence or fallback change was attempted.
 
 Final source-health recheck after the six-request/API window: `verified` 13/30 enabled RSS sources were healthy and 17 reported TLS/URL timeout or the existing ESPN empty-feed error; the health-check severity was degraded. This transient upstream snapshot is recorded for monitoring and was not attributed to the headline change.
+
+## Audi momentum headline coverage — iteration 033
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Fixed Today sample generic Chinese titles | 62 / 100 | 60 / 100 | `verified` replay of `/tmp/f1-today-033.json` through the display boundary |
+| Observed Audi cards | 2 generic | 2 concrete | `verified` both Story IDs render `奥迪连续四场得分后为近期F1势头降温` after deployment |
+| Remote API median latency (Today / Latest / Developing) | 473.76 / 472.20 / 472.47 ms | 482.62 / 479.12 / 475.18 ms | `verified` six sequential localhost requests per section; scheduler-contended sample |
+| Stored Contents / Stories | 3,583 / 2,582 | 3,594 / 2,593 | `verified` remote read-only counts; scheduler added evidence during the window |
+| Claims / Story-content / Story-event links | 2,670 / 2,670 / 53 | 2,681 / 2,681 / 53 | `verified` remote read-only counts |
+| Database integrity | 0 / 0 / 0 | 0 / 0 / 0 | `verified` duplicate links / orphan Stories / orphan Story-content links |
+| Enabled RSS source health | 17 / 30 healthy | 22 / 30 healthy | `verified` final source snapshot; ESPN empty feed and transient timeout rows remain |
+| Twikit primary | healthy, 92 observed / 0 new / 92 duplicate | healthy, 93 observed / 0 new / 93 duplicate | `verified` final `/api/health`; zero fallback, `timeline_unverified` freshness |
+| Test status | 87 local + 71 remote | 87 local + 71 remote; compileall and typecheck passed | `verified` code and remote verification |
+
+Latency and source-count changes are observational only; the accepted experiment is limited to the fixed Audi title family.

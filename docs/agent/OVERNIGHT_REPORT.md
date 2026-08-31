@@ -2,17 +2,20 @@
 
 ## Summary
 
-- Iterations: 32
-- Accepted: 31
+- Iterations: 33
+- Accepted: 32
 - Rejected: 2
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 32 轮观察/实验，保留 31 项、拒绝 2 项；第 32 轮针对固定 Today 100 卡片中两张 Pirelli/Fernando Alonso 安全报道使用泛化标题的问题，加入窄实体 + `safety talks` + `failure` 护栏。固定回放的泛化标题由 64 降至 62，两张卡片获得具体中文标题；没有新增来源或模型调用。远端重启后的 Twikit 首次轮询出现一次 timeout，仍未触发 Agent-Reach fallback，完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖。
+昨晚完成 33 轮观察/实验，保留 32 项、拒绝 2 项；第 33 轮针对固定 Today 100 卡片中两张 Audi 报道使用泛化标题的问题，加入精确标题护栏。固定回放的泛化标题由 62 降至 60，两张卡片获得具体中文标题；没有新增来源或模型调用。远端重启后 Twikit 恢复 healthy（93 条、0 新、0 fallback），完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖。
 
 ## System Health
 
+- `verified` Iteration 033 final runtime: service active, `/api/health` status `ok`, 30 sources enabled, Twikit primary healthy with 93 observed tweets (0 new, 93 duplicates), zero fallback, and `timeline_unverified` freshness after one 93-item direct read.
+- `verified` Iteration 033 database: 3,594 Contents, 2,593 Stories, 2,681 Claims, 2,681 Story-content links, 53 Story-event links; duplicate Story-content links and orphan Stories/links were 0/0/0.
+- `verified` Iteration 033 API medians after deployment were 482.62/479.12/475.18 ms for Today/Latest/Developing (six sequential samples each); scheduler contention prevents attributing the small change to the title branch. Local/remote tests, compileall, mobile typecheck, and real Expo Web DOM smoke passed.
 - `verified` Iteration 032 final runtime: service active, `/api/health` status `ok`, 30 sources enabled, and Twikit primary still active with no Agent-Reach fallback. The post-restart snapshot recorded one Twikit timeout (`primary_health=degraded`, `consecutive_failures=1`); full List freshness remains `timeline_unverified`.
 - `verified` A later final source recheck found 13/30 enabled RSS sources healthy and 17 timeout/empty-feed errors; `backend.health_check --api` returned degraded. This live upstream/network snapshot was recorded without disabling sources or changing cadence.
 - `verified` Iteration 032 database: 3,582 Contents, 2,581 Stories, 2,669 Claims, 2,669 Story-content links, 53 Story-event links; duplicate Story-content links and orphan Stories/links were 0/0/0.
@@ -25,6 +28,14 @@ Problem: `verified` two identical cards in a fixed Today snapshot used `费尔�
 Fix: `verified` added one deterministic Pirelli + Alonso + `safety talks` + `failure` branch and reused the existing read-time display gate. Historic Stories and source evidence were not rewritten.
 
 Result: `verified` fixed-snapshot generic titles fell 64 → 62; both observed cards render `费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论`. No source, AI, schema, or API contract change was made. Commit: `64e26dd`.
+
+### Audi momentum headline coverage
+
+Problem: `verified` two GPToday/RacingNews365 cards shared the full Audi headline and available article evidence, but both displayed `奥迪相关报道出现新进展`.
+
+Fix: `verified` added one exact `Audi issue dampener following bright F1 run` branch and reused the existing read-time display gate. Historic Stories and source evidence were not rewritten.
+
+Result: `verified` fixed-snapshot generic titles fell 62 → 60; both cards render `奥迪连续四场得分后为近期F1势头降温`. No source, AI, schema, or API contract change was made. Commit: `d56b9c6`.
 
 - `verified` RSS snapshot at 2026-08-31T02:02Z: 29 of 30 enabled sources healthy; ESPN remains an empty/WAF feed and is still enabled with a 3600-second interval. The earlier F1 Analysis 429 recovered; no new retry was logged after the restart during the observation window.
 - `verified` Twikit primary累计观察到 117 条推文、10 条新增、无 Agent-Reach 回退；重启后计数已归零但健康状态正常。
@@ -285,6 +296,8 @@ Result: `verified` the fixed 100-card replay reduced generic titles from 65 to 6
 第 31 轮没有新增拒绝实验；意大利语变体测试暴露 `momenti difficili` 与显式 `2025` 标记的差异，护栏在提交前收紧。
 
 第 32 轮没有新增拒绝产品实验；初始测试插入误用了其他函数的 `common` fixture，`NameError` 在本地测试中被发现并修正，未保留失败状态。
+
+第 33 轮没有新增拒绝产品实验；精确 Audi 标题分支通过固定回放、远端测试和前端烟测后保留，未执行历史标题回填或数据合并。
 
 ## Needs user decision
 

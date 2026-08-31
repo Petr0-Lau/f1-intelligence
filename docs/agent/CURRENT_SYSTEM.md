@@ -96,3 +96,10 @@ Each heartbeat observes first, selects at most one high-value hypothesis, makes 
 - `verified` One narrow Pirelli + Alonso + safety-talks + failure predicate now produces `费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论` at intake and at the existing read-time display boundary. Historic Stories remain separate and unchanged.
 - `verified` The fixed replay reduced generic display titles 64 → 62; both matching cards became concrete. No source, schema, API contract, prompt, provider, or budget change was made.
 - `unverified` The final remote restart snapshot had Twikit primary `degraded` after one timeout with no fallback; full List freshness and broader multilingual headline quality remain open.
+
+## Iteration 033 — Audi momentum headline coverage
+
+- `verified` The latest Today 100 snapshot contained two GPToday/RacingNews365 cards with the identical Audi headline and full article evidence, but both used the generic Chinese fallback.
+- `verified` One exact `Audi issue dampener following bright F1 run` predicate now produces `奥迪连续四场得分后为近期F1势头降温` at intake and through the existing read-time display boundary. Historic Stories remain separate and unchanged.
+- `verified` The fixed replay reduced generic display titles 62 → 60; no source, schema, API contract, prompt, provider, or budget change was made.
+- `verified` Twikit recovered after the prior transient timeout and finished healthy with 93 observed/0 new/93 duplicate tweets and zero fallback; full List freshness remains `timeline_unverified`.
