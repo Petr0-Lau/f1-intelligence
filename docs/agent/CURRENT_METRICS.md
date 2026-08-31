@@ -23,7 +23,7 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 | Exact duplicate paragraphs in heuristic FULLTEXT bodies | 3,710 → 0 | `verified` production scan and post-cleanup query |
 | Heuristic body coverage | 2,274 FULLTEXT / 10 MIXED / 258 RSS_ONLY | `verified` current production database snapshot |
 
-Latest source-health observation: `verified` 30 enabled RSS sources include 29 healthy and 1 unhealthy — ESPN (`HTTPError`/empty parsed feed after WAF responses) with a persisted 3600-second interval. This is a current observation, not a daily success rate.
+Latest source-health observation: `verified` at 2026-08-31T02:59Z, 30 enabled RSS sources include 28 healthy and 2 unhealthy — ESPN (`HTTPError`/empty parsed feed after WAF responses) with a persisted 3600-second interval, and one NewsOnF1 read timeout. This is a current observation, not a daily success rate.
 
 ## Headline replay — iteration 015
 
