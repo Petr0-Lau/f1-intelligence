@@ -2,14 +2,28 @@
 
 ## Summary
 
-- Iterations: 35
-- Accepted: 34
+- Iterations: 36
+- Accepted: 35
 - Rejected: 2
-- Production incidents: 3 short remote restart startup windows during deployment (service recovered, no data loss observed)
+- Production incidents: 4 short remote restart startup windows during deployment (service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 35 轮观察/实验，保留 34 项、拒绝 2 项；第 35 轮针对固定 Today 100 中一条由 GPToday 与 RacingNews365 双来源提供的意大利大奖赛赛程 Story 的泛化标题，加入精确标题护栏。固定回放的泛化标题由 59 降至 58，真实 API 卡片显示“2026年F1意大利大奖赛蒙扎赛程一览”；没有新增来源或模型调用。远端重启后 Twikit 恢复 healthy（184 条、1 新、0 fallback），完整 List 轮转尚未完成，不能宣称实时覆盖。
+昨晚完成 36 轮观察/实验，保留 35 项、拒绝 2 项；第 36 轮针对固定 Today 100 中一条由 GPToday 与 RacingNews365 双来源提供的 Red Bull/Mekies/Verstappen Story 的泛化标题，加入精确标题护栏。固定回放的泛化标题由 59 降至 58，真实 API 卡片显示“梅基斯与维斯塔潘默契良好，红牛持续重建”；没有新增来源或模型调用。远端重启后 Twikit 恢复 healthy（92 条、0 新、0 fallback），完整 List 轮转尚未完成，不能宣称实时覆盖。
+
+## Iteration 036 — Red Bull chemistry headline coverage
+
+Problem: `verified` the real Today 100 contained a two-source `Red Bull has 'good chemistry' as Laurent Mekies and Max Verstappen continue rebuild` Story with available fulltext, but the card displayed `马克斯·维斯塔潘相关报道出现新进展`.
+
+Hypothesis: `verified` an exact Red Bull + Laurent Mekies + Verstappen + good-chemistry predicate can expose the concrete relationship and team context without broad translation or historical mutation.
+
+Change: `verified` added one deterministic branch and reused the existing read-time display gate. No source, schema, API, provider, budget, or stored-row change.
+
+Result: `verified` fixed replay generic display titles 59 → 58; Story `story_45009b062c2f` rendered `梅基斯与维斯塔潘默契良好，红牛持续重建`. Remote/local tests (71/87), compileall, mobile typecheck, API sampling, database integrity, and real Expo Web DOM smoke passed. Commit: `b59f9e2`.
+
+Ceiling: `unverified` broader multilingual headline accuracy, live-provider quality, and complete List freshness; keep this exact predicate bounded until a labelled benchmark exists.
+
+Final stopped-round recheck: `verified` service remained active/enabled and `/api/health` stayed `ok`; Twikit was healthy at 644 observed / 3 new / 641 duplicate tweets, seven direct 92-item reads, zero fallback, and `timeline_unverified` freshness. Enabled RSS health was 29/30 with ESPN as the sole empty-feed error. The rolling Today 100 still rendered the target concrete title (57 generic cards); database integrity remained clean at 0 duplicate links / 0 orphan Stories / 0 orphan links / 0 relevant-unlinked Content. Scheduler-window counts are observational, not a new benchmark.
 
 ## Iteration 035 — Italian Grand Prix schedule headline coverage
 

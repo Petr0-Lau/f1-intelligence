@@ -397,3 +397,23 @@ Final post-report recheck: `verified` service remained active/enabled; Twikit wa
 The accepted change is limited to one observed schedule headline family; no provider call, source request, schema change, historical write, or data merge was made.
 
 Final post-report recheck: `verified` service remained active/enabled; Twikit was healthy at 184 observed / 1 new / 183 duplicate tweets with zero fallback and `timeline_unverified` freshness; 29/30 enabled RSS sources were healthy. Database counts were 3,609 Contents, 2,603 Stories, 2,692 Claims, 2,692 Story-content links, and 55 Story-event links; integrity remained clean.
+
+## Red Bull chemistry headline coverage — iteration 036
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Fixed Today sample generic Chinese titles | 59 / 100 | 58 / 100 | `verified` same `/tmp/f1-today-036.json` replay through the display boundary |
+| Observed Red Bull chemistry card | 1 generic | 1 concrete | `verified` Story `story_45009b062c2f` renders `梅基斯与维斯塔潘默契良好，红牛持续重建`; two linked rows have `AVAILABLE` fulltext |
+| Remote API median latency (Today / Latest / Developing) | not collected before deploy | 494.31 / 489.38 / 484.49 ms | `verified` six sequential localhost requests per section after deploy; scheduler-contended, not a code-level improvement claim |
+| Stored Contents / Stories | 3,611 / 2,603 | 3,612 / 2,603 | `verified` remote read-only counts; scheduler added one Content and no Story during the window |
+| Claims / Story-content / Story-event links | 2,692 / 2,692 / 55 | 2,692 / 2,692 / 55 | `verified` remote read-only counts |
+| Database integrity | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | `verified` duplicate links / orphan Stories / orphan links / relevant-unlinked Content |
+| Enabled RSS source health | 29 / 30 healthy | 29 / 30 healthy | `verified` ESPN remains the sole enabled empty-feed error |
+| Twikit primary | healthy, 368 observed / 3 new / 365 duplicate | healthy, 92 observed / 0 new / 92 duplicate | `verified` final `/api/health`; zero fallback, one direct 92-item read, `timeline_unverified` freshness |
+| Test status | 87 local + 71 remote | 87 local + 71 remote; compileall, mobile typecheck, and DOM smoke passed | `verified` code and remote verification |
+
+The headline result is a fixed-snapshot template-rate improvement, not a global accuracy or readability score. Source and Twikit health were observed only; no cadence or fallback change was attempted.
+
+Final post-report recheck: `verified` service remained active/enabled with Twikit healthy, 29/30 enabled RSS sources healthy, and database integrity unchanged. Full List freshness remains `timeline_unverified`.
+
+Final stopped-round runtime snapshot: `verified` `/api/health` remained `ok`; Twikit primary was healthy at 644 observed / 3 new / 641 duplicate tweets, seven direct 92-item reads, zero fallback, and `timeline_unverified` freshness. Enabled RSS health was 29/30 with `espn-f1` the sole empty-feed error. The rolling Today 100 contained 57 generic titles and the target Story still rendered `梅基斯与维斯塔潘默契良好，红牛持续重建`. Database counts were 3,618 Contents, 2,607 Stories, 2,696 Claims, 2,696 Story-content links, and 55 Story-event links; duplicate links, orphan Stories/links, and relevant-unlinked Content remained 0/0/0/0. These are observational scheduler-window counts, not a new benchmark.

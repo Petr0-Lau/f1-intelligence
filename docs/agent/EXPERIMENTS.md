@@ -396,3 +396,14 @@
 - **Result:** `verified` fixed replay generic titles 59 → 58; the post-deploy rolling API sample rendered `2026年F1意大利大奖赛蒙扎赛程一览` and measured 57/100 generic titles after new data arrived. No provider or extra source request was introduced.
 - **Commit:** `982e248 fix(headlines): clarify Italian GP schedule`
 - **Ceiling:** `unverified` broader multilingual semantics, global accuracy/readability, live-provider quality, and complete List freshness. Keep this predicate bounded until a labelled benchmark exists.
+
+## 036 — Clarify Red Bull chemistry headline
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the real Today 100 contained a two-source Red Bull/Mekies/Verstappen Story with available fulltext, but the card used the generic `马克斯·维斯塔潘相关报道出现新进展` title.
+- **Hypothesis:** an exact good-chemistry + rebuild predicate can expose the concrete relationship and team context without broad translation or database mutation.
+- **Change:** added one deterministic `_translate_title()` branch and the identical existing read-time display gate. No source, schema, API, provider, budget, or stored-row change.
+- **Validation:** `verified` local 30 focused / 87 full tests, remote 71 tests, compileall, mobile typecheck, service restart, database integrity, six-request API sampling, and real Expo Web Today/detail DOM smoke passed; browser error/warn logs were empty.
+- **Result:** `verified` fixed replay generic titles 59 → 58; Story `story_45009b062c2f` rendered `梅基斯与维斯塔潘默契良好，红牛持续重建` after deployment. No provider or extra source request was introduced.
+- **Commit:** `b59f9e2 fix(headlines): clarify Red Bull chemistry story`
+- **Ceiling:** `unverified` broader multilingual semantics, global accuracy/readability, live-provider quality, and complete List freshness. Keep this predicate bounded until a labelled benchmark exists.

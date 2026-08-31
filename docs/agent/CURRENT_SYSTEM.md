@@ -124,3 +124,15 @@ Each heartbeat observes first, selects at most one high-value hypothesis, makes 
 - `verified` The fixed replay reduced generic display titles 59 → 58. The rolling post-deploy API sample measured 57/100 generic titles after new content arrived; this is not treated as a like-for-like benchmark.
 - `verified` Remote tests (71), local tests (87), compileall, mobile typecheck, service health, database integrity, API latency sampling, and real Expo Web DOM smoke passed. Twikit recovered healthy with 184 observed/1 new/183 duplicate tweets and zero fallback; full List freshness remains `timeline_unverified`.
 - `unverified` Broader multilingual headline accuracy, live-provider quality, and complete List freshness remain open; keep the predicate bounded until a labelled benchmark exists.
+
+## Iteration 036 — Red Bull chemistry headline coverage
+
+- `verified` The real Today 100 contained a two-source `Red Bull has 'good chemistry' as Laurent Mekies and Max Verstappen continue rebuild` Story with available fulltext, but its card title was the generic `马克斯·维斯塔潘相关报道出现新进展`.
+- `verified` One exact Red Bull + Laurent Mekies + Verstappen + good-chemistry predicate now produces `梅基斯与维斯塔潘默契良好，红牛持续重建` at intake and through the existing read-time display boundary. Historic Stories and source evidence remain unchanged.
+- `verified` The fixed replay reduced generic display titles 59 → 58; the post-deploy API card rendered the concrete title. No source, schema, API, provider, budget, or stored-row change.
+- `verified` Remote service recovered active/enabled with Twikit primary healthy after one direct 92-item read, 0 fallback, and `timeline_unverified` full-List freshness; 29/30 enabled RSS sources were healthy with ESPN as the sole error.
+- `unverified` Broader multilingual headline accuracy, live-provider quality, and complete List freshness remain open; keep this predicate bounded until a labelled benchmark exists.
+
+- `verified` Final post-report recheck: service remained active/enabled and `/api/health` stayed `ok`; database integrity remained clean with 0 duplicate Story-content links, 0 orphan Stories, 0 orphan links, and 0 relevant-unlinked Content.
+
+- `verified` Final stopped-round snapshot: service remained active/enabled and `/api/health` stayed `ok`; Twikit primary was healthy at 644 observed / 3 new / 641 duplicate tweets, seven direct 92-item reads, zero fallback, and `timeline_unverified` freshness. Enabled RSS health was 29/30 with ESPN the sole empty-feed error. Database held 3,618 Contents, 2,607 Stories, 2,696 Claims, 2,696 Story-content links, and 55 Story-event links; integrity remained clean (0 duplicate links / 0 orphan Stories / 0 orphan links / 0 relevant-unlinked Content).

@@ -170,3 +170,10 @@
 - `verified` Clicking the first card opened Story detail with title, `导语`, conservative `正文`, coverage status, source preview, and original-source links.
 - `verified` `npm run typecheck` passed. No frontend files, routes, or API payload contracts changed; the experiment is deterministic headline enrichment only.
 - `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit.
+
+## 2026-08-31 iteration 036 check
+
+- `verified` Local Expo Web rendered the remote-data Today feed with the normal card hierarchy and displayed `梅基斯与维斯塔潘默契良好，红牛持续重建` for the observed two-source card.
+- `verified` Clicking that card opened Story detail with the same title, `导语`, conservative `正文`, source previews, and original-source links. Browser error/warn logs were empty.
+- `verified` `npm run typecheck` passed. No frontend files, routes, or API payload contracts changed; this was a backend deterministic headline experiment.
+- `unverified` This was a DOM smoke check, not a screenshot, browser-performance profile, or mobile-device visual audit.

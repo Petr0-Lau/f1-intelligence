@@ -34,3 +34,5 @@ Iteration 033 added no rejected product experiment. The exact Audi branch passed
 Iteration 034 added no rejected product experiment. The Ralf Schumacher jet-ski accident predicate passed the fixed replay, remote tests, API checks, and DOM smoke; no historical title backfill or data merge was attempted.
 
 Iteration 035 added no rejected product experiment. The Italian Grand Prix schedule predicate passed the fixed replay, remote tests, API checks, and DOM smoke; no historical title backfill or data merge was attempted.
+
+Iteration 036 added no rejected product experiment. The Red Bull chemistry predicate passed the fixed replay, remote tests, API checks, and DOM smoke; no historical title backfill or data merge was attempted.

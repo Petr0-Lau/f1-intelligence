@@ -104,3 +104,14 @@ Use current observed success, latency, parse failure, duplication, and editorial
 - `verified` 30 sources remained enabled and 29 were healthy; ESPN remained the sole enabled error (`feed parsed successfully but contained no entries`) with a 3600-second interval. No source priority, interval, enabled state, or adapter changed this iteration.
 - `verified` Twikit remained the active primary after restart: 91 tweets observed, 0 new, 91 duplicates, zero consecutive failures, zero Agent-Reach fallback, one direct 91-item read, and `timeline_unverified` freshness.
 - `unverified` Full private-List freshness, per-source daily rates, breaking-news latency, and reliability scores remain unmeasured. Do not expand requests based on this snapshot.
+
+## Iteration 036 observation
+
+- `verified` 30 sources remained enabled and 29 were healthy; `espn-f1` remained the sole enabled error (`feed parsed successfully but contained no entries`) with a 3600-second interval. No source priority, interval, enabled state, or adapter changed this iteration.
+- `verified` Twikit remained the active primary after restart: 92 tweets observed, 0 new, 92 duplicates, zero consecutive failures, zero Agent-Reach fallback, one direct 92-item read, and `timeline_unverified` freshness.
+- `unverified` Full private-List freshness, per-source daily rates, breaking-news latency, and reliability scores remain unmeasured. Do not expand requests based on this snapshot.
+
+- `verified` Final post-report recheck kept 29/30 RSS health and Twikit primary healthy with zero fallback; the full List freshness ceiling remains explicitly unverified.
+
+- `verified` Final stopped-round snapshot kept 30 sources enabled and 29 healthy; `espn-f1` remained the sole enabled empty-feed error. Twikit primary was healthy at 644 observed / 3 new / 641 duplicates, seven direct 92-item reads, zero fallback, and `timeline_unverified` freshness.
+- `unverified` Full private-List freshness, per-source daily rates, breaking-news latency, and reliability scores remain unmeasured; no cadence or request expansion was made.

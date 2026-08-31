@@ -169,3 +169,11 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Six sequential remote localhost requests measured Today 488.98 ms, Latest 484.26 ms, and Developing 483.41 ms medians. Compared with the same-round pre-deploy 482.79/482.46/483.00 ms sample, the small increase is scheduler-contended and does not establish a material regression.
 - `verified` Service stayed active and `/api/health` stayed responsive after restart; Twikit recovered healthy with a 5,577 ms poll, 91 observed tweets, zero new, and zero fallback. No performance tuning was attempted.
 - `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
+
+## Observation — iteration 036
+
+- `verified` The exact Red Bull chemistry branch and display gate are bounded string checks; they add no source request, provider call, schema change, database query, or API payload field.
+- `verified` Six sequential remote localhost requests measured Today 494.31 ms, Latest 489.38 ms, and Developing 484.49 ms medians after deployment. This scheduler-contended sample is not attributed to the title branch and does not establish a material regression.
+- `verified` Service stayed active and `/api/health` stayed responsive after restart; Twikit recovered healthy with a 5,191 ms poll, 92 observed tweets, zero new, and zero fallback. No performance tuning was attempted.
+- `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
+- `verified` Final stopped-round runtime remained responsive with service active and `/api/health` `ok`; the scheduler window reported a 7,972 ms Twikit poll with 644 observed tweets, 3 new, and zero fallback. No code-level latency conclusion is drawn from the rolling database/API activity.
