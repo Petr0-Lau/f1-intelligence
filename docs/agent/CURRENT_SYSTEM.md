@@ -30,6 +30,7 @@
 - `verified` After the relevance experiment, the remote Latest feed no longer contains the three observed Milwaukee Mile/consumer-vehicle marker cards; stored Content and Story evidence was not deleted.
 - `verified` Iteration 015 extends the deterministic headline path with observed Ralf Schumacher, Liam Lawson, and Jack Doohan aliases plus accident/interview predicate coverage; this affects future intake only and does not rewrite stored Stories.
 - `verified` After the iteration 015 restart, Twikit remained the active healthy primary: 182 tweets observed since restart, 16 new, 166 duplicates, and `fallback_count=0`; the legacy List timeline 404 remains expected and full-List freshness is still unverified.
+- `verified` Mixed full-text bodies remain on the conservative summary-plus-coverage fallback: a read-only replay of 10 real mixed Stories produced longer but contaminated/raw candidates, so no body path change was accepted.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule

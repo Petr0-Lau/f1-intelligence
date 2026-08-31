@@ -163,3 +163,13 @@
 - **Validation:** `verified` 3 focused regressions, 71 local tests, compileall, and `npm run typecheck` passed. `verified` deployed `tests/test_core.py` (20 tests) and compileall passed; service active/enabled. Replaying the same 50 remote `title_en` values through the deployed code reduced generic output 38 → 32 (50 → 32); this is a deterministic replay, not a claim that stored Stories changed.
 - **Metric / ceiling:** generic-title fallback rate in the fixed sample decreased 76% → 64%. The Chinese response title remains intentionally broad, and live-provider quality, semantic accuracy, and historical reprocessing remain unverified.
 - **Commit:** `806dae8 fix(heuristic): cover observed headline verbs`
+
+## 016 — Use deterministic draft text for MIXED-coverage bodies
+
+- **Decision:** REJECTED
+- **Problem:** the real remote database contained 10 `MIXED`-coverage Stories whose persisted bodies all began with the generic summary; the live Web detail for the Ralf Schumacher Story showed the same fallback despite one linked source having `AVAILABLE` full text.
+- **Evidence:** `verified` production query at 2026-08-31T02:59Z: 10/10 mixed bodies were summary-like. `verified` Browser detail showed a generic body and a source preview containing substantially more evidence.
+- **Hypothesis:** use the existing heuristic editorial draft when any linked source has available full text, then retain the mixed-coverage caveat.
+- **Experiment:** read-only replay selected only `AVAILABLE` source rows for the existing draft builder and appended the current caveat; no schema, code, or production data changed.
+- **Result:** `verified` candidate text was longer in all 10 cases, but it retained raw English/feed boilerplate and one contaminated excerpt included unrelated MotoGP text. Character count improved while readability and source precision regressed.
+- **Decision rationale:** reject and keep the conservative summary fallback. A future body fix needs safer fact extraction and a labelled benchmark; no paid-model call was made.

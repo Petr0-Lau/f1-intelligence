@@ -4,20 +4,20 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 
 | Metric | Value | Evidence |
 | --- | ---: | --- |
-| Contents | 3,510 | `verified` latest production database count at 2026-08-31T02:51Z |
-| Stories | 2,542 | `verified` latest production database count at 2026-08-31T02:51Z |
-| Claims | 2,624 | `verified` latest production database count at 2026-08-31T02:51Z |
-| Story-content links | 2,624 | `verified` latest production database count at 2026-08-31T02:51Z |
-| Story-event links | 51 | `verified` latest production database count at 2026-08-31T02:51Z |
-| Available full text | 3,209 | `verified` latest production database count at 2026-08-31T02:51Z |
-| RSS-only / blocked / failed full text | 100 / 119 / 82 | `verified` latest production database count at 2026-08-31T02:51Z |
-| Developing timelines | 19 | `verified` latest production database count at 2026-08-31T02:51Z |
-| Duplicate story-content links | 0 | `verified` latest integrity query at 2026-08-31T02:51Z |
-| Orphan story/content links | 0 / 0 | `verified` latest integrity query at 2026-08-31T02:51Z |
-| RSS source health | 29 healthy, 1 unhealthy ESPN, 0 timeout in latest snapshot | `verified` live source query at 2026-08-31T02:51Z; ESPN interval persisted at 3600s |
-| X source health | 1 healthy, 47 disabled per-source entries | `verified` live snapshot at 2026-08-31T02:51Z |
-| `/api/health` | 4.98–8.14 ms | `verified` three production localhost samples at 2026-08-31T02:51Z |
-| `/api/stories?section=latest&limit=20` | 422–454 ms | `verified` three production localhost samples at 2026-08-31T02:51Z |
+| Contents | 3,511 | `verified` latest production database count at 2026-08-31T02:59Z |
+| Stories | 2,543 | `verified` latest production database count at 2026-08-31T02:59Z |
+| Claims | 2,625 | `verified` latest production database count at 2026-08-31T02:59Z |
+| Story-content links | 2,625 | `verified` latest production database count at 2026-08-31T02:59Z |
+| Story-event links | 51 | `verified` latest production database count at 2026-08-31T02:59Z |
+| Available full text | 3,209 | `verified` latest production database count at 2026-08-31T02:59Z |
+| RSS-only / blocked / failed full text | 100 / 119 / 82 | `verified` latest production database count at 2026-08-31T02:59Z |
+| Developing timelines | 19 | `verified` latest production database count at 2026-08-31T02:59Z |
+| Duplicate story-content links | 0 | `verified` latest integrity query at 2026-08-31T02:59Z |
+| Orphan story/content links | 0 / 0 | `verified` latest integrity query at 2026-08-31T02:59Z |
+| RSS source health | 28 healthy, 2 unhealthy (ESPN and NewsOnF1) | `verified` live source query at 2026-08-31T02:59Z; ESPN interval persisted at 3600s |
+| X source health | 1 healthy, 47 disabled per-source entries | `verified` live snapshot at 2026-08-31T02:58Z |
+| `/api/health` | 4.29–37.81 ms | `verified` three production localhost samples at 2026-08-31T02:59Z |
+| `/api/stories?section=latest&limit=20` | 421–491 ms | `verified` three production localhost samples at 2026-08-31T02:59Z |
 | Confirmed Story displays marked unconfirmed | 3 → 0 | `verified` before/after production integrity query |
 | Live client first screen | failed → rendered | `verified` desktop and 390px Web QA against real API |
 | Exact duplicate paragraphs in heuristic FULLTEXT bodies | 3,710 → 0 | `verified` production scan and post-cleanup query |
@@ -33,6 +33,15 @@ Latest source-health observation: `verified` 30 enabled RSS sources include 29 h
 | Generic Chinese titles after deterministic replay | 32 / 50 | `verified` same 50 `title_en` values replayed through the deployed heuristic; no database mutation |
 | New coverage | Ralf Schumacher, Liam Lawson, Jack Doohan aliases; accident/interview predicates | `verified` focused regression tests and deployed replay samples |
 | Historical Stories rewritten | 0 | `verified` deployment only changed future enrichment code |
+
+## Mixed body fallback — iteration 016
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| `MIXED`-coverage Stories | 10 | `verified` production query at 2026-08-31T02:59Z |
+| Bodies beginning with generic summary | 10 / 10 | `verified` read-only production query |
+| Candidate replay with available sources | 10 / 10 longer, 0 accepted | `verified` read-only replay; raw feed boilerplate and one unrelated MotoGP excerpt caused rejection |
+| Production bodies rewritten | 0 | `verified` rejected experiment made no database or code change |
 
 ## Current snapshot — iteration 005
 

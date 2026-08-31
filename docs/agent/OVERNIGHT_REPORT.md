@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 15
+- Iterations: 16
 - Accepted: 15
-- Rejected: 0
+- Rejected: 1
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚保留了 15 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取、泛化标题卡片不再重复空泛导语、未来同标题跨来源证据不再因缺少主题标签而被拆开，只读健康/去重探针、完整 List 轮转新鲜度监测、残留 Indy 历史卡片过滤、Euro RX 历史卡片过滤、ESPN 失败源的低频重试、中断后未处理 Content 的恢复、对真实 Milwaukee Mile/消费车型误入项的窄上下文护栏，以及对真实标题中车手别名和谓词的窄覆盖。固定远端 Latest 50 回放的泛化标题从 38/50 降至 32/50；历史 Story 未重写。部署过程中发生的 1 次短暂重启事故仍已恢复且未观察到数据丢失。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题的中文生成质量仍需受预算约束的真实样本评估。
+昨晚完成 16 轮观察/实验，保留 15 项、拒绝 1 项。新增的混合正文实验发现 10 个 `MIXED` Story 都回退到泛化摘要；候选正文虽然更长，却带入原始英文/Feed 噪声及一条无关 MotoGP 内容，因此已拒绝且未改写数据。此前固定远端 Latest 50 标题回放的泛化输出仍为 38/50 → 32/50；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -31,6 +31,9 @@
 - `verified` 迭代 014 部署后，远端 Latest 50 中 Milwaukee Mile/RAV4/Civic/Super Duty 标记项为 0（部署前 3）；数据库数量未改变，未删除历史证据。
 - `verified` 迭代 015 的远端 Latest 50 保留 38 个已存泛化中文标题；将同一批 50 个 `title_en` 通过已部署 deterministic heuristic 回放后为 32 个泛化标题。该实验只影响未来摄取，不回写历史 Story。
 - `verified` 迭代 015 后数据库为 3,510 Contents、2,542 Stories、2,624 Claims、2,624 Story-content links、51 Story-event links；重复关系、孤立关系、待处理 `relevant=NULL` 行均为 0。
+- `verified` 当前远端数据库为 3,511 Contents、2,543 Stories、2,625 Claims、2,625 Story-content links、51 Story-event links；重复关系、孤立关系、待处理 `relevant=NULL` 行均为 0。
+- `verified` 当前 RSS 健康为 28/30：ESPN 持续 HTTP 403，NewsOnF1 在 02:59Z 出现一次读取超时；后者尚不足以支持新的退避修改。
+- `verified` 迭代 016 的本地真实 Web 烟测仍能打开 Today 与 Story 详情；没有前端代码改动。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -101,7 +104,9 @@ The fixed remote Latest 50 sample contained 38 generic Chinese titles. The deter
 
 ## Rejected experiments
 
-None.
+### Experiment 016 — Mixed-coverage body replay
+
+10 real `MIXED` Stories all used the summary fallback. A read-only candidate replay surfaced available-source text, but every candidate included raw feed boilerplate and one included unrelated MotoGP text. Rejected; no code, schema, or production data changed.
 
 ## Needs user decision
 

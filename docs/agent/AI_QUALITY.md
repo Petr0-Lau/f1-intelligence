@@ -13,3 +13,5 @@ Iteration 013 recovery used the deterministic heuristic path only; no paid-model
 Iteration 014 changed only the deterministic relevance boundary; no AI provider, prompt, token, or cost behavior changed. Live headline quality remains `unverified` and AI stays disabled in production.
 
 Iteration 015 changed only deterministic title alias/predicate coverage. A fixed replay of 50 remote source headlines reduced generic fallback titles from 38 to 32; this is a template-rate measure, not an independent accuracy or readability score. AI remains disabled and no provider tokens or cost were used.
+
+Iteration 016 tested a read-only deterministic body replay for `MIXED` coverage. All 10 candidates were longer, but raw feed boilerplate and one unrelated MotoGP excerpt made the output less trustworthy; the experiment was rejected and no body was rewritten.

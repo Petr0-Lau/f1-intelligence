@@ -46,3 +46,9 @@
 - `verified` The backend-only deploy left the existing desktop/390px real-data feed and Story-detail smoke baseline unchanged; no new browser error was observed.
 - `verified` The stored Latest 50 still contains 38 generic titles because this experiment does not rewrite historical Stories; the deployed deterministic replay produces 32/50 generic outputs for future enrichment.
 - `unverified` Visual improvement from the new aliases cannot be demonstrated until newly ingested Stories render those titles; a reprocessing pass would be a separate data-mutation experiment.
+
+## 2026-08-31 iteration 016 body baseline
+
+- `verified` Local Expo Web against the real local API rendered the feed and opened the Ralf Schumacher Story detail without an application error or framework overlay.
+- `verified` The detail body for that `MIXED`-coverage Story is the generic summary plus the coverage note, while the source preview exposes a longer available source excerpt.
+- `verified` A read-only candidate to surface that excerpt through the deterministic body writer was rejected because one candidate included unrelated MotoGP feed text; no frontend or stored Story data changed.

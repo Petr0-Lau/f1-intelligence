@@ -18,6 +18,8 @@
 - `verified` At the same post-deploy observation, enabled RSS health was 29 healthy / 1 unhealthy ESPN. ESPN's persisted interval remains 3600 seconds and no new failure appeared in the 30-minute post-deploy window.
 - `verified` Iteration 015 post-restart snapshot at 2026-08-31T02:51:30Z: Twikit remained the active healthy primary with 182 tweets observed since restart (16 new, 166 duplicates), 1,769 ms poll latency, zero consecutive failures, and zero Agent-Reach fallback. The List-freshness payload was empty in this process snapshot; complete private-List freshness remains unverified.
 - `verified` The same live source query found 30 enabled RSS sources: 29 healthy and ESPN unhealthy with its persisted 3600-second interval; ESPN's last failure remains 2026-08-31T01:58:37Z.
+- `verified` Latest observation at 2026-08-31T02:59Z found 28 of 30 enabled RSS sources healthy. ESPN returned HTTP 403 (still on the 3600-second interval); NewsOnF1 had one read timeout after a prior success at 02:38:33Z and remains enabled at its existing 1200-second interval. One timeout is insufficient evidence for a new backoff.
+- `verified` Twikit remained primary healthy at 2026-08-31T02:58:05Z with 455 tweets observed since restart (16 new, 439 duplicates), 1,963 ms poll latency, and zero fallback. The full List rotation remains unverified.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
 ## Policy

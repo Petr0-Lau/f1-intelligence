@@ -17,6 +17,10 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Recovery adds no network fetch or live-model call; no latency regression was accepted from this backend-only change.
 - `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.
 
+## Observation — iteration 016
+
+- `verified` The rejected mixed-body replay performed no additional network or provider work and introduced no runtime change; the iteration 015 latency baseline remains the applicable performance comparison.
+
 ## Baseline — iteration 014
 
 - `verified` Remote `/api/health` samples: 4.25–4.61 ms (three localhost samples).
