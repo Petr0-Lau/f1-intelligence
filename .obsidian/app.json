@@ -1,0 +1,7 @@
+{
+  "userIgnoreFilters": [
+    "mobile/node_modules",
+    "mobile/dist",
+    "en_md"
+  ]
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=F1 Intelligence backend
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/admin/f1-intelligence
+EnvironmentFile=-/home/admin/f1-intelligence/.env
+Environment=F1_TWITTER_COMMAND=/home/admin/f1-intelligence/.venv/bin/twitter
+Environment=TWITTER_PROXY=http://127.0.0.1:7890
+Environment=HTTP_PROXY=http://127.0.0.1:7890
+Environment=HTTPS_PROXY=http://127.0.0.1:7890
+Environment=NO_PROXY=127.0.0.1,localhost
+ExecStart=/home/admin/f1-intelligence/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8765
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
