@@ -252,6 +252,15 @@ def test_strong_non_f1_context_overrides_automotive_entity_aliases():
     )
 
 
+def test_broadcaster_brand_does_not_anchor_non_f1_promo():
+    assert is_explicit_non_f1_only(
+        "@SkySportsF1: Join us LIVE for more IndyCar - Milwaukee Mile 250", set()
+    )
+    assert not is_explicit_non_f1_only(
+        "@SkySportsF1: F1 qualifying is live from Monza", set()
+    )
+
+
 def test_f1_crossover_with_non_f1_series_remains_relevant():
     raw = RawContent(
         source_id="test", source_name="Test", source_type="rss", external_id="9",

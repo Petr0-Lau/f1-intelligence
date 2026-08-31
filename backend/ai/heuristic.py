@@ -225,8 +225,12 @@ def is_explicit_non_f1_only(title: str, entity_names: set[str] | None = None) ->
     lowered = title.casefold()
     explicit_non_f1 = any(_contains_term(lowered, term) for term in NON_F1_SERIES)
     strong_non_f1_context = any(_contains_term(lowered, term) for term in NON_F1_CONTEXT)
+    # Broadcaster account names (for example ``@SkySportsF1``) are not story
+    # anchors. Remove the brand before checking whether the title itself names
+    # an F1 event or series; otherwise an IndyCar promo can pass the boundary.
+    anchor_text = lowered.replace("sky sports f1", " ").replace("skysportsf1", " ")
     title_f1_anchor = any(
-        _contains_term(lowered, term)
+        _contains_term(anchor_text, term)
         for term in ("formula 1", "formula one", "f1", "grand prix")
     )
     meaningful_entities = {
