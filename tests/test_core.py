@@ -144,6 +144,8 @@ def test_observed_english_headline_phrases_produce_specific_titles():
         "Antonelli, due anni fa l’esordio a Monza con il botto: tutti i momenti difficili mi sono serviti nel 2026",
     ):
         assert enrich(RawContent(**common, title=title), "SPECIALIST_MEDIA").title_zh == "基米·安东内利将2025赛季困难转化为2026年争冠动力"
+    safety = "Pirelli open to resuming key F1 safety talks after unusual Fernando Alonso failure"
+    assert enrich(RawContent(**common, title=safety), "SPECIALIST_MEDIA").title_zh == "费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论"
 
 
 def test_display_title_repairs_historic_generic_fallback_without_mutation():
@@ -177,6 +179,12 @@ def test_display_title_repairs_historic_generic_fallback_without_mutation():
             "title_zh": "基米·安东内利相关报道出现新进展",
             "title_en": title,
         }) == "基米·安东内利将2025赛季困难转化为2026年争冠动力"
+
+    safety = "Pirelli open to resuming key F1 safety talks after unusual Fernando Alonso failure"
+    assert title_for_display({
+        "title_zh": "费尔南多·阿隆索相关报道出现新进展",
+        "title_en": safety,
+    }) == "费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论"
 
 
 def test_observed_japanese_headlines_keep_entities_and_specific_signals():

@@ -313,6 +313,13 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
         and ("2025" in lowered or "momenti difficili" in lowered)
     ):
         return "基米·安东内利将2025赛季困难转化为2026年争冠动力"
+    if (
+        "pirelli" in lowered
+        and "alonso" in lowered
+        and "safety talks" in lowered
+        and "failure" in lowered
+    ):
+        return "费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论"
     if "silly season" in lowered and "verstappen" in lowered and "deal" in lowered:
         return "马克斯·维斯塔潘新合同或令车手市场趋于平静"
     if "dead" in lowered and "driver market" in lowered and "new contract" in lowered and "norris" in lowered:
@@ -383,7 +390,13 @@ def title_for_display(story: dict) -> str:
         and any(term in lowered for term in ("struggl", "diffic", "dificul"))
         and ("2025" in lowered or "momenti difficili" in lowered)
     )
-    if not (phrase_match or antonelli_recovery):
+    pirelli_safety_recovery = (
+        "pirelli" in lowered
+        and "alonso" in lowered
+        and "safety talks" in lowered
+        and "failure" in lowered
+    )
+    if not (phrase_match or antonelli_recovery or pirelli_safety_recovery):
         return stored
     candidate = _translate_title(title_en, _find_entities(title_en))
     if GENERIC_TITLE_RE.search(candidate):
