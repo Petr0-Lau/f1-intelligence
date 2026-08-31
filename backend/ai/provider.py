@@ -80,6 +80,23 @@ def _content(response: dict[str, Any]) -> str:
     raise ProviderError("provider response content is empty")
 
 
+def _json_payload(content: str) -> dict[str, Any]:
+    text = content.strip()
+    fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, flags=re.IGNORECASE | re.DOTALL)
+    if fenced:
+        text = fenced.group(1).strip()
+    payload = json.loads(text)
+    if not isinstance(payload, dict):
+        raise ProviderError("provider JSON root is not an object")
+    entities = payload.get("entities")
+    if isinstance(entities, list):
+        invalid_count = sum(not isinstance(entity, dict) for entity in entities)
+        if invalid_count:
+            logger.warning("provider output dropped %s unstructured entities", invalid_count)
+            payload["entities"] = [entity for entity in entities if isinstance(entity, dict)]
+    return payload
+
+
 def _request(settings: AISettings, prompt: str) -> dict[str, Any]:
     parsed_url = urlsplit(settings.base_url)
     if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
@@ -130,9 +147,7 @@ def _request(settings: AISettings, prompt: str) -> dict[str, Any]:
 
 def _live_enrich(raw: RawContent, source_tier: str, settings: AISettings) -> Enrichment:
     try:
-        payload = json.loads(_content(_request(settings, _prompt(raw, source_tier))))
-        if not isinstance(payload, dict):
-            raise ProviderError("provider JSON root is not an object")
+        payload = _json_payload(_content(_request(settings, _prompt(raw, source_tier))))
         payload.update(
             {
                 "schema_version": "enrichment.v1",

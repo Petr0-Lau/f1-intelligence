@@ -59,7 +59,11 @@ class _ProviderHandler(BaseHTTPRequestHandler):
                     "certainty": "CONFIRMED", "confirmation": "CONFIRMED",
                 },
             }
-            payload = {"choices": [{"message": {"content": json.dumps(result)}}]}
+            content = json.dumps(result)
+            if type(self).mode == "fenced":
+                result["entities"] = ["McLaren", "Formula 1"]
+                content = f"```json\n{json.dumps(result)}\n```"
+            payload = {"choices": [{"message": {"content": content}}]}
         encoded = json.dumps(payload).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -139,6 +143,24 @@ def test_invalid_provider_output_uses_explicit_fallback(monkeypatch):
         result = enrich(_raw(), "SPECIALIST_MEDIA")
         assert result.provider_status == "fallback"
         assert _ProviderHandler.calls == 1
+    finally:
+        _ProviderHandler.mode = "valid"
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_provider_accepts_fenced_json_and_drops_unstructured_entities(monkeypatch):
+    _ProviderHandler.mode = "fenced"
+    server, thread = _server()
+    try:
+        monkeypatch.setenv("AI_PROVIDER", "openai_compatible")
+        monkeypatch.setenv("AI_PROVIDER_API_KEY", "test-secret")
+        monkeypatch.setenv("AI_PROVIDER_BASE_URL", f"http://127.0.0.1:{server.server_port}/v1")
+        monkeypatch.setenv("AI_PROVIDER_MAX_RETRIES", "0")
+        result = enrich(_raw(), "SPECIALIST_MEDIA")
+        assert result.provider_status == "live"
+        assert result.entities == []
     finally:
         _ProviderHandler.mode = "valid"
         server.shutdown()
