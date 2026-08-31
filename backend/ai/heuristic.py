@@ -347,6 +347,14 @@ def title_for_display(story: dict) -> str:
     title_en = story.get("title_en") or ""
     if not title_en or not GENERIC_TITLE_RE.search(stored):
         return stored
+    # ponytail: only reparse the four measured phrase families; a broader
+    # historical replay adds avoidable API latency and needs a labelled sample.
+    lowered = title_en.casefold()
+    if not any(
+        phrase in lowered
+        for phrase in ("turn up the heat", "power and influence", "set to honour", "bad moments")
+    ):
+        return stored
     candidate = _translate_title(title_en, _find_entities(title_en))
     if GENERIC_TITLE_RE.search(candidate):
         return stored
