@@ -138,6 +138,12 @@ def test_observed_english_headline_phrases_produce_specific_titles():
         "SPECIALIST_MEDIA",
     )
     assert interest.title_zh == "兰多·诺里斯确认签署迈凯伦新合同前曾获其他车队兴趣"
+    for title in (
+        "Kimi Antonelli credits 2025 struggles for stronger 2026 F1 campaign",
+        "F1: Antonelli usa dificuldades de 2025 como impulso para buscar título em 2026",
+        "Antonelli, due anni fa l’esordio a Monza con il botto: tutti i momenti difficili mi sono serviti nel 2026",
+    ):
+        assert enrich(RawContent(**common, title=title), "SPECIALIST_MEDIA").title_zh == "基米·安东内利将2025赛季困难转化为2026年争冠动力"
 
 
 def test_display_title_repairs_historic_generic_fallback_without_mutation():
@@ -162,6 +168,15 @@ def test_display_title_repairs_historic_generic_fallback_without_mutation():
         "title_zh": "兰多·诺里斯合同谈判出现新进展",
         "title_en": "Lando confirms there was 'interest from elsewhere' before signing that new McLaren contract",
     }) == "兰多·诺里斯确认签署迈凯伦新合同前曾获其他车队兴趣"
+    for title in (
+        "Kimi Antonelli credits 2025 struggles for stronger 2026 F1 campaign",
+        "F1: Antonelli usa dificuldades de 2025 como impulso para buscar título em 2026",
+        "Antonelli, due anni fa l’esordio a Monza con il botto: tutti i momenti difficili mi sono serviti nel 2026",
+    ):
+        assert title_for_display({
+            "title_zh": "基米·安东内利相关报道出现新进展",
+            "title_en": title,
+        }) == "基米·安东内利将2025赛季困难转化为2026年争冠动力"
 
 
 def test_observed_japanese_headlines_keep_entities_and_specific_signals():
