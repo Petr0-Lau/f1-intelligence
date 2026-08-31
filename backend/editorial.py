@@ -116,7 +116,6 @@ def _limited_body(story: sqlite3.Row, rows: list[sqlite3.Row], coverage: str) ->
 
 def body_for_display(story: Any, rows: list[Any] | None = None) -> str:
     """Return a safe user-facing body without exposing heuristic source prose."""
-    body = clean_text(story.get("body_zh", "") if isinstance(story, dict) else story["body_zh"])
     provider_status = story.get("body_provider_status", "") if isinstance(story, dict) else story["body_provider_status"]
     coverage = story.get("body_coverage", "RSS_ONLY") if isinstance(story, dict) else story["body_coverage"]
     # Non-live FULLTEXT bodies are generated from source-language facts by the
@@ -124,6 +123,7 @@ def body_for_display(story: Any, rows: list[Any] | None = None) -> str:
     # every historical body on each API list request.
     if provider_status != "live" and coverage == "FULLTEXT":
         return _limited_body(story, rows or [], coverage)
+    body = clean_text(story.get("body_zh", "") if isinstance(story, dict) else story["body_zh"])
     return body
 
 
