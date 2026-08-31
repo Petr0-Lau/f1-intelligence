@@ -320,6 +320,8 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
         and "failure" in lowered
     ):
         return "费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论"
+    if "audi issue dampener following bright f1 run" in lowered:
+        return "奥迪连续四场得分后为近期F1势头降温"
     if "silly season" in lowered and "verstappen" in lowered and "deal" in lowered:
         return "马克斯·维斯塔潘新合同或令车手市场趋于平静"
     if "dead" in lowered and "driver market" in lowered and "new contract" in lowered and "norris" in lowered:
@@ -374,7 +376,7 @@ def title_for_display(story: dict) -> str:
     title_en = story.get("title_en") or ""
     if not title_en or not GENERIC_TITLE_RE.search(stored):
         return stored
-    # ponytail: only reparse the seven measured phrase families; a broader
+    # ponytail: only reparse the ten measured phrase families; a broader
     # historical replay adds avoidable API latency and needs a labelled sample.
     lowered = title_en.casefold()
     phrase_match = any(
@@ -396,7 +398,8 @@ def title_for_display(story: dict) -> str:
         and "safety talks" in lowered
         and "failure" in lowered
     )
-    if not (phrase_match or antonelli_recovery or pirelli_safety_recovery):
+    audi_dampener_recovery = "audi issue dampener following bright f1 run" in lowered
+    if not (phrase_match or antonelli_recovery or pirelli_safety_recovery or audi_dampener_recovery):
         return stored
     candidate = _translate_title(title_en, _find_entities(title_en))
     if GENERIC_TITLE_RE.search(candidate):

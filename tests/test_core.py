@@ -146,6 +146,8 @@ def test_observed_english_headline_phrases_produce_specific_titles():
         assert enrich(RawContent(**common, title=title), "SPECIALIST_MEDIA").title_zh == "基米·安东内利将2025赛季困难转化为2026年争冠动力"
     safety = "Pirelli open to resuming key F1 safety talks after unusual Fernando Alonso failure"
     assert enrich(RawContent(**common, title=safety), "SPECIALIST_MEDIA").title_zh == "费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论"
+    audi = "Audi issue dampener following bright F1 run"
+    assert enrich(RawContent(**common, title=audi), "SPECIALIST_MEDIA").title_zh == "奥迪连续四场得分后为近期F1势头降温"
 
 
 def test_display_title_repairs_historic_generic_fallback_without_mutation():
@@ -185,6 +187,10 @@ def test_display_title_repairs_historic_generic_fallback_without_mutation():
         "title_zh": "费尔南多·阿隆索相关报道出现新进展",
         "title_en": safety,
     }) == "费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论"
+    assert title_for_display({
+        "title_zh": "奥迪相关报道出现新进展",
+        "title_en": "Audi issue dampener following bright F1 run",
+    }) == "奥迪连续四场得分后为近期F1势头降温"
 
 
 def test_observed_japanese_headlines_keep_entities_and_specific_signals():
