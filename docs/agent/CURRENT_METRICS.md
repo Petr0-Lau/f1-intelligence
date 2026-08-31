@@ -23,6 +23,8 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 | Exact duplicate paragraphs in heuristic FULLTEXT bodies | 3,710 → 0 | `verified` production scan and post-cleanup query |
 | Heuristic body coverage | 1,930 FULLTEXT / 8 MIXED / 251 RSS_ONLY | `verified` current production database snapshot |
 
+Latest source-health observation: `verified` 29 enabled RSS sources include 27 healthy and 2 unhealthy — ESPN (`ValueError`, empty parsed feed after WAF responses) and F1 Analysis (HTTP 429 at 2026-08-31T01:20:53Z). This is a current observation, not a daily success rate.
+
 ## Current snapshot — iteration 005
 
 | Metric | Value | Evidence |

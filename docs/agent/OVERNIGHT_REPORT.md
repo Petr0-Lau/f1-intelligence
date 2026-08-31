@@ -13,7 +13,7 @@
 
 ## System Health
 
-- `verified` RSS snapshot: 27 of 29 sources healthy; one HTTP 403 and one timeout are under observation.
+- `verified` RSS snapshot: 27 of 29 sources healthy; ESPN remains an empty/WAF feed and F1 Analysis returned one HTTP 429. Both remain enabled pending repeated evidence and coverage comparison.
 - `verified` Twikit primary累计观察到 117 条推文、10 条新增、无 Agent-Reach 回退；重启后计数已归零但健康状态正常。
 - `verified` Database links: no duplicate Story-content links and no orphan Story/content links.
 - `verified` 3 条“已确认 Claim / 未确认展示”不一致已降至 0，官方来源 Story 状态已恢复。
