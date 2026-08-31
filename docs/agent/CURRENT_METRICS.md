@@ -4,20 +4,20 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 
 | Metric | Value | Evidence |
 | --- | ---: | --- |
-| Contents | 2,792 | `verified` database count |
-| Stories | 2,167 | `verified` database count |
-| Claims | 2,241 | `verified` database count |
-| Story-content links | 2,241 | `verified` database count |
-| Story-event links | 50 | `verified` database count |
-| Available full text | 2,499 | `verified` database count |
-| RSS-only / blocked / failed full text | 94 / 117 / 82 | `verified` database count |
-| Developing timelines | 19 | `verified` database count |
-| Duplicate story-content links | 0 | `verified` integrity query |
-| Orphan story/content links | 0 / 0 | `verified` integrity query |
+| Contents | 3,493 | `verified` latest production database count at 2026-08-31T01:21Z |
+| Stories | 2,538 | `verified` latest production database count at 2026-08-31T01:21Z |
+| Claims | 2,620 | `verified` latest production database count at 2026-08-31T01:21Z |
+| Story-content links | 2,620 | `verified` latest production database count at 2026-08-31T01:21Z |
+| Story-event links | 51 | `verified` latest production database count at 2026-08-31T01:21Z |
+| Available full text | 3,192 | `verified` latest production database count at 2026-08-31T01:21Z |
+| RSS-only / blocked / failed full text | 100 / 119 / 82 | `verified` latest production database count at 2026-08-31T01:21Z |
+| Developing timelines | 19 | `verified` latest production database count at 2026-08-31T01:21Z |
+| Duplicate story-content links | 0 | `verified` latest integrity query |
+| Orphan story/content links | 0 / 0 | `verified` latest integrity query |
 | RSS source health | 27 healthy, 1 HTTP 403, 1 timeout | `verified` one live snapshot |
 | X source health | 1 healthy, 47 disabled per-source entries | `verified` one live snapshot |
-| `/api/health` | 3.867 ms | `verified` single local-server sample |
-| `/api/stories?section=today&limit=20` | 105.092 ms | `verified` single local-server sample |
+| `/api/health` | 7.409 ms | `verified` single production localhost sample at 2026-08-31T01:21Z |
+| `/api/stories?section=latest&limit=20` | 151.105 ms | `verified` single production localhost sample at 2026-08-31T01:21Z |
 | Confirmed Story displays marked unconfirmed | 3 → 0 | `verified` before/after production integrity query |
 | Live client first screen | failed → rendered | `verified` desktop and 390px Web QA against real API |
 | Exact duplicate paragraphs in heuristic FULLTEXT bodies | 3,710 → 0 | `verified` production scan and post-cleanup query |
@@ -50,10 +50,10 @@ Captured from the running server on 2026-08-31. These are a baseline snapshot, n
 | Metric | Value | Evidence |
 | --- | ---: | --- |
 | List members observed | 80 | `verified` first live `/api/health` snapshot after deployment at 2026-08-31T01:15:52Z |
-| Members read in current rotation | 1 / 80 | `verified` latest live snapshot at 2026-08-31T01:18:10Z; one member timeline read succeeded |
+| Members read in current rotation | 2 / 80 | `verified` latest live snapshot at 2026-08-31T01:20:19Z; two member timeline reads succeeded |
 | Completed full rotations | 0 | `verified` same snapshot; full-list freshness remains unmeasured |
-| Oldest unread-member age | 153 seconds | `verified` conservative rotation-start age in the same snapshot |
-| Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds, `poll_latency_ms=1501`, and `fallback_count=0` |
+| Oldest unread-member age | 318 seconds | `verified` conservative rotation-start age in the same snapshot |
+| Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds, `poll_latency_ms=2063`, and `fallback_count=0` |
 
 ## Not yet measured
 
