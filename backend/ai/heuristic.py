@@ -322,7 +322,7 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
         return f"{subject}确认{event or '大奖赛'}发车位处罚"
     if "appeal" in lowered:
         return f"{subject}就{event or '大奖赛'}结果提出上诉"
-    if "strategy" in lowered or "pit" in lowered:
+    if "strategy" in lowered or re.search(r"\bpit\b", lowered):
         return f"{subject}回应{event or '大奖赛'}策略决定"
     if "penalty" in lowered or "sanction" in lowered:
         return f"{subject}相关处罚争议升级"
@@ -332,8 +332,15 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
         return f"{subject}准备带来赛车技术升级"
     if "qualifying" in lowered or "pole" in lowered:
         return f"{event or '大奖赛'}排位赛出现新进展"
-    if "crash" in lowered or "accident" in lowered or "injured" in lowered:
-        return f"{subject}在{event or '大奖赛'}发生事故"
+    if (
+        any(term in lowered for term in ("crash", "accident", "shunt", "collision", "capsize"))
+        and not re.search(r"\bby accident\b", lowered)
+    ):
+        accident_event = event if not any(
+            marker in lowered for marker in ("jet ski", "watercraft", "moto acuática", "moto aquática")
+        ) else None
+        accident_subject = driver or team or "F1"
+        return f"{accident_subject}{f'在{accident_event}' if accident_event else ''}发生事故"
     if any(word in lowered for word in ("wins", "victory", "podium", "pole")):
         return f"{subject}在{event or '大奖赛'}取得新进展"
     if any(word in lowered for word in ("explains", "reveals", "warns", "claims", "says", "names", "why", "discusses", "plans", "affect")):

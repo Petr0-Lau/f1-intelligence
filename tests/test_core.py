@@ -69,7 +69,39 @@ def test_observed_headline_verbs_produce_specific_driver_titles():
         discovered_at="2026-08-31T00:00:00+00:00", fetched_at="2026-08-31T00:00:00+00:00",
     )
     accident = enrich(RawContent(**common, title="F1 star Ralf Schumacher injured in jet ski accident"), "SPECIALIST_MEDIA")
-    assert accident.title_zh == "拉尔夫·舒马赫在大奖赛发生事故"
+    assert accident.title_zh == "拉尔夫·舒马赫发生事故"
+    ambiguous_accident = enrich(
+        RawContent(
+            **common,
+            title="Schumacher injured in bizarre jet ski crash with Italian GP return now in doubt",
+        ),
+        "SPECIALIST_MEDIA",
+    )
+    assert ambiguous_accident.title_zh == "F1发生事故"
+    injured_adjective = enrich(
+        RawContent(**common, title="Marquez explains why he told injured Isack Hadjar to miss Dutch GP"),
+        "SPECIALIST_MEDIA",
+    )
+    assert injured_adjective.title_zh == "伊萨克·哈贾尔就荷兰大奖赛作出回应"
+    assert "发生事故" not in injured_adjective.title_zh
+    spanish_accident = enrich(
+        RawContent(
+            **common,
+            title="Así fue el violento accidente de Katsuta. Los pilotos fueron llevados al hospital fuera de peligro",
+        ),
+        "SPECIALIST_MEDIA",
+    )
+    assert spanish_accident.title_zh == "F1发生事故"
+    idiomatic_accident = enrich(
+        RawContent(**common, title="Records like this don't happen by accident"),
+        "SPECIALIST_MEDIA",
+    )
+    assert "发生事故" not in idiomatic_accident.title_zh
+    race_accident = enrich(
+        RawContent(**common, title="Max Verstappen triggers red flag with huge Dutch GP accident"),
+        "SPECIALIST_MEDIA",
+    )
+    assert race_accident.title_zh == "马克斯·维斯塔潘在荷兰大奖赛发生事故"
     interview = enrich(RawContent(**common, title="Why Jack Doohan values his F1 neighbour"), "SPECIALIST_MEDIA")
     assert interview.title_zh == "杰克·杜汉就F1相关议题作出回应"
     commentary = enrich(RawContent(**common, title="Liam Lawson names the most challenging aspect of his F1 return"), "SPECIALIST_MEDIA")
