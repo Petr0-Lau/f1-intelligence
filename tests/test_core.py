@@ -184,6 +184,19 @@ def test_historic_non_f1_visibility_guard_preserves_f1_crossover():
     assert not is_explicit_non_f1_only("Tsunoda considers IndyCar as F1 options narrow", {"yuki tsunoda"})
 
 
+def test_strong_non_f1_context_overrides_automotive_entity_aliases():
+    assert is_explicit_non_f1_only(
+        "Milwaukee Mile 2026: O’Ward wins ahead of Palou", set()
+    )
+    assert is_explicit_non_f1_only(
+        "New Year’s Day increase could raise prices on the Toyota RAV4 and Honda Civic",
+        {"honda"},
+    )
+    assert not is_explicit_non_f1_only(
+        "Honda confirms its F1 project for the 2026 season", {"honda"}
+    )
+
+
 def test_f1_crossover_with_non_f1_series_remains_relevant():
     raw = RawContent(
         source_id="test", source_name="Test", source_type="rss", external_id="9",

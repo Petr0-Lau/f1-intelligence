@@ -110,6 +110,10 @@ NON_F1_SERIES = (
     "etrc", "world endurance", "wec", "rally", "rallying", "wrc", "euro rx", "euro rx1", "euro-rx",
 )
 
+# Strong non-F1 context observed in real feeds. Keep this list narrow; a
+# generic automotive word alone is not enough to reject a cross-series F1 item.
+NON_F1_CONTEXT = ("milwaukee mile", "rav4", "civic", "super duty")
+
 TRANSLATIONS = {
     "reportedly": "据报道",
     "confirmed": "已确认",
@@ -205,6 +209,7 @@ def is_explicit_non_f1_only(title: str, entity_names: set[str] | None = None) ->
     """Return true only for a title anchored to another racing series."""
     lowered = title.casefold()
     explicit_non_f1 = any(_contains_term(lowered, term) for term in NON_F1_SERIES)
+    strong_non_f1_context = any(_contains_term(lowered, term) for term in NON_F1_CONTEXT)
     title_f1_anchor = any(
         _contains_term(lowered, term)
         for term in ("formula 1", "formula one", "f1", "grand prix")
@@ -212,7 +217,10 @@ def is_explicit_non_f1_only(title: str, entity_names: set[str] | None = None) ->
     meaningful_entities = {
         normalize_name(name) for name in (entity_names or set())
     } - {"fia"}
-    return explicit_non_f1 and not title_f1_anchor and not meaningful_entities
+    return (
+        (explicit_non_f1 and not meaningful_entities)
+        or strong_non_f1_context
+    ) and not title_f1_anchor
 
 
 def _find_entities(text: str) -> list[Entity]:
