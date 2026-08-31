@@ -128,6 +128,16 @@ def test_observed_english_headline_phrases_produce_specific_titles():
         "SPECIALIST_MEDIA",
     )
     assert silly.title_zh == "马克斯·维斯塔潘新合同或令车手市场趋于平静"
+    market = enrich(
+        RawContent(**common, title="Lando Norris new contract a sign of increasingly 'dead' F1 driver market"),
+        "SPECIALIST_MEDIA",
+    )
+    assert market.title_zh == "兰多·诺里斯新合同折射F1车手市场趋于沉寂"
+    interest = enrich(
+        RawContent(**common, title="Lando confirms there was 'interest from elsewhere' before signing that new McLaren contract"),
+        "SPECIALIST_MEDIA",
+    )
+    assert interest.title_zh == "兰多·诺里斯确认签署迈凯伦新合同前曾获其他车队兴趣"
 
 
 def test_display_title_repairs_historic_generic_fallback_without_mutation():
@@ -144,6 +154,14 @@ def test_display_title_repairs_historic_generic_fallback_without_mutation():
     }
     assert title_for_display(silly) == "马克斯·维斯塔潘新合同或令车手市场趋于平静"
     assert silly["title_zh"] == "马克斯·维斯塔潘相关报道出现新进展"
+    assert title_for_display({
+        "title_zh": "兰多·诺里斯合同谈判出现新进展",
+        "title_en": "Lando Norris new contract a sign of increasingly 'dead' F1 driver market",
+    }) == "兰多·诺里斯新合同折射F1车手市场趋于沉寂"
+    assert title_for_display({
+        "title_zh": "兰多·诺里斯合同谈判出现新进展",
+        "title_en": "Lando confirms there was 'interest from elsewhere' before signing that new McLaren contract",
+    }) == "兰多·诺里斯确认签署迈凯伦新合同前曾获其他车队兴趣"
 
 
 def test_observed_japanese_headlines_keep_entities_and_specific_signals():
