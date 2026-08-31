@@ -306,6 +306,8 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
         return "法拉利将在蒙扎以特别涂装致敬迈克尔·舒马赫"
     if "bad moments" in lowered and "title charge" in lowered:
         return "基米·安东内利借低谷冲击F1冠军"
+    if "silly season" in lowered and "verstappen" in lowered and "deal" in lowered:
+        return "马克斯·维斯塔潘新合同或令车手市场趋于平静"
     if "radio" in lowered or "team order" in lowered:
         return f"{subject}回应{event or '大奖赛'}无线电或车队指令争议"
     if "abuse" in lowered and "steward" in lowered:
@@ -354,12 +356,12 @@ def title_for_display(story: dict) -> str:
     title_en = story.get("title_en") or ""
     if not title_en or not GENERIC_TITLE_RE.search(stored):
         return stored
-    # ponytail: only reparse the four measured phrase families; a broader
+    # ponytail: only reparse the five measured phrase families; a broader
     # historical replay adds avoidable API latency and needs a labelled sample.
     lowered = title_en.casefold()
     if not any(
         phrase in lowered
-        for phrase in ("turn up the heat", "power and influence", "set to honour", "bad moments")
+        for phrase in ("turn up the heat", "power and influence", "set to honour", "bad moments", "silly season")
     ):
         return stored
     candidate = _translate_title(title_en, _find_entities(title_en))

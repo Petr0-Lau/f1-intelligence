@@ -123,6 +123,11 @@ def test_observed_english_headline_phrases_produce_specific_titles():
     assert tribute.title_zh == "法拉利将在蒙扎以特别涂装致敬迈克尔·舒马赫"
     charge = enrich(RawContent(**common, title="Kimi Antonelli is using 'bad moments' to inspire historic F1 title charge"), "SPECIALIST_MEDIA")
     assert charge.title_zh == "基米·安东内利借低谷冲击F1冠军"
+    silly = enrich(
+        RawContent(**common, title="Featured Comment: Expect a quiet 'silly season' after Verstappen deal"),
+        "SPECIALIST_MEDIA",
+    )
+    assert silly.title_zh == "马克斯·维斯塔潘新合同或令车手市场趋于平静"
 
 
 def test_display_title_repairs_historic_generic_fallback_without_mutation():
@@ -133,6 +138,12 @@ def test_display_title_repairs_historic_generic_fallback_without_mutation():
     assert title_for_display(story) == "刘易斯·汉密尔顿希望法拉利在争冠中向梅赛德斯施压"
     assert story["title_zh"] == "刘易斯·汉密尔顿相关报道出现新进展"
     assert title_for_display({"title_zh": "法拉利确认蒙扎前翼升级", "title_en": "Ferrari front wing upgrade confirmed"}) == "法拉利确认蒙扎前翼升级"
+    silly = {
+        "title_zh": "马克斯·维斯塔潘相关报道出现新进展",
+        "title_en": "Featured Comment: Expect a quiet 'silly season' after Verstappen deal",
+    }
+    assert title_for_display(silly) == "马克斯·维斯塔潘新合同或令车手市场趋于平静"
+    assert silly["title_zh"] == "马克斯·维斯塔潘相关报道出现新进展"
 
 
 def test_observed_japanese_headlines_keep_entities_and_specific_signals():
