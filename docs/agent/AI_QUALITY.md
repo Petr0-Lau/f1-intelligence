@@ -11,3 +11,5 @@ No prompt, provider, or retry policy will change until a bounded benchmark and a
 Iteration 013 recovery used the deterministic heuristic path only; no paid-model call was introduced.
 
 Iteration 014 changed only the deterministic relevance boundary; no AI provider, prompt, token, or cost behavior changed. Live headline quality remains `unverified` and AI stays disabled in production.
+
+Iteration 015 changed only deterministic title alias/predicate coverage. A fixed replay of 50 remote source headlines reduced generic fallback titles from 38 to 32; this is a template-rate measure, not an independent accuracy or readability score. AI remains disabled and no provider tokens or cost were used.

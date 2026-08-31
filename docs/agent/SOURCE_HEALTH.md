@@ -16,6 +16,8 @@
 - `verified` Latest Twikit `/api/health` at 2026-08-31T02:21:20Z: primary healthy, 80 List members, 1/80 reads, 0 completed rotations, oldest unread-member age 136 seconds, 19 tweets received (0 new, 19 duplicates), 2038 ms latency, and zero fallback. Full-list freshness remains unverified.
 - `verified` Latest Twikit `/api/health` after iteration 014 restart at 2026-08-31T02:36:30Z: primary healthy, 80 List members, 0/80 reads in the reset rotation, 0 completed rotations, oldest unread-member age 125 seconds, 0 tweets received, 4,423 ms latency, and zero fallback. The List timeline 404 compatibility log is expected; full-list freshness remains unverified.
 - `verified` At the same post-deploy observation, enabled RSS health was 29 healthy / 1 unhealthy ESPN. ESPN's persisted interval remains 3600 seconds and no new failure appeared in the 30-minute post-deploy window.
+- `verified` Iteration 015 post-restart snapshot at 2026-08-31T02:51:30Z: Twikit remained the active healthy primary with 182 tweets observed since restart (16 new, 166 duplicates), 1,769 ms poll latency, zero consecutive failures, and zero Agent-Reach fallback. The List-freshness payload was empty in this process snapshot; complete private-List freshness remains unverified.
+- `verified` The same live source query found 30 enabled RSS sources: 29 healthy and ESPN unhealthy with its persisted 3600-second interval; ESPN's last failure remains 2026-08-31T01:58:37Z.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
 ## Policy

@@ -39,3 +39,10 @@
 - `verified` The deployed remote Latest 50 contained 0 `Milwaukee Mile`, `RAV4`, `Civic`, or `Super Duty` marker cards after the change (3 before deployment).
 - `verified` `npm run typecheck` passed; no frontend files changed.
 - `unverified` The sample still contains 38 generic heuristic Chinese titles in Latest 50 (76%); this remains blocked on user-approved live AI budget and benchmark.
+
+## 2026-08-31 iteration 015 check
+
+- `verified` `npm run typecheck` passed after the headline experiment; no frontend files changed.
+- `verified` The backend-only deploy left the existing desktop/390px real-data feed and Story-detail smoke baseline unchanged; no new browser error was observed.
+- `verified` The stored Latest 50 still contains 38 generic titles because this experiment does not rewrite historical Stories; the deployed deterministic replay produces 32/50 generic outputs for future enrichment.
+- `unverified` Visual improvement from the new aliases cannot be demonstrated until newly ingested Stories render those titles; a reprocessing pass would be a separate data-mutation experiment.

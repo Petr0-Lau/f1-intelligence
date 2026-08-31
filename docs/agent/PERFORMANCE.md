@@ -24,3 +24,11 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Remote uvicorn RSS after controlled restart: 109,568 KiB (approximately 107.0 MiB).
 - `verified` The relevance guard performs an in-memory read filter and did not change database counts; no measurable API regression was observed against the previous 407–564 ms range.
 - `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.
+
+## Baseline — iteration 015
+
+- `verified` Remote `/api/health` samples: 4.98–8.14 ms (three localhost samples).
+- `verified` Remote `/api/stories?section=latest&limit=20` samples: 422–454 ms (three localhost samples).
+- `verified` Remote uvicorn RSS after controlled restart: 111,104 KiB (approximately 108.5 MiB).
+- `verified` Alias/predicate matching is local deterministic string work; no provider call or source request was added. No material latency change was observed against the iteration 014 range.
+- `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.

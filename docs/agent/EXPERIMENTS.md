@@ -152,3 +152,14 @@
 - **Metric:** marker-card exposure in the sampled Latest 50 decreased 3 → 0; database counts stayed unchanged.
 - **Ceiling / side effect:** marker coverage is intentionally narrow and multilingual false-negative rate is unmeasured. Do not expand the list without another labelled production sample.
 - **Commit:** `54eb333 fix(relevance): reject observed non-F1 feed context`
+
+## 015 — Observed headline alias and predicate coverage
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** the remote Latest 50 still contained 38 generic Chinese titles (`相关报道出现新进展` or `合同谈判出现新进展`), so distinct source headlines collapsed into the same user-facing label.
+- **Evidence:** `verified` a remote API sample at 2026-08-31T02:49Z showed 38/50 stored generic titles. The same sample included untranslated Ralf Schumacher, Liam Lawson, Jack Doohan, and headline predicates such as `injured`, `accident`, `names`, `why`, `discusses`, `plans`, and `affect`.
+- **Hypothesis:** adding only the observed driver aliases and narrow English headline predicates to the existing deterministic translator will reduce generic fallbacks for future intake without changing source selection, Story matching, or AI spend.
+- **Change:** add aliases for Ralf Schumacher, Liam Lawson, and Jack Doohan; route `accident`/`injured` to the existing accident title; route `names`/`why`/`discusses`/`plans`/`affect` to the existing response title. No historical rows were rewritten.
+- **Validation:** `verified` 3 focused regressions, 71 local tests, compileall, and `npm run typecheck` passed. `verified` deployed `tests/test_core.py` (20 tests) and compileall passed; service active/enabled. Replaying the same 50 remote `title_en` values through the deployed code reduced generic output 38 → 32 (50 → 32); this is a deterministic replay, not a claim that stored Stories changed.
+- **Metric / ceiling:** generic-title fallback rate in the fixed sample decreased 76% → 64%. The Chinese response title remains intentionally broad, and live-provider quality, semantic accuracy, and historical reprocessing remain unverified.
+- **Commit:** `806dae8 fix(heuristic): cover observed headline verbs`

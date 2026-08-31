@@ -28,6 +28,8 @@
 - `verified` The ingestion loop retries up to 20 stored Content rows left at `relevant=NULL` with empty enrichment, using deterministic `RawContent`-bounded enrichment and no live-model call. The first observed F1LATAM row is now attached to a Story; explicit `relevant=0` evidence is untouched.
 - `verified` The latest remote health snapshot at 2026-08-31T02:36:30Z reports Twikit primary healthy, 80 members, 0/80 in the current rotation, 0 completed rotations, oldest unread age 125 seconds, and 0 fallback; counters reset after the controlled restart.
 - `verified` After the relevance experiment, the remote Latest feed no longer contains the three observed Milwaukee Mile/consumer-vehicle marker cards; stored Content and Story evidence was not deleted.
+- `verified` Iteration 015 extends the deterministic headline path with observed Ralf Schumacher, Liam Lawson, and Jack Doohan aliases plus accident/interview predicate coverage; this affects future intake only and does not rewrite stored Stories.
+- `verified` After the iteration 015 restart, Twikit remained the active healthy primary: 182 tweets observed since restart, 16 new, 166 duplicates, and `fallback_count=0`; the legacy List timeline 404 remains expected and full-List freshness is still unverified.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule
