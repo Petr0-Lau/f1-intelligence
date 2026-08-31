@@ -24,7 +24,7 @@
 - `verified` 生产库发现 51 组完全相同的跨来源标题被历史拆分为不同 Story；新匹配器对其中满足保守护栏的未来证据会返回 `SAME_STORY`。历史库未改动。
 - `verified` 重启前生产服务已暴露 List 轮转监测：快照为 80 个成员、3/80 已读、0 次完整轮转、未读成员最老等待 519 秒，主 Twikit 健康且无回退；52 条推文均为已知重复。
 - `verified` 读路径保守过滤了历史纯 Indy/MotoGP Stories：本地和远端 today 前 30 条中 Indy/MotoGP 均为 0；没有修改或删除数据库证据。Euro RX 仍未分类，继续观察。
-- `verified` 远端部署后 Twikit 主读恢复 healthy，最新快照为 80 个成员、0/80 已读、0 次完整轮转、未读成员最老等待 41 秒，计数因重启归零；无回退。
+- `verified` 远端部署后 Twikit 主读恢复 healthy，最新快照为 80 个成员、2/80 已读、0 次完整轮转、未读成员最老等待 290 秒，计数因重启归零后已有两次成功读取；38 条推文均为已知重复，无回退。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
