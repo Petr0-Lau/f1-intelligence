@@ -361,3 +361,19 @@ Final source-health recheck after the six-request/API window: `verified` 13/30 e
 Latency and source-count changes are observational only; the accepted experiment is limited to the fixed Audi title family.
 
 Final post-report recheck: `verified` service remained active, Twikit was healthy at 186 observed / 0 new / 186 duplicate tweets after two direct reads with zero fallback, enabled RSS health was 29/30, and the database had 3,597 Contents, 2,596 Stories, 2,684 Claims, 2,684 Story-content links, and 53 Story-event links. Integrity remained 0 duplicate links / 0 orphan Stories / 0 orphan Story-content links.
+
+## Ralf Schumacher jet-ski accident headline coverage — iteration 034
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Fixed Today sample generic Chinese titles | 61 / 100 | 60 / 100 | `verified` same `/tmp/f1-today-035.json` replay through the display boundary |
+| Observed Ralf Schumacher BREAKING card | 1 generic | 1 concrete | `verified` Story `story_1cb99f3ba6da` renders `拉尔夫·舒马赫遭遇喷气式摩托艇事故`; linked evidence includes two sources and one `AVAILABLE` fulltext row |
+| Remote API median latency (Today / Latest / Developing) | 482.79 / 482.46 / 483.00 ms | 488.98 / 484.26 / 483.41 ms | `verified` six sequential localhost requests per section; scheduler-contended, no material regression established |
+| Stored Contents / Stories | 3,600 / 2,598 | 3,601 / 2,599 | `verified` remote read-only counts; scheduler added one Content and one Story during the window |
+| Claims / Story-content / Story-event links | 2,686 / 2,686 / 53 | 2,687 / 2,687 / 53 | `verified` remote read-only counts |
+| Database integrity | 0 / 0 / 0 | 0 / 0 / 0 | `verified` duplicate links / orphan Stories / orphan Story-content links |
+| Enabled RSS source health | 29 / 30 healthy | 29 / 30 healthy | `verified` ESPN remains the sole enabled empty-feed error |
+| Twikit primary | healthy, 461 observed / 5 new / 456 duplicate | healthy, 91 observed / 0 new / 91 duplicate | `verified` post-deploy `/api/health`; zero fallback, one direct 91-item read, `timeline_unverified` |
+| Test status | 87 local + 71 remote | 87 local + 71 remote; compileall and typecheck passed | `verified` |
+
+The accepted change is limited to one observed headline family; no provider call, source request, schema change, historical write, or data merge was made.

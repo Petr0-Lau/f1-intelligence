@@ -2,14 +2,26 @@
 
 ## Summary
 
-- Iterations: 33
-- Accepted: 32
+- Iterations: 34
+- Accepted: 33
 - Rejected: 2
-- Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
+- Production incidents: 2 short remote restart startup windows during deployment (service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 33 轮观察/实验，保留 32 项、拒绝 2 项；第 33 轮针对固定 Today 100 卡片中两张 Audi 报道使用泛化标题的问题，加入精确标题护栏。固定回放的泛化标题由 62 降至 60，两张卡片获得具体中文标题；没有新增来源或模型调用。远端重启后 Twikit 恢复 healthy（93 条、0 新、0 fallback），完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖。
+昨晚完成 34 轮观察/实验，保留 33 项、拒绝 2 项；第 34 轮针对固定 Today 100 中一条两来源 Ralf Schumacher 喷气式摩托艇事故 BREAKING Story 的泛化标题，加入精确标题护栏。固定回放的泛化标题由 61 降至 60，真实 API 卡片显示具体中文标题；没有新增来源或模型调用。远端重启后 Twikit 恢复 healthy（91 条、0 新、0 fallback），完整 List 轮转尚未完成，不能宣称实时覆盖。
+
+## Iteration 034 — Ralf Schumacher jet-ski accident headline coverage
+
+Problem: `verified` the real Today 100 snapshot contained a BREAKING Story titled `F1 star Ralf Schumacher injured in jet ski accident after boat capsizes`, linked to two sources with one available fulltext row, but the card displayed `F1相关报道出现新进展`.
+
+Hypothesis: `verified` a narrow Ralf Schumacher + jet-ski + accident/crash/capsize predicate can expose the concrete event without broad translation or historical mutation.
+
+Change: `verified` added the deterministic branch and reused the existing read-time display gate. No source, schema, API, provider, budget, or stored-row change.
+
+Result: `verified` fixed replay generic display titles 61 → 60; the post-deploy rolling API sample rendered `拉尔夫·舒马赫遭遇喷气式摩托艇事故` and measured 59/100 generic titles after new data arrived. Remote/local tests (71/87), compileall, mobile typecheck, API sampling, database integrity, and real Expo Web DOM smoke passed. Commit: `ae074f3`.
+
+Ceiling: `unverified` broader multilingual headline accuracy, live-provider quality, and complete List freshness; keep this exact predicate bounded until a labelled benchmark exists.
 
 ## System Health
 

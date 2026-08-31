@@ -153,3 +153,10 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Service stayed active and `/api/health` stayed responsive; Twikit recovered healthy with a 11,037 ms poll, 93 observed tweets, zero new, and zero fallback. Source health fluctuated during the window, so no performance tuning was attempted.
 - `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.
 - `verified` Final post-report runtime recheck remained responsive with Twikit healthy at 186 observed tweets and two direct reads; no latency or fallback regression was observed after the Audi deployment.
+
+## Observation — iteration 034
+
+- `verified` The exact Ralf branch and display gate are bounded string checks; they add no source request, provider call, schema change, database query, or API payload field.
+- `verified` Six sequential remote localhost requests measured Today 488.98 ms, Latest 484.26 ms, and Developing 483.41 ms medians. Compared with the same-round pre-deploy 482.79/482.46/483.00 ms sample, the small increase is scheduler-contended and does not establish a material regression.
+- `verified` Service stayed active and `/api/health` stayed responsive after restart; Twikit recovered healthy with a 5,577 ms poll, 91 observed tweets, zero new, and zero fallback. No performance tuning was attempted.
+- `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.

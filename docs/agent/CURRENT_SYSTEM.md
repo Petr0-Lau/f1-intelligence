@@ -105,3 +105,11 @@ Each heartbeat observes first, selects at most one high-value hypothesis, makes 
 - `verified` Twikit recovered after the prior transient timeout and finished healthy with 93 observed/0 new/93 duplicate tweets and zero fallback; full List freshness remains `timeline_unverified`.
 
 - `verified` Final post-report recheck: Twikit remained healthy with 186 observed/0 new/186 duplicate tweets, two direct 93-item reads, zero fallback, and `timeline_unverified` freshness; 29/30 enabled RSS sources were healthy with ESPN as the sole empty-feed error.
+
+## Iteration 034 — Ralf Schumacher jet-ski accident headline coverage
+
+- `verified` The real Today 100 snapshot contained a BREAKING Ralf Schumacher jet-ski accident Story with two linked sources and one available fulltext source, but its stored Chinese title was the generic `F1相关报道出现新进展`.
+- `verified` One narrow Ralf Schumacher + jet-ski + accident/crash/capsize predicate now produces `拉尔夫·舒马赫遭遇喷气式摩托艇事故` at intake and through the existing read-time display boundary. Historic Stories and source evidence remain unchanged.
+- `verified` The fixed replay reduced generic display titles 61 → 60. The rolling post-deploy API sample measured 59/100 generic titles after new content arrived; this is not treated as a like-for-like benchmark.
+- `verified` Remote tests (71), local tests (87), compileall, mobile typecheck, service health, database integrity, API latency sampling, and real Expo Web DOM smoke passed. Twikit recovered healthy with 91 observed/0 new/91 duplicate tweets and zero fallback; full List freshness remains `timeline_unverified`.
+- `unverified` Broader multilingual headline accuracy, live-provider quality, and complete List freshness remain open; keep the predicate bounded until a labelled benchmark exists.

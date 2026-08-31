@@ -374,3 +374,14 @@
 - **Result:** `verified` the fixed 100-card replay changed generic display titles 62 → 60; both Audi cards render `奥迪连续四场得分后为近期F1势头降温`. Twikit recovered to healthy after one transient restart window; no new source or AI request was introduced.
 - **Commit:** `d56b9c6 fix(headlines): clarify Audi momentum warning`
 - **Ceiling:** `unverified` broader multilingual semantics, global accuracy/readability, live-provider quality, and complete List freshness. Keep the exact predicate bounded until a labelled benchmark exists.
+
+## 034 — Clarify Ralf Schumacher jet-ski accident headline
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the real Today 100 contained a BREAKING Ralf Schumacher jet-ski accident Story with two linked sources and available fulltext evidence, but the card title was the generic `F1相关报道出现新进展`.
+- **Hypothesis:** a narrow driver + jet-ski + accident predicate can expose the concrete event without broad translation or database mutation.
+- **Change:** added one deterministic `_translate_title()` branch and the identical existing read-time display gate. No source, schema, API, provider, budget, or stored-row change.
+- **Validation:** `verified` local 87 tests, remote 71 tests, compileall, service restart, source/health checks, database integrity, six-request API sampling, mobile typecheck, and real Expo Web Today/detail DOM smoke passed; browser error/warn logs were empty.
+- **Result:** `verified` fixed replay generic titles 61 → 60; the post-deploy rolling API sample rendered `拉尔夫·舒马赫遭遇喷气式摩托艇事故` and measured 59/100 generic titles after new data arrived. No provider or extra source request was introduced.
+- **Commit:** `ae074f3 fix(headlines): clarify Ralf Schumacher jet-ski accident`
+- **Ceiling:** `unverified` broader multilingual semantics, global accuracy/readability, live-provider quality, and complete List freshness. Keep this predicate bounded until a labelled benchmark exists.
