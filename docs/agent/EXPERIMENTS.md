@@ -273,3 +273,14 @@
 - **Result:** `verified` the first real Story detail now shows the conservative Chinese body and retains source previews/links. In a remote Today 100 sample, 77 non-live `FULLTEXT` items had 0 bodies at ≥25% or ≥50% ASCII after display; mixed-coverage fallbacks are intentionally outside this experiment. Final Today latency was 451.79 ms median versus 441.78 ms in iteration 023 (20-request sample; no material regression established).
 - **Commits:** `d0a7990 fix(editorial): hide source-language heuristic bodies`; `3f1f145 perf(editorial): sample heuristic body prefix`; `e1a221e perf(editorial): avoid historical body scans`; `bbd9d76 perf(api): short-circuit safe body display`
 - **Ceiling:** `unverified` richer Chinese synthesis, live-provider quality, and long-run latency distributions. Keep the conservative fallback until a bounded AI budget and labelled quality benchmark exist.
+
+## 025 — Cover observed English headline phrases without broad API reparsing
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the real Today 100 sample still contained 76 generic Chinese titles (12 in top 20). The deployed deterministic writer already had enough evidence to make several English headlines specific, but historic API rows retained their stored generic titles.
+- **Hypothesis:** four exact, observed phrase families (`turn up the heat`, `power and influence`, `set to honour`, `bad moments`) can safely produce specific Chinese titles; the API can apply them only to matching historic generic rows and align the lead without mutating storage.
+- **Change:** added four phrase branches to `_translate_title`, `title_for_display`, and a summary-prefix alignment in `_story_payload`. A first broad display reparse was tested and rejected for latency; the final implementation gates reparsing before entity extraction to those four phrases only.
+- **Validation:** `verified` local full tests (84), remote full tests (66), compileall, mobile typecheck, active service, healthy Twikit primary with zero fallback, remote API sample, database integrity 0/0/0, and real Expo Web Today/detail DOM smoke all passed.
+- **Result:** `verified` the fixed Today sample improved generic titles 76 → 71 and top 20 12 → 7; a read-only replay of 3,534 production Content titles improved generic heuristic output 2,930 → 2,922. The first Story now has a specific Chinese title and matching lead. Final stabilized API medians were Today 463.22 ms and Latest 460.48 ms, close to the prior ~452/460 ms path.
+- **Commits:** `fd7d82d fix(heuristic): cover observed English headline phrases`; `303bde6 fix(api): render specific historic fallback titles`; `fb5a976 fix(api): keep historic fallback summaries aligned`; `c3cb995 perf(api): bound historic title reparsing`
+- **Ceiling:** `unverified` semantic accuracy for new translations, multilingual recall, long-run engagement, and complete List freshness. Keep the phrase list bounded until a labelled benchmark exists.

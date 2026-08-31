@@ -10,3 +10,11 @@
 - **Follow-up:** keep the current conservative summary-plus-coverage fallback. Any stronger body synthesis needs a bounded labelled benchmark and, likely, a user-approved live AI budget or a safer fact extractor.
 
 The obsolete Twikit List-timeline call is recorded in `EXPERIMENTS.md` as an upstream compatibility failure, not as a discarded project experiment. It remains deliberately avoided after its first HTTP 404 in a process lifetime.
+
+## 025a — Reparse every historic generic title on each API request
+
+- **Decision:** REJECTED and replaced by a bounded phrase gate.
+- **Problem:** `verified` historic generic titles remained visible after the deterministic heuristic gained new phrase coverage.
+- **Experiment:** the API re-ran entity extraction and the current heuristic for every generic historic title during list/detail serialization, without changing stored rows.
+- **Result:** remote Today and Latest latency rose from roughly 450 ms to about 1.4 s median. This was a clear performance regression, so the broad path was not retained.
+- **Follow-up:** `c3cb995` gates display reparsing to the four measured phrase families; final stabilized medians returned to 463.22 ms (Today) and 460.48 ms (Latest). No production data was rewritten.

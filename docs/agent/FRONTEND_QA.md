@@ -94,3 +94,10 @@
 - `verified` Local Expo Web rendered the deployed real-data Today feed and opened the first Story detail. The `正文` now showed the conservative Chinese summary/coverage note instead of the prior raw source-language claim text; source previews and original-source links remained visible.
 - `verified` No visible application error or framework overlay appeared during the DOM smoke. `npm run typecheck` passed; no frontend files or UI route contracts changed.
 - `unverified` This was a DOM smoke check, not a new screenshot, browser performance profile, or mobile-device visual audit.
+
+## 2026-08-31 iteration 025 check
+
+- `verified` Local Expo Web rendered the deployed real-data Today feed. The first cards displayed the new specific Chinese titles and aligned leads for the observed phrase families; unmatched historic rows kept their existing title/source fallback.
+- `verified` Clicking the first card opened Story detail with the same title in `导语`, conservative `正文`, coverage status, source previews, and original-source links. No visible application error or framework overlay appeared.
+- `verified` `npm run typecheck` passed. No frontend files, route, or payload contract changed; this was a backend display-only experiment.
+- `unverified` This was a DOM smoke check, not a new screenshot, browser-performance profile, or mobile-device visual audit.

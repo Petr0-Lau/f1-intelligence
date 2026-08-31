@@ -90,3 +90,10 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Final remote `/api/stories?section=today&limit=20` samples: 446.16–524.06 ms (20 sequential localhost requests; median 451.79 ms, p90 516.70 ms), versus 441.78 ms in iteration 023. This small sample does not establish a material regression.
 - `verified` The guard adds no source, database, provider, or frontend request. Health remained a few milliseconds in the post-restart checks.
 - `unverified` P50/P95 long-run distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and memory trend.
+
+## Observation — iteration 025
+
+- `verified` A broad historic title reparse raised remote Today/Latest latency to about 1.4 s median and was rejected. The final implementation gates reparsing before entity extraction to four measured phrase families.
+- `verified` Final remote `/api/stories` samples: Today median 463.22 ms (p90 524.28 ms) and Latest median 460.48 ms (p90 474.74 ms), after stabilization; no material regression versus the prior ~452/~460 ms path was established.
+- `verified` The phrase gate adds no source, database, provider, or frontend request; health remained roughly 4–7 ms in the final checks.
+- `unverified` Long-run latency distributions, scheduler-cycle duration, browser load metrics, bundle size, memory trend, and complete List freshness remain unmeasured.

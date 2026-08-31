@@ -54,6 +54,10 @@
 - `verified` The API display path checks body metadata before cleaning/scanning historical text, avoiding a full-body pass on list requests. The final remote Today latency sample was 451.79 ms median (20 sequential requests) versus 441.78 ms in iteration 023; this small sample shows no material regression.
 - `verified` After the iteration 024 restart, the service remained active/enabled and Twikit remained the healthy primary: 96 tweets observed (0 new, 96 duplicates), zero consecutive failures, zero fallback, and one direct timeline read of 96 items.
 
+- `verified` Iteration 025 adds four narrowly observed English headline phrase branches to the heuristic writer and a display-only API retranslation for those phrases when historic Chinese titles are generic. The API also aligns the leading `summary_zh` text; stored Stories, source evidence, and live-provider output are unchanged.
+- `verified` The broad historical reparse was rejected after Today/Latest latency reached about 1.4 s; the final phrase gate returned stabilized Today/Latest medians of 463.22/460.48 ms, close to the prior ~452 ms path.
+- `verified` Final iteration 025 health remained active/enabled with Twikit primary healthy, 96 observed/0 new/96 duplicate tweets, zero fallback, and direct List freshness `timeline_unverified`.
+
 ## Overnight operating rule
 
 Each heartbeat observes first, selects at most one high-value hypothesis, makes a reversible branch-local change only when a measurable baseline exists, tests it, and records keep/revert evidence. Level 3 operations and paid-model expansion require an entry in `NEEDS_USER_APPROVAL.md`.

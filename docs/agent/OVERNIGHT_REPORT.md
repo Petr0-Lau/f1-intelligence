@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 24
-- Accepted: 23
-- Rejected: 1
+- Iterations: 25
+- Accepted: 24
+- Rejected: 2
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 24 轮观察/实验，保留 23 项、拒绝 1 项；第 24 轮修复了真实 Story 详情中把来源语言 heuristic `FULLTEXT` 正文当作中文正文显示的问题：2,280/2,282 条存量 heuristic 正文达到至少 25% ASCII 字母占比，现在非 live `FULLTEXT` 展示回退到保守中文摘要与覆盖说明，来源预览仍保留且历史数据库不改写。第 23 轮的社交宣传降权、第 22 轮的 `SkySportsF1` 非 F1 边界、第 21 轮的类别/状态 Today 排序和第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 25 轮观察/实验，保留 24 项、拒绝 2 项；第 25 轮针对真实 Today 样本中的泛化中文标题，增加四组已观察英文短语的确定性标题和历史展示修复：固定 Today 100 的泛化标题 76 → 71，top 20 为 12 → 7，生产标题回放为 2,930 → 2,922。一次“每条历史泛化标题都重解析”的中间实验把 API 延迟推到约 1.4 秒，已拒绝并收窄为短语门控；存储 Story、来源证据和 live-provider 输出均未改写。第 24 轮的正文语言边界、第 23 轮的社交宣传降权、第 22 轮的 `SkySportsF1` 非 F1 边界、第 21 轮的类别/状态 Today 排序和第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -54,6 +54,9 @@
 - `verified` 最终健康核验（2026-08-31T04:53:11Z）显示 Twikit 累计观察 282 条、0 条新增、282 条重复、0 fallback；服务仍 active，数据库最新计数为 3,526 Contents、2,550 Stories、2,632 Claims、2,632 Story-content links、51 Story-event links，重复/孤立关系仍为 0。
 - `verified` 迭代 024 最终核验：服务 active/enabled；30 个启用源中 29 个 healthy，ESPN 仍为 HTTP 403/空 feed，F1 Analysis 在该观察点恢复 healthy；Twikit 观察 96 条、0 条新增、96 条重复、0 fallback，直接 List timeline 读取 1 次、96 条；数据库为 3,532 Contents、2,551 Stories、2,635 Claims、2,635 Story-content links、51 Story-event links，重复/孤立/relevant-unlinked 均为 0。
 - `verified` 迭代 024 的本地/远端测试（82/66）、compileall、移动端 typecheck 和真实 Expo Web 首页/详情 DOM 烟测通过；详情正文已回退到保守中文表达，来源预览保持可读。
+- `verified` 迭代 025 最终服务仍 active/enabled；30 个启用源中 29 个 healthy，ESPN 仍为空 feed/HTTP 403；Twikit primary 为 96 条观察、0 条新增、96 条重复、0 fallback，直接 List freshness 为 `timeline_unverified`；数据库为 3,535 Contents、2,553 Stories、2,637 Claims、2,637 Story-content links、51 Story-event links，重复/孤立/relevant-unlinked 均为 0。
+- `verified` 迭代 025 的本地/远端测试（84/66）、compileall、移动端 typecheck 和真实 Expo Web 首页/详情 DOM 烟测通过；首条 Story 标题与导语已对齐为具体中文表达，未匹配项仍保留原始标题回退。
+- `verified` 轮后 2026-08-31T05:56Z 复核发现 30 个启用源中 28 个 healthy：ESPN 仍为空 feed，TheJudge13 出现 HTTP 429；Twikit 仍为 healthy primary（384 观察、2 新增、382 重复、0 fallback），数据库增至 3,537 Contents，其余完整性仍为 0。该 429 仅记录为待观察信号，本轮不调整来源。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -184,11 +187,21 @@ All 2,547 production Stories had the stored default importance value, so the Tod
 
 - **Commits:** `d0a7990`, `3f1f145`, `e1a221e`, `bbd9d76`
 
+### Observed English headline phrase coverage
+
+真实 Today 100 仍有 76 条泛化中文标题（top 20 有 12 条）。四组已观察英文短语现在生成更具体的展示标题，并同步修复导语前缀；固定样本泛化标题降至 71 条（top 20 为 7），3,534 条生产 Content 标题的只读回放从 2,930 降至 2,922。历史 Story 和来源证据未改写。全量历史重解析的中间实验造成约 1.4 秒 API 延迟，已拒绝；最终四短语门控的 Today/Latest 中位数回到 463.22/460.48 ms。
+
+- **Commits:** `fd7d82d`, `303bde6`, `fb5a976`, `c3cb995`
+
 ## Rejected experiments
 
 ### Experiment 016 — Mixed-coverage body replay
 
 10 real `MIXED` Stories all used the summary fallback. A read-only candidate replay surfaced available-source text, but every candidate included raw feed boilerplate and one included unrelated MotoGP text. Rejected; no code, schema, or production data changed.
+
+### Experiment 025a — Broad historic title reparse
+
+为修复历史泛化标题，API 曾对每条泛化 Story 重跑实体提取与启发式翻译；远端 Today/Latest 延迟从约 450 ms 上升到约 1.4 秒中位数，形成明确性能回归，已拒绝。最终只对四组已测短语门控重解析，延迟恢复到约 463/460 ms；没有生产数据改写。
 
 ## Needs user decision
 

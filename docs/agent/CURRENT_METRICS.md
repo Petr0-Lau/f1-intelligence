@@ -212,3 +212,28 @@ The experiment is a narrow ranking heuristic, not a complete social-intent class
 | Test / compile status | — | 82 local + 66 remote passed; compileall passed; mobile typecheck passed | `verified` |
 
 The guard intentionally leaves live-provider output and stored historical evidence unchanged. The conservative body can reduce information density until a bounded AI budget is approved.
+
+## Observed English headline phrase coverage — iteration 025
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Generic titles in fixed remote Today 100 | 76 | 71 | `verified` same observed sample before/after display deployment; sample drift from scheduler is possible |
+| Generic titles in fixed remote Today top 20 | 12 | 7 | `verified` same observed sample before/after display deployment |
+| Production content-title replay, generic heuristic outputs | 2,930 / 3,534 | 2,922 / 3,534 | `verified` remote read-only replay; 8 fewer generic outputs from four phrase families |
+| First Story title and lead | generic title + generic lead | specific Chinese title + aligned lead | `verified` remote API and real Expo Web DOM |
+| Today API latency median | 451.79 ms | 463.22 ms | `verified` stabilized 12-request localhost samples; no material regression established |
+| Latest API latency median | ~460 ms | 460.48 ms | `verified` stabilized 12-request localhost samples |
+| Database integrity (duplicate links / orphan Stories / relevant-unlinked Content) | 0 / 0 / 0 | 0 / 0 / 0 | `verified` remote read-only query |
+| Test / compile status | — | 84 local + 66 remote passed; compileall and mobile typecheck passed | `verified` |
+
+The display path is intentionally limited to four measured phrase families. Broader multilingual semantic headline quality remains `unverified` and AI remains disabled.
+
+## Post-round source recheck — 2026-08-31T05:56Z
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| Enabled / healthy sources | 30 / 28 | `verified` live `/api/sources` query; ESPN empty-feed error and TheJudge13 HTTP 429 are the two enabled failures |
+| Twikit primary | 384 observed / 2 new / 382 duplicates / 0 fallback | `verified` live `/api/health`; four direct List reads, 96 items in the last read, `timeline_unverified` |
+| Database counts | 3,537 Contents / 2,553 Stories / 2,637 Claims / 2,637 Story-content links / 51 Story-event links | `verified` remote read-only query |
+
+The source recheck is a point-in-time observation. It does not justify changing TheJudge13 cadence or claiming complete List freshness.
