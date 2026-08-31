@@ -5,7 +5,7 @@ import re
 import uuid
 from typing import Any, Optional
 
-from backend.ai.heuristic import match_topics, tokenize
+from backend.ai.heuristic import _find_entities, match_topics, tokenize
 from backend.ai.schemas import Enrichment
 from backend.sources.base import iso
 
@@ -29,7 +29,7 @@ EVENT_SIGNIFICANCE = {
 
 # Only promote a measured, distinctive phrase when at least two concrete
 # entities agree. A broader fuzzy-title merge needs a labelled benchmark.
-OBSERVED_SHARED_PHRASES = ("power and influence",)
+OBSERVED_SHARED_PHRASES = ("power and influence", "most challenging")
 
 
 def _json(value: Any) -> str:
@@ -92,7 +92,13 @@ def classify(enrichment: Enrichment, story: Any) -> tuple[str, float]:
     score = entity_overlap * 0.35 + title_overlap * 0.30 + term_overlap * 0.20 + min(len(topic_overlap), 2) * 0.075
     if _same_specific_title(enrichment.title_en, story["title_en"]) and entity_overlap >= 0.20:
         return "SAME_STORY", 1.0
-    shared_entities = (entities & story_entities) - EVENT_ENTITY_NAMES
+    # Historic Stories can predate an alias being added to their stored JSON.
+    # For this narrow observed-phrase guard, recover entities from the title
+    # without changing the broader matcher or rewriting historical rows.
+    guard_story_entities = story_entities | {
+        entity.normalized_name for entity in _find_entities(story["title_en"])
+    }
+    shared_entities = (entities & guard_story_entities) - EVENT_ENTITY_NAMES
     if (
         len(shared_entities) >= 2
         and title_overlap >= 0.30

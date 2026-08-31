@@ -294,6 +294,25 @@ def test_observed_shared_phrase_requires_two_matching_entities():
     assert relationship != "SAME_STORY"
 
 
+def test_story_matching_merges_observed_lawson_return_pair():
+    story = {
+        "title_en": "Liam Lawson names 'most challenging' aspect of super-sub Red Bull appearance",
+        "entities_json": '["red bull", "liam lawson"]',
+        "keywords_json": '["liam", "lawson", "red", "bull", "challenging", "aspect", "appearance"]',
+    }
+    raw = RawContent(
+        source_id="x-f1-list", source_name="X F1 List", source_type="twitter", external_id="lawson-return",
+        url="https://x.com/example/status/1", canonical_url="https://x.com/example/status/1",
+        title='@Racingnews365c: Liam has named the "most challenging" aspect he faced during his return to Red Bull #Lawson #RedBull #F1',
+        content="Liam Lawson discussed the most challenging aspect of his return to Red Bull.", author=None, language="en",
+        published_at="2026-08-31T00:00:00+00:00", discovered_at="2026-08-31T00:00:00+00:00",
+        fetched_at="2026-08-31T00:00:00+00:00",
+    )
+    relationship, confidence = classify(enrich(raw, "TIER_2_MEDIA"), story)
+    assert relationship == "SAME_STORY"
+    assert confidence == 0.99
+
+
 def test_story_matching_preserves_opposite_claims():
     story = {
         "title_en": "FIA confirms front wing flex tests at Monza",
