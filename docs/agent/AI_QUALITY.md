@@ -31,3 +31,5 @@ Iteration 021 changed only read-time ranking weights for the existing determinis
 Iteration 022 changed only the deterministic non-F1 relevance boundary to ignore observed broadcaster branding when checking title anchors. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed. The one-card sample improvement is a visibility/intake measure, not a semantic headline-quality score.
 
 Iteration 023 changed only deterministic read-time ranking for a narrow set of observed social-promotion markers. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed. The promotion-count reduction is a ranking/visibility measure, not an AI quality score.
+
+Iteration 024 added a deterministic write/display guard for source-language heuristic `FULLTEXT` bodies. AI remains disabled; no provider tokens, prompt calls, retries, or cost were used. The guard deliberately chooses a conservative Chinese summary plus coverage note instead of presenting unverified source-language text as a translated body. Live-provider output is unchanged; richer synthesis remains pending the existing bounded-budget approval.

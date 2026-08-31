@@ -83,3 +83,10 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Remote `/api/health` samples after restart: 4.27–5.01 ms (five samples; median 4.84 ms), versus the iteration 022 6.26 ms median sample with a cold outlier.
 - `verified` Remote `/api/stories?section=today&limit=20` samples: 432.23–518.63 ms (five samples; median 441.78 ms). This small sample does not establish a regression.
 - `verified` The promotion guard is one bounded in-memory marker check and a score multiplication; it adds no source, database, provider, or frontend request. Long-run distributions remain unmeasured.
+
+## Observation — iteration 024
+
+- `verified` The initial body-language implementation scanned full stored bodies on API display and raised the first five-request Today median above the iteration 023 sample. A 256-character write-time sample plus a metadata-first display short-circuit removed the historical full-body scan from list responses.
+- `verified` Final remote `/api/stories?section=today&limit=20` samples: 446.16–524.06 ms (20 sequential localhost requests; median 451.79 ms, p90 516.70 ms), versus 441.78 ms in iteration 023. This small sample does not establish a material regression.
+- `verified` The guard adds no source, database, provider, or frontend request. Health remained a few milliseconds in the post-restart checks.
+- `unverified` P50/P95 long-run distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and memory trend.

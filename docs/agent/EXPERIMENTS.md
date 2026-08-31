@@ -262,3 +262,14 @@
 - **Validation:** `verified` local focused/full tests (34/80), compileall, mobile typecheck, remote focused/full tests (25/60), remote compileall, active service, no-data-mutation checks, and real Expo Web Today/Story-detail DOM smoke all passed. The fixed remote Today sample changed obvious promotions 1 → 0 in top 20 and 10 → 1 in top 100; generic cards changed 10 → 9 and 75 → 72 respectively.
 - **Metric / ceiling:** `verified` Latest remains freshness ordered and still shows one obvious promotion in its top 20; this is expected. `unverified` complete social-intent recall, multilingual coverage, and long-run engagement impact.
 - **Commit:** `5d49c37 fix(ranking): deboost obvious social promotions`
+
+## 024 — Hide source-language heuristic `FULLTEXT` bodies
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` a remote scan found 2,280 of 2,282 heuristic `FULLTEXT` Stories with at least 25% ASCII letters (median ratio 0.837; 2,219 at ≥50%). The real Story-detail page exposed the source-language claim text as the Chinese body.
+- **Hypothesis:** non-live heuristic `FULLTEXT` drafts should use the existing conservative summary-plus-coverage fallback at both the write boundary and API display boundary; live provider drafts must remain untouched.
+- **Change:** `_persist_story_body` now rejects source-language heuristic drafts using a bounded prefix ratio check. `body_for_display` short-circuits non-live `FULLTEXT` rows to `_limited_body`, and `_story_payload` applies it to list/detail responses. Historic rows are not rewritten. The initial full-body API scan was measured as slower, so the final path checks metadata before any body cleaning/scanning.
+- **Validation:** `verified` local full tests (82), remote full tests (66), local/remote compileall, mobile typecheck, active service, Twikit primary health with zero fallback, remote API body check, real Expo Web Today/detail DOM smoke, and database integrity 0/0/0 all passed.
+- **Result:** `verified` the first real Story detail now shows the conservative Chinese body and retains source previews/links. In a remote Today 100 sample, 77 non-live `FULLTEXT` items had 0 bodies at ≥25% or ≥50% ASCII after display; mixed-coverage fallbacks are intentionally outside this experiment. Final Today latency was 451.79 ms median versus 441.78 ms in iteration 023 (20-request sample; no material regression established).
+- **Commits:** `d0a7990 fix(editorial): hide source-language heuristic bodies`; `3f1f145 perf(editorial): sample heuristic body prefix`; `e1a221e perf(editorial): avoid historical body scans`; `bbd9d76 perf(api): short-circuit safe body display`
+- **Ceiling:** `unverified` richer Chinese synthesis, live-provider quality, and long-run latency distributions. Keep the conservative fallback until a bounded AI budget and labelled quality benchmark exist.

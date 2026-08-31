@@ -50,6 +50,10 @@
 - `verified` Final post-deploy health at 2026-08-31T04:53:11Z still reports Twikit as the active healthy primary: 282 tweets observed (0 new, 282 duplicates), zero consecutive failures, zero fallback, and three direct timeline reads of 94 items; this remains an observation point, not full-list freshness proof.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
+- `verified` Iteration 024 adds a conservative boundary for non-live heuristic `FULLTEXT` bodies: future writes clear source-language drafts to the existing summary-plus-coverage fallback, while the API applies the same display rule to historic rows without rewriting the database. Live provider bodies remain unchanged.
+- `verified` The API display path checks body metadata before cleaning/scanning historical text, avoiding a full-body pass on list requests. The final remote Today latency sample was 451.79 ms median (20 sequential requests) versus 441.78 ms in iteration 023; this small sample shows no material regression.
+- `verified` After the iteration 024 restart, the service remained active/enabled and Twikit remained the healthy primary: 96 tweets observed (0 new, 96 duplicates), zero consecutive failures, zero fallback, and one direct timeline read of 96 items.
+
 ## Overnight operating rule
 
 Each heartbeat observes first, selects at most one high-value hypothesis, makes a reversible branch-local change only when a measurable baseline exists, tests it, and records keep/revert evidence. Level 3 operations and paid-model expansion require an entry in `NEEDS_USER_APPROVAL.md`.

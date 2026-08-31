@@ -197,3 +197,18 @@ Latest source-health observation: `verified` at 2026-08-31T03:31Z, 30 enabled RS
 | Remote full tests / local full tests | — | 60 / 80 passed | `verified` test suites; 4 known FastAPI deprecation warnings |
 
 The experiment is a narrow ranking heuristic, not a complete social-intent classifier. Latest remains freshness ordered, and broader multilingual promotion recall is `unverified`.
+
+## Heuristic body language guard — iteration 024
+
+| Metric | Baseline | After | Evidence |
+| --- | ---: | ---: | --- |
+| Heuristic `FULLTEXT` Stories | 2,282 | 2,282 | `verified` remote read-only database scan; no rows rewritten |
+| Heuristic `FULLTEXT` bodies with ASCII-letter ratio ≥25% | 2,280 (99.9%) | 2,280 (99.9%) | `verified` same stored rows; this measures the problem, not a mutation |
+| Median ASCII-letter ratio in heuristic `FULLTEXT` bodies | 0.837 | 0.837 | `verified` remote read-only scan |
+| Replay-eligible bodies with ASCII-letter ratio ≥50% | 2,219 | 0 displayed from non-live `FULLTEXT` rows | `verified` API `today&limit=100`: 77 non-live `FULLTEXT` items, 0 at ≥25% or ≥50% |
+| First Story body | source-language claim text | conservative Chinese summary + coverage note | `verified` remote API and real Expo Web Story-detail DOM |
+| Today API latency median (20 sequential requests) | 441.78 ms | 451.79 ms | `verified` localhost sample after final deployment; no material regression established |
+| Database integrity (duplicate links / orphan Stories / relevant-unlinked Content) | 0 / 0 / 0 | 0 / 0 / 0 | `verified` remote read-only query |
+| Test / compile status | — | 82 local + 66 remote passed; compileall passed; mobile typecheck passed | `verified` |
+
+The guard intentionally leaves live-provider output and stored historical evidence unchanged. The conservative body can reduce information density until a bounded AI budget is approved.

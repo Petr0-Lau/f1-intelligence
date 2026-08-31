@@ -88,3 +88,9 @@
 - `verified` Local Expo Web rendered the deployed real-data Today feed; the first cards were substantive F1 stories rather than the previously observed magazine promotion. Latest remains freshness ordered and may still display a promotion card.
 - `verified` Clicking the first Today card opened Story detail with `正文`, coverage status, source preview, and original-source link; no visible application error or framework overlay appeared. The optional editorial-draft request remained an expected handled 404.
 - `verified` `npm run typecheck` passed. No frontend code, route, or API payload contract changed; this round changed only server-side Today ordering.
+
+## 2026-08-31 iteration 024 check
+
+- `verified` Local Expo Web rendered the deployed real-data Today feed and opened the first Story detail. The `正文` now showed the conservative Chinese summary/coverage note instead of the prior raw source-language claim text; source previews and original-source links remained visible.
+- `verified` No visible application error or framework overlay appeared during the DOM smoke. `npm run typecheck` passed; no frontend files or UI route contracts changed.
+- `unverified` This was a DOM smoke check, not a new screenshot, browser performance profile, or mobile-device visual audit.
