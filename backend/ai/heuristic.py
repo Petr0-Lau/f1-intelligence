@@ -60,6 +60,10 @@ DRIVER_ALIASES = {
     "bortoleto": ("Gabriel Bortoleto", "加布里埃尔·博托莱托"),
     "isack hadjar": ("Isack Hadjar", "伊萨克·哈贾尔"),
     "hadjar": ("Isack Hadjar", "伊萨克·哈贾尔"),
+    "liam lawson": ("Liam Lawson", "利亚姆·劳森"),
+    "lawson": ("Liam Lawson", "利亚姆·劳森"),
+    "ralf schumacher": ("Ralf Schumacher", "拉尔夫·舒马赫"),
+    "jack doohan": ("Jack Doohan", "杰克·杜汉"),
     "alex brundle": ("Alex Brundle", "亚历克斯·布伦德尔"),
     "edd straw": ("Edd Straw", "埃德·斯特劳"),
     "james vowles": ("James Vowles", "詹姆斯·沃尔斯"),
@@ -297,11 +301,11 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
         return f"{subject}准备带来赛车技术升级"
     if "qualifying" in lowered or "pole" in lowered:
         return f"{event or '大奖赛'}排位赛出现新进展"
-    if "crash" in lowered:
+    if "crash" in lowered or "accident" in lowered or "injured" in lowered:
         return f"{subject}在{event or '大奖赛'}发生事故"
     if any(word in lowered for word in ("wins", "victory", "podium", "pole")):
         return f"{subject}在{event or '大奖赛'}取得新进展"
-    if any(word in lowered for word in ("explains", "reveals", "warns", "claims", "says")):
+    if any(word in lowered for word in ("explains", "reveals", "warns", "claims", "says", "names", "why", "discusses", "plans", "affect")):
         return f"{subject}就{event or 'F1相关议题'}作出回应"
     return f"{subject}相关报道出现新进展"
 

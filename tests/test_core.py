@@ -61,6 +61,21 @@ def test_heuristic_enrichment_is_structured_and_conservative():
     assert "claims" not in result.title_zh
 
 
+def test_observed_headline_verbs_produce_specific_driver_titles():
+    common = dict(
+        source_id="test", source_name="Test", source_type="rss", external_id="title",
+        url="https://example.com/title", canonical_url="https://example.com/title",
+        content="F1 report.", author=None, language="en", published_at="2026-08-31T00:00:00+00:00",
+        discovered_at="2026-08-31T00:00:00+00:00", fetched_at="2026-08-31T00:00:00+00:00",
+    )
+    accident = enrich(RawContent(**common, title="F1 star Ralf Schumacher injured in jet ski accident"), "SPECIALIST_MEDIA")
+    assert accident.title_zh == "拉尔夫·舒马赫在大奖赛发生事故"
+    interview = enrich(RawContent(**common, title="Why Jack Doohan values his F1 neighbour"), "SPECIALIST_MEDIA")
+    assert interview.title_zh == "杰克·杜汉就F1相关议题作出回应"
+    commentary = enrich(RawContent(**common, title="Liam Lawson names the most challenging aspect of his F1 return"), "SPECIALIST_MEDIA")
+    assert commentary.title_zh == "利亚姆·劳森就F1相关议题作出回应"
+
+
 def test_content_hash_changes_when_content_changes():
     assert content_hash("same", "one") != content_hash("same", "two")
 
