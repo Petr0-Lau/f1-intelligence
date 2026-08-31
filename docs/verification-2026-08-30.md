@@ -1,7 +1,7 @@
 # F1 Intelligence 运行核验与迭代记录
 
 - 核验日期：2026-08-30（服务器日志为 UTC；服务器当前观测时间约为 2026-08-29 17:22 UTC）
-- 服务器：`hermes-aliyun` / `47.116.60.76`
+- 服务器：远端核验服务器（地址未公开）
 - 服务：`f1-intelligence.service`
 - 证据标记：`verified` 为本次命令、接口或日志直接确认；`inferred` 为基于多次观测的判断；`unverified` 为当前没有真实 Provider 证据支持的结论。
 
