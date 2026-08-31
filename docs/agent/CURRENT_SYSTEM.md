@@ -113,3 +113,6 @@ Each heartbeat observes first, selects at most one high-value hypothesis, makes 
 - `verified` The fixed replay reduced generic display titles 61 → 60. The rolling post-deploy API sample measured 59/100 generic titles after new content arrived; this is not treated as a like-for-like benchmark.
 - `verified` Remote tests (71), local tests (87), compileall, mobile typecheck, service health, database integrity, API latency sampling, and real Expo Web DOM smoke passed. Twikit recovered healthy with 91 observed/0 new/91 duplicate tweets and zero fallback; full List freshness remains `timeline_unverified`.
 - `unverified` Broader multilingual headline accuracy, live-provider quality, and complete List freshness remain open; keep the predicate bounded until a labelled benchmark exists.
+
+- `verified` Final post-report recheck: service remained active/enabled with `/api/health` `ok`; Twikit was healthy at 367 observed / 2 new / 365 duplicate tweets, zero fallback, four direct reads with 93 items in the latest read, and `timeline_unverified` freshness. Enabled RSS health remained 29/30 with ESPN as the sole empty-feed error.
+- `verified` Final database recheck: 3,603 Contents, 2,599 Stories, 2,687 Claims, 2,687 Story-content links, and 53 Story-event links; duplicate links, orphan Stories/links, and relevant-unlinked Content remained 0/0/0.

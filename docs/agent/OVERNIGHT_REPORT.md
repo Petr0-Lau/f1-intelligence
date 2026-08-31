@@ -23,6 +23,8 @@ Result: `verified` fixed replay generic display titles 61 → 60; the post-deplo
 
 Ceiling: `unverified` broader multilingual headline accuracy, live-provider quality, and complete List freshness; keep this exact predicate bounded until a labelled benchmark exists.
 
+Final post-report recheck: `verified` service remained active/enabled and `/api/health` stayed `ok`; Twikit was healthy at 367 observed / 2 new / 365 duplicate tweets, zero fallback, four direct reads with 93 items latest, and `timeline_unverified` freshness. Enabled RSS health was 29/30 with ESPN as the sole empty-feed error. Database counts were 3,603 Contents, 2,599 Stories, 2,687 Claims, 2,687 Story-content links, and 53 Story-event links; integrity stayed clean.
+
 ## System Health
 
 - `verified` Iteration 033 final runtime: service active, `/api/health` status `ok`, 30 sources enabled, Twikit primary healthy with 93 observed tweets (0 new, 93 duplicates), zero fallback, and `timeline_unverified` freshness after one 93-item direct read.

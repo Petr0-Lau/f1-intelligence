@@ -87,6 +87,8 @@ Use current observed success, latency, parse failure, duplication, and editorial
 - `verified` Twikit remained the active primary and recovered healthy after restart: 93 tweets observed (0 new, 93 duplicates), zero consecutive failures, zero fallback, one direct 93-item read, and `timeline_unverified` freshness.
 - `unverified` Full private-List freshness, per-source daily rates, breaking-news latency, and reliability scores remain unmeasured. Do not expand requests based on this snapshot.
 
+- `verified` Final post-report recheck kept 30 sources enabled and 29 healthy; ESPN remained the sole empty-feed error. Twikit primary was healthy at 367 observed / 2 new / 365 duplicates, zero fallback, four direct reads (93 items latest), and `timeline_unverified` freshness.
+
 - `verified` Final post-report recheck found 29/30 enabled RSS sources healthy; only ESPN remained an empty-feed error. Twikit had recovered to 186 observed tweets across two direct reads, zero new, zero fallback, and healthy primary status. Full private-List freshness remains unverified.
 
 ## Iteration 034 observation

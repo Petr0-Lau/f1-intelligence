@@ -377,3 +377,5 @@ Final post-report recheck: `verified` service remained active, Twikit was health
 | Test status | 87 local + 71 remote | 87 local + 71 remote; compileall and typecheck passed | `verified` |
 
 The accepted change is limited to one observed headline family; no provider call, source request, schema change, historical write, or data merge was made.
+
+Final post-report recheck: `verified` service remained active/enabled; Twikit was healthy at 367 observed / 2 new / 365 duplicate tweets with zero fallback, four direct reads and 93 items in the latest read; 29/30 enabled RSS sources were healthy with ESPN as the sole empty-feed error. Database counts were 3,603 Contents, 2,599 Stories, 2,687 Claims, 2,687 Story-content links, and 53 Story-event links; integrity remained 0 duplicate links / 0 orphan Stories / 0 orphan Story-content links / 0 relevant-unlinked Content.
