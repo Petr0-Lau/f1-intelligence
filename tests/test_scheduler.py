@@ -32,3 +32,8 @@ def test_espn_failure_interval_is_bounded():
 def test_newsonf1_timeout_interval_is_bounded():
     source = next(source for source in SOURCES if source.id == "newsonf1")
     assert source.fetch_interval_seconds == 3600
+
+
+def test_f1_analysis_rate_limit_interval_is_bounded():
+    source = next(source for source in SOURCES if source.id == "f1-analysis")
+    assert source.fetch_interval_seconds == 3600
