@@ -120,6 +120,19 @@ def test_ranking_prefers_fresh_multi_source_story():
     assert story_score(fresh, now) > story_score(old, now)
 
 
+def test_ranking_uses_category_and_confirmation_when_importance_is_default():
+    now = datetime(2026, 8, 26, tzinfo=timezone.utc)
+    important = {
+        "importance_score": 0.5, "category": "FIA", "status": "CONFIRMED",
+        "source_count": 1, "velocity": 0, "last_updated_at": now.isoformat(),
+    }
+    routine = {
+        "importance_score": 0.5, "category": "BREAKING", "status": "REPORTED",
+        "source_count": 1, "velocity": 0, "last_updated_at": now.isoformat(),
+    }
+    assert story_score(important, now) > story_score(routine, now)
+
+
 def test_story_matching_does_not_merge_shared_team_into_different_event():
     story = {
         "title_en": "McLaren appealing Monaco GP result",
