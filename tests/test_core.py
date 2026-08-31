@@ -69,7 +69,7 @@ def test_observed_headline_verbs_produce_specific_driver_titles():
         discovered_at="2026-08-31T00:00:00+00:00", fetched_at="2026-08-31T00:00:00+00:00",
     )
     accident = enrich(RawContent(**common, title="F1 star Ralf Schumacher injured in jet ski accident"), "SPECIALIST_MEDIA")
-    assert accident.title_zh == "拉尔夫·舒马赫发生事故"
+    assert accident.title_zh == "拉尔夫·舒马赫遭遇喷气式摩托艇事故"
     ambiguous_accident = enrich(
         RawContent(
             **common,
@@ -148,6 +148,8 @@ def test_observed_english_headline_phrases_produce_specific_titles():
     assert enrich(RawContent(**common, title=safety), "SPECIALIST_MEDIA").title_zh == "费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论"
     audi = "Audi issue dampener following bright F1 run"
     assert enrich(RawContent(**common, title=audi), "SPECIALIST_MEDIA").title_zh == "奥迪连续四场得分后为近期F1势头降温"
+    ralf = "F1 star Ralf Schumacher injured in jet ski accident after boat capsizes"
+    assert enrich(RawContent(**common, title=ralf), "SPECIALIST_MEDIA").title_zh == "拉尔夫·舒马赫遭遇喷气式摩托艇事故"
 
 
 def test_display_title_repairs_historic_generic_fallback_without_mutation():
@@ -191,6 +193,10 @@ def test_display_title_repairs_historic_generic_fallback_without_mutation():
         "title_zh": "奥迪相关报道出现新进展",
         "title_en": "Audi issue dampener following bright F1 run",
     }) == "奥迪连续四场得分后为近期F1势头降温"
+    assert title_for_display({
+        "title_zh": "F1相关报道出现新进展",
+        "title_en": "F1 star Ralf Schumacher injured in jet ski accident after boat capsizes",
+    }) == "拉尔夫·舒马赫遭遇喷气式摩托艇事故"
 
 
 def test_observed_japanese_headlines_keep_entities_and_specific_signals():

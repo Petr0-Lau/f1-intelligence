@@ -322,6 +322,12 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
         return "费尔南多·阿隆索异常故障后倍耐力准备重启F1安全讨论"
     if "audi issue dampener following bright f1 run" in lowered:
         return "奥迪连续四场得分后为近期F1势头降温"
+    if (
+        "ralf schumacher" in lowered
+        and any(term in lowered for term in ("jet ski", "jet-ski"))
+        and any(term in lowered for term in ("accident", "crash", "capsize"))
+    ):
+        return "拉尔夫·舒马赫遭遇喷气式摩托艇事故"
     if "silly season" in lowered and "verstappen" in lowered and "deal" in lowered:
         return "马克斯·维斯塔潘新合同或令车手市场趋于平静"
     if "dead" in lowered and "driver market" in lowered and "new contract" in lowered and "norris" in lowered:
@@ -399,7 +405,18 @@ def title_for_display(story: dict) -> str:
         and "failure" in lowered
     )
     audi_dampener_recovery = "audi issue dampener following bright f1 run" in lowered
-    if not (phrase_match or antonelli_recovery or pirelli_safety_recovery or audi_dampener_recovery):
+    ralf_accident_recovery = (
+        "ralf schumacher" in lowered
+        and any(term in lowered for term in ("jet ski", "jet-ski"))
+        and any(term in lowered for term in ("accident", "crash", "capsize"))
+    )
+    if not (
+        phrase_match
+        or antonelli_recovery
+        or pirelli_safety_recovery
+        or audi_dampener_recovery
+        or ralf_accident_recovery
+    ):
         return stored
     candidate = _translate_title(title_en, _find_entities(title_en))
     if GENERIC_TITLE_RE.search(candidate):
