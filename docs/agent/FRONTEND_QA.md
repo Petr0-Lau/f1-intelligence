@@ -52,3 +52,8 @@
 - `verified` Local Expo Web against the real local API rendered the feed and opened the Ralf Schumacher Story detail without an application error or framework overlay.
 - `verified` The detail body for that `MIXED`-coverage Story is the generic summary plus the coverage note, while the source preview exposes a longer available source excerpt.
 - `verified` A read-only candidate to surface that excerpt through the deterministic body writer was rejected because one candidate included unrelated MotoGP feed text; no frontend or stored Story data changed.
+
+## 2026-08-31 iteration 017 source-backoff check
+
+- `verified` No frontend code changed. The existing real-data Today/Story-detail smoke and `npm run typecheck` baseline remain applicable.
+- `verified` NewsOnF1 scheduling changed only backend polling cadence; no UI route, payload, or rendering contract changed.

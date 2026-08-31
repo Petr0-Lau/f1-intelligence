@@ -36,3 +36,10 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Remote uvicorn RSS after controlled restart: 111,104 KiB (approximately 108.5 MiB).
 - `verified` Alias/predicate matching is local deterministic string work; no provider call or source request was added. No material latency change was observed against the iteration 014 range.
 - `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.
+
+## Observation — iteration 017
+
+- `verified` Remote `/api/health` samples: 21.96–28.16 ms (three localhost samples at 03:16Z).
+- `verified` Remote `/api/stories?section=latest&limit=20` samples: 437.30–601.27 ms (three localhost samples at 03:16Z).
+- `verified` Remote uvicorn RSS: 110,884 KiB (approximately 108.3 MiB) at 03:17Z.
+- `verified` NewsOnF1 backoff adds no code-path work per request; it reduces opportunities for a blocking 20.6s failed source read. Long-run scheduler latency and coverage impact remain unmeasured.

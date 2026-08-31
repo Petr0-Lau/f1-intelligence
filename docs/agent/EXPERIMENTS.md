@@ -173,3 +173,15 @@
 - **Experiment:** read-only replay selected only `AVAILABLE` source rows for the existing draft builder and appended the current caveat; no schema, code, or production data changed.
 - **Result:** `verified` candidate text was longer in all 10 cases, but it retained raw English/feed boilerplate and one contaminated excerpt included unrelated MotoGP text. Character count improved while readability and source precision regressed.
 - **Decision rationale:** reject and keep the conservative summary fallback. A future body fix needs safer fact extraction and a labelled benchmark; no paid-model call was made.
+
+## 017 — NewsOnF1 timeout backoff
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** the enabled NewsOnF1 feed blocked the scheduler on a read timeout while yielding no usable entries; retrying at the prior 1200-second cadence spends network time without evidence of coverage.
+- **Evidence:** `verified` the remote application-path `backend.sources.rss.fetch` probe timed out after 20.6 seconds, and direct feed probes were slow/empty. The source had a prior success at 02:38:33Z and a failure at 02:59:21Z, so one failure alone did not justify disabling it.
+- **Hypothesis:** a 3600-second interval will reduce repeated invalid work while preserving a lawful recovery path; source health and coverage should remain visible.
+- **Change:** changed only NewsOnF1's registry interval from 1200 to 3600 seconds. The source remains enabled; no schema or data mutation was made.
+- **Validation:** `verified` focused scheduler tests (3 passed), full local suite (72 passed), compileall, diff check, deployed focused tests (3 passed), deployed compileall, active/enabled service, and persisted production interval. After restart, no new NewsOnF1 fetch was attempted in the short observation window; Twikit stayed primary healthy with 184 duplicate tweets, 0 new, and 0 fallback.
+- **Metric:** `inferred` invalid-attempt ceiling over two hours falls from at most 6 to at most 2 (3× fewer opportunities). Long-run success/coverage and exact retry counts remain unmeasured.
+- **Ceiling / side effect:** recovery can be delayed by up to one hour when the feed returns; do not disable or promote the source without a longer success/coverage sample.
+- **Commit:** `d9bd053 fix(sources): back off unreachable NewsOnF1`

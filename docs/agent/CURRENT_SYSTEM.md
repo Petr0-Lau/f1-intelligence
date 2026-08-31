@@ -31,6 +31,9 @@
 - `verified` Iteration 015 extends the deterministic headline path with observed Ralf Schumacher, Liam Lawson, and Jack Doohan aliases plus accident/interview predicate coverage; this affects future intake only and does not rewrite stored Stories.
 - `verified` After the iteration 015 restart, Twikit remained the active healthy primary: 182 tweets observed since restart, 16 new, 166 duplicates, and `fallback_count=0`; the legacy List timeline 404 remains expected and full-List freshness is still unverified.
 - `verified` Mixed full-text bodies remain on the conservative summary-plus-coverage fallback: a read-only replay of 10 real mixed Stories produced longer but contaminated/raw candidates, so no body path change was accepted.
+- `verified` Iteration 017 keeps NewsOnF1 enabled but persists a 3600-second fetch interval after the observed application-path read timeout; this reduces retry pressure while retaining recovery.
+- `verified` After the iteration 017 restart, the service is active/enabled and Twikit remains the active healthy primary: the latest snapshot saw 184 duplicate tweets, 0 new, 0 consecutive failures, and `fallback_count=0`.
+- `verified` The latest production source query has 28/30 enabled RSS sources healthy; ESPN remains HTTP 403 and NewsOnF1 remains a timeout state with a prior success and the new 3600-second interval.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule

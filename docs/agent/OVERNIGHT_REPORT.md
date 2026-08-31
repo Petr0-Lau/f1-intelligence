@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 16
-- Accepted: 15
+- Iterations: 17
+- Accepted: 16
 - Rejected: 1
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 16 轮观察/实验，保留 15 项、拒绝 1 项。新增的混合正文实验发现 10 个 `MIXED` Story 都回退到泛化摘要；候选正文虽然更长，却带入原始英文/Feed 噪声及一条无关 MotoGP 内容，因此已拒绝且未改写数据。此前固定远端 Latest 50 标题回放的泛化输出仍为 38/50 → 32/50；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 17 轮观察/实验，保留 16 项、拒绝 1 项。第 17 轮确认 NewsOnF1 应用路径读取超时（20.6 秒），仅将其轮询间隔从 1200 秒退避到 3600 秒，保留来源启用和恢复路径；没有删除数据或扩大请求。第 16 轮混合正文候选因原始 Feed 噪声及一条无关 MotoGP 内容仍被拒绝。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -32,8 +32,10 @@
 - `verified` 迭代 015 的远端 Latest 50 保留 38 个已存泛化中文标题；将同一批 50 个 `title_en` 通过已部署 deterministic heuristic 回放后为 32 个泛化标题。该实验只影响未来摄取，不回写历史 Story。
 - `verified` 迭代 015 后数据库为 3,510 Contents、2,542 Stories、2,624 Claims、2,624 Story-content links、51 Story-event links；重复关系、孤立关系、待处理 `relevant=NULL` 行均为 0。
 - `verified` 当前远端数据库为 3,511 Contents、2,543 Stories、2,625 Claims、2,625 Story-content links、51 Story-event links；重复关系、孤立关系、待处理 `relevant=NULL` 行均为 0。
-- `verified` 当前 RSS 健康为 28/30：ESPN 持续 HTTP 403，NewsOnF1 在 02:59Z 出现一次读取超时；后者尚不足以支持新的退避修改。
+- `verified` 迭代 017 前 RSS 观测为 28/30：ESPN 持续 HTTP 403，NewsOnF1 在 02:59Z 出现一次读取超时；该证据随后通过应用路径复测（20.6 秒超时）支持本轮有限退避。
 - `verified` 迭代 016 的本地真实 Web 烟测仍能打开 Today 与 Story 详情；没有前端代码改动。
+- `verified` 迭代 017 部署后服务 active/enabled；NewsOnF1 仍启用且数据库间隔为 3600 秒。最新 Twikit 快照（03:15:27Z）为 primary healthy、184 条重复推文、0 新增、0 回退；完整 List 新鲜度仍未验证。
+- `verified` 迭代 017 的最新生产数据库（03:17Z）为 3,513 Contents、2,543 Stories、2,625 Claims、2,625 Story-content links、51 Story-event links；相关内容无孤立链接，重复 Story-content links 为 0。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -101,6 +103,16 @@ The live Latest 50 contained two Milwaukee Mile/Indy reports and one consumer-ve
 The fixed remote Latest 50 sample contained 38 generic Chinese titles. The deterministic translator now recognizes the observed Ralf Schumacher, Liam Lawson, and Jack Doohan aliases plus seven corresponding headline predicates. Replaying the same 50 source headlines through the deployed code reduced generic output to 32 (76% → 64%). This is a future-intake improvement only: existing Stories remain unchanged, and live-provider accuracy/readability is not yet measured.
 
 - **Commit:** `806dae8 fix(heuristic): cover observed headline verbs`
+
+### NewsOnF1 timeout backoff
+
+Problem: `verified` the remote application-path fetch blocked for 20.6 seconds and direct feed probes were slow/empty after a prior success.
+
+Fix: `verified` changed only the NewsOnF1 scheduler interval from 1200 to 3600 seconds; the source remains enabled and no stored evidence was changed.
+
+Result: `verified` local (72 tests), focused deployed tests (3), compile checks, active service, and persisted interval passed. `inferred` invalid-attempt opportunities over two hours fall from at most 6 to at most 2; the long-run coverage/recovery trade-off remains unmeasured.
+
+- **Commit:** `d9bd053 fix(sources): back off unreachable NewsOnF1`
 
 ## Rejected experiments
 
