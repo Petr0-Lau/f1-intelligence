@@ -323,6 +323,13 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
     if "audi issue dampener following bright f1 run" in lowered:
         return "奥迪连续四场得分后为近期F1势头降温"
     if (
+        "good chemistry" in lowered
+        and "laurent mekies" in lowered
+        and "verstappen" in lowered
+        and "red bull" in lowered
+    ):
+        return "梅基斯与维斯塔潘默契良好，红牛持续重建"
+    if (
         "2026 f1 italian grand prix" in lowered
         and "monza" in lowered
         and "schedule" in lowered
@@ -411,6 +418,12 @@ def title_for_display(story: dict) -> str:
         and "failure" in lowered
     )
     audi_dampener_recovery = "audi issue dampener following bright f1 run" in lowered
+    red_bull_chemistry_recovery = (
+        "good chemistry" in lowered
+        and "laurent mekies" in lowered
+        and "verstappen" in lowered
+        and "red bull" in lowered
+    )
     italian_schedule_recovery = (
         "2026 f1 italian grand prix" in lowered
         and "monza" in lowered
@@ -426,6 +439,7 @@ def title_for_display(story: dict) -> str:
         or antonelli_recovery
         or pirelli_safety_recovery
         or audi_dampener_recovery
+        or red_bull_chemistry_recovery
         or italian_schedule_recovery
         or ralf_accident_recovery
     ):
