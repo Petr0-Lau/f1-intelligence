@@ -27,6 +27,10 @@ TEAM_ALIASES = {
     "haas": ("Haas", "哈斯", "TEAM"),
     "cadillac": ("Cadillac", "凯迪拉克", "TEAM"),
     "honda": ("Honda", "本田", "TEAM"),
+    "フェラーリ": ("Ferrari", "法拉利", "TEAM"),
+    "メルセデス": ("Mercedes", "梅赛德斯", "TEAM"),
+    "マクラーレン": ("McLaren", "迈凯伦", "TEAM"),
+    "キャデラック": ("Cadillac", "凯迪拉克", "TEAM"),
 }
 
 DRIVER_ALIASES = {
@@ -64,6 +68,11 @@ DRIVER_ALIASES = {
     "lawson": ("Liam Lawson", "利亚姆·劳森"),
     "ralf schumacher": ("Ralf Schumacher", "拉尔夫·舒马赫"),
     "jack doohan": ("Jack Doohan", "杰克·杜汉"),
+    "michael schumacher": ("Michael Schumacher", "迈克尔·舒马赫"),
+    "ノリス": ("Lando Norris", "兰多·诺里斯"),
+    "アントネッリ": ("Kimi Antonelli", "基米·安东内利"),
+    "ペレス": ("Sergio Perez", "塞尔吉奥·佩雷兹"),
+    "ピアストリ": ("Oscar Piastri", "奥斯卡·皮亚斯特里"),
     "alex brundle": ("Alex Brundle", "亚历克斯·布伦德尔"),
     "edd straw": ("Edd Straw", "埃德·斯特劳"),
     "james vowles": ("James Vowles", "詹姆斯·沃尔斯"),
@@ -77,6 +86,7 @@ DRIVER_ALIASES = {
 CIRCUIT_ALIASES = {
     "monza": ("Monza", "蒙扎", "CIRCUIT"),
     "italian grand prix": ("Italian Grand Prix", "意大利大奖赛", "GRAND_PRIX"),
+    "イタリアgp": ("Italian Grand Prix", "意大利大奖赛", "GRAND_PRIX"),
     "italian gp": ("Italian Grand Prix", "意大利大奖赛", "GRAND_PRIX"),
     "monaco": ("Monaco", "摩纳哥", "CIRCUIT"),
     "monaco grand prix": ("Monaco", "摩纳哥", "CIRCUIT"),
@@ -150,6 +160,7 @@ EVENT_NAMES = {
     "monaco gp": "摩纳哥大奖赛",
     "italian grand prix": "意大利大奖赛",
     "italian gp": "意大利大奖赛",
+    "イタリアgp": "意大利大奖赛",
 }
 
 MATCH_TOPIC_PATTERNS = {
@@ -236,7 +247,7 @@ def _find_entities(text: str) -> list[Entity]:
                 name=name, normalized_name=normalize_name(name), type=kind
             )
     for alias, (name, _) in DRIVER_ALIASES.items():
-        if re.search(rf"\b{re.escape(alias)}\b", lowered):
+        if (alias in lowered if not alias.isascii() else re.search(rf"\b{re.escape(alias)}\b", lowered)):
             found[(normalize_name(name), "DRIVER")] = Entity(
                 name=name, normalized_name=normalize_name(name), type="DRIVER"
             )
@@ -273,7 +284,7 @@ def _category(text: str) -> str:
 
 def _translate_title(title: str, entities: list[Entity]) -> str:
     lowered = title.casefold()
-    driver = next((DRIVER_ALIASES[alias][1] for alias in DRIVER_ALIASES if re.search(rf"\b{re.escape(alias)}\b", lowered)), None)
+    driver = next((DRIVER_ALIASES[alias][1] for alias in DRIVER_ALIASES if (alias in lowered if not alias.isascii() else re.search(rf"\b{re.escape(alias)}\b", lowered))), None)
     team = next((TEAM_ALIASES[alias][1] for alias in TEAM_ALIASES if alias in lowered), None)
     event = next((chinese for alias, chinese in EVENT_NAMES.items() if alias in lowered), None)
     subject = driver or team or event or "F1"
@@ -287,6 +298,12 @@ def _translate_title(title: str, entities: list[Entity]) -> str:
         return f"FIA回应{subject}处罚引发的网络攻击"
     if "kart" in lowered:
         return f"{subject}将参加卡丁车特别赛事"
+    if "タイトル争い" in lowered or "冠军争夺" in lowered:
+        return f"{subject}回应冠军争夺"
+    if "アップグレード" in lowered or "改良版エンジン" in lowered:
+        return f"{subject}计划在{event or 'F1'}投入技术升级"
+    if any(term in lowered for term in ("現役を続けたい", "苦戦", "不振", "困惑", "ひどいパフォーマンス")):
+        return f"{subject}谈及F1表现与未来计划"
     if "grid" in lowered and "penalty" in lowered:
         return f"{subject}确认{event or '大奖赛'}发车位处罚"
     if "appeal" in lowered:

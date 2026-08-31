@@ -76,6 +76,20 @@ def test_observed_headline_verbs_produce_specific_driver_titles():
     assert commentary.title_zh == "利亚姆·劳森就F1相关议题作出回应"
 
 
+def test_observed_japanese_headlines_keep_entities_and_specific_signals():
+    common = dict(
+        source_id="test", source_name="Test", source_type="rss", external_id="jp-title",
+        url="https://example.com/jp-title", canonical_url="https://example.com/jp-title",
+        content="F1 report.", author=None, language="ja", published_at="2026-08-31T00:00:00+00:00",
+        discovered_at="2026-08-31T00:00:00+00:00", fetched_at="2026-08-31T00:00:00+00:00",
+    )
+    title = enrich(RawContent(**common, title="ノリス、今季タイトル争いに自信"), "SPECIALIST_MEDIA")
+    assert title.title_zh == "兰多·诺里斯回应冠军争夺"
+    assert any(entity.normalized_name == "lando norris" for entity in title.entities)
+    technical = enrich(RawContent(**common, title="フェラーリがF1イタリアGPで改良版エンジン投入を計画"), "SPECIALIST_MEDIA")
+    assert technical.title_zh == "法拉利计划在意大利大奖赛投入技术升级"
+
+
 def test_content_hash_changes_when_content_changes():
     assert content_hash("same", "one") != content_hash("same", "two")
 
