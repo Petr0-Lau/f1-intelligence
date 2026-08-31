@@ -150,6 +150,8 @@ def test_observed_english_headline_phrases_produce_specific_titles():
     assert enrich(RawContent(**common, title=audi), "SPECIALIST_MEDIA").title_zh == "奥迪连续四场得分后为近期F1势头降温"
     ralf = "F1 star Ralf Schumacher injured in jet ski accident after boat capsizes"
     assert enrich(RawContent(**common, title=ralf), "SPECIALIST_MEDIA").title_zh == "拉尔夫·舒马赫遭遇喷气式摩托艇事故"
+    schedule = "2026 F1 Italian Grand Prix - Monza Time Schedule"
+    assert enrich(RawContent(**common, title=schedule), "SPECIALIST_MEDIA").title_zh == "2026年F1意大利大奖赛蒙扎赛程一览"
 
 
 def test_display_title_repairs_historic_generic_fallback_without_mutation():
@@ -197,6 +199,10 @@ def test_display_title_repairs_historic_generic_fallback_without_mutation():
         "title_zh": "F1相关报道出现新进展",
         "title_en": "F1 star Ralf Schumacher injured in jet ski accident after boat capsizes",
     }) == "拉尔夫·舒马赫遭遇喷气式摩托艇事故"
+    assert title_for_display({
+        "title_zh": "意大利大奖赛相关报道出现新进展",
+        "title_en": "2026 F1 Italian Grand Prix - Monza Time Schedule",
+    }) == "2026年F1意大利大奖赛蒙扎赛程一览"
 
 
 def test_observed_japanese_headlines_keep_entities_and_specific_signals():
