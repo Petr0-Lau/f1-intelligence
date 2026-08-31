@@ -38,7 +38,13 @@ def _row_dict(row):
 
 def _story_payload(connection, row):
     payload = dict(row)
-    payload["title_zh"] = title_for_display(payload)
+    stored_title = payload.get("title_zh") or ""
+    display_title = title_for_display(payload)
+    if display_title != stored_title:
+        summary = payload.get("summary_zh") or ""
+        if summary.startswith(stored_title):
+            payload["summary_zh"] = display_title + summary[len(stored_title):]
+    payload["title_zh"] = display_title
     payload["body_zh"] = body_for_display(payload)
     payload["score"] = story_score(payload)
     payload["keywords"] = json.loads(payload.pop("keywords_json") or "[]")
