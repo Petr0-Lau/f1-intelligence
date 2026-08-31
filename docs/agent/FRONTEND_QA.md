@@ -18,4 +18,10 @@
 - `verified` Before experiment 010, the real 390px today feed exposed 2 standalone Indy cards in the first 30 API results, including generic Chinese Story titles.
 - `verified` After the boundary/read-guard change, the same local 390px Web flow rendered the feed and screenshot with 0 Indy or MotoGP cards, no application console errors, and no framework overlay.
 - `verified` The deployed remote today endpoint also returned 0 Indy and 0 MotoGP cards in the first 30 results after restart.
-- `unverified` `Euro RX` is still not covered by the current marker list; one matching card remains visible and is intentionally monitored rather than broadened without another labelled sample.
+- `verified` At the end of experiment 010, `Euro RX` was still an observed unclassified gap; experiment 011 addresses it with three title variants.
+
+## 2026-08-31 Euro RX check
+
+- `verified` Before experiment 011, the real remote today feed contained 1 Euro RX card in the first 30 results.
+- `verified` After adding bounded Euro RX markers, the local and remote today feeds contained 0 Euro RX cards in the first 30 results; the 390px screenshot and DOM had no Euro RX, Indy, or MotoGP cards and no application console errors.
+- `unverified` Other racing-series names not covered by the marker list still require sampled evidence before any further expansion.

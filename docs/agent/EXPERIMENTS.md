@@ -105,3 +105,14 @@
 - **Validation:** `verified` 66 local tests and compile check passed, plus 48 tests in the deployed environment; `verified` local API today top-30 standalone Indy count changed 2 → 0; `verified` 390px Browser DOM/screenshot had no Indy/MotoGP cards and no console errors; `verified` remote service restarted successfully and remote today top-30 Indy/MotoGP count is 0. The F1-crossover guard remains covered by regression tests.
 - **Ceiling / side effect:** the guard is intentionally conservative and does not classify `Euro RX`; one such card remains visible for observation. A deployment path mistake briefly caused a remote restart loop before the correct `backend/ai/` sync restored service; no data loss was observed.
 - **Commit:** `6fee3de fix(relevance): hide residual Indy stories`
+
+## 011 — Euro RX visibility boundary
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** one pure Euro RX Story remained in the user-facing top feed after the standalone Indy/MotoGP boundary was shipped.
+- **Evidence:** `verified` the remote today API returned 1 Euro RX title in its first 30 results; a read-only local replay found 3 historic Stories whose linked titles were Euro RX variants and had been retained by the old relevance heuristic.
+- **Hypothesis:** adding only the observed `Euro RX`, `Euro RX1`, and `Euro-RX` title markers to the existing conservative boundary will hide those stale pure-series rows without affecting F1 crossover evidence.
+- **Change:** extend `NON_F1_SERIES` with the three observed Euro RX spellings. The existing intake and all-linked-content read guard then reject future and historic pure Euro RX rows; no database evidence is deleted or rewritten.
+- **Validation:** `verified` 67 local tests and compile check passed; `verified` 49 tests in the deployed environment passed; `verified` local and remote today top-30 Euro RX count changed 1 → 0; `verified` 390px Browser DOM/screenshot contained no Euro RX, Indy, or MotoGP cards and no console errors; `verified` remote Twikit service restarted healthy with zero fallback.
+- **Ceiling:** other unlisted racing-series names remain unclassified; collect another labelled sample before expanding this list.
+- **Commit:** `d04d738 fix(relevance): filter residual Euro RX stories`

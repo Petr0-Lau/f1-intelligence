@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 10
-- Accepted: 10
+- Iterations: 11
+- Accepted: 11
 - Rejected: 0
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚保留了 10 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取、泛化标题卡片不再重复空泛导语、未来同标题跨来源证据不再因缺少主题标签而被拆开，只读健康/去重探针、完整 List 轮转新鲜度监测，以及残留 Indy 历史卡片的保守读路径过滤。真实移动端首页的独立 Indy 卡片从 2 张降至 0 张；历史证据未删除。部署过程中发生 1 次短暂重启事故，已恢复且未观察到数据丢失。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题的中文生成质量仍需受预算约束的真实样本评估。
+昨晚保留了 11 项可验证改进：Twikit 主读取恢复、Expo Web 本地端口兼容、已确认 Story 不再被后续转载降级、启发式全文不再重复段落、纯非 F1 系列新闻不再进入后续摄取、泛化标题卡片不再重复空泛导语、未来同标题跨来源证据不再因缺少主题标签而被拆开，只读健康/去重探针、完整 List 轮转新鲜度监测、残留 Indy 历史卡片过滤，以及 Euro RX 历史卡片过滤。真实移动端首页的独立 Indy 卡片从 2 张降至 0 张，Euro RX 卡片从 1 张降至 0 张；历史证据未删除。部署过程中发生 1 次短暂重启事故，已恢复且未观察到数据丢失。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题的中文生成质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -23,8 +23,8 @@
 - `verified` 最新 50 条卡片有 45 条使用泛化标题；这些卡片现展示已有的原始来源标题，而不是重复同一条中文模板导语。桌面和 390px Web 检查通过。
 - `verified` 生产库发现 51 组完全相同的跨来源标题被历史拆分为不同 Story；新匹配器对其中满足保守护栏的未来证据会返回 `SAME_STORY`。历史库未改动。
 - `verified` 重启前生产服务已暴露 List 轮转监测：快照为 80 个成员、3/80 已读、0 次完整轮转、未读成员最老等待 519 秒，主 Twikit 健康且无回退；52 条推文均为已知重复。
-- `verified` 读路径保守过滤了历史纯 Indy/MotoGP Stories：本地和远端 today 前 30 条中 Indy/MotoGP 均为 0；没有修改或删除数据库证据。Euro RX 仍未分类，继续观察。
-- `verified` 远端部署后 Twikit 主读恢复 healthy，最新快照为 80 个成员、2/80 已读、0 次完整轮转、未读成员最老等待 290 秒，计数因重启归零后已有两次成功读取；38 条推文均为已知重复，无回退。
+- `verified` 读路径保守过滤了历史纯 Indy/MotoGP/Euro RX Stories：本地和远端 today 前 30 条中三类均为 0；没有修改或删除数据库证据。
+- `verified` 远端部署后 Twikit 主读恢复 healthy，最新快照为 80 个成员、0/80 已读、0 次完整轮转、未读成员最老等待 45 秒，计数因重启归零；无回退。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -63,7 +63,11 @@ The member-rotation workaround had no evidence about slowest-member staleness. T
 
 ### Residual Indy visibility boundary
 
-The real mobile feed exposed old pure Indy rows that had been accepted before the non-F1 boundary was added. The `Indy` marker and conservative read guard now remove only Stories whose entire linked evidence is explicitly non-F1; the same top-30 sample has 0 Indy/MotoGP cards after the change. Historic evidence remains intact, and `Euro RX` is deliberately left as a monitored gap.
+The real mobile feed exposed old pure Indy rows that had been accepted before the non-F1 boundary was added. The `Indy` marker and conservative read guard now remove only Stories whose entire linked evidence is explicitly non-F1; the same top-30 sample has 0 Indy/MotoGP cards after the change. Historic evidence remains intact.
+
+### Euro RX visibility boundary
+
+One pure Euro RX Story remained after the previous boundary. The three observed Euro RX spellings now use the same conservative guard; local and remote top-30 samples have 0 Euro RX cards after the change, while historic evidence remains intact.
 
 ## Rejected experiments
 

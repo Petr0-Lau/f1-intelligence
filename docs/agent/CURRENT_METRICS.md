@@ -39,6 +39,8 @@ Latest source-health observation: `verified` 29 enabled RSS sources include 27 h
 | Generic-card repeated dek, after experiment 006 | observed → not present | `verified` desktop and 390px Browser QA against the real API |
 | Standalone Indy cards in today top 30 | 2 → 0 | `verified` local API before/after experiment 010 and 390px Browser QA |
 | Historic Stories hidden by conservative non-F1 read guard | 0 → 5 | `verified` read-only local database replay; stored content and Story evidence unchanged |
+| Euro RX cards in today top 30 | 1 → 0 | `verified` local API and remote API before/after experiment 011 |
+| Historic Stories hidden by non-F1 read guard after Euro RX markers | 5 → 8 | `verified` read-only local database replay; three Euro RX rows added to the existing five hidden rows |
 
 ## Exact-title de-duplication baseline — iteration 007
 
@@ -54,10 +56,10 @@ Latest source-health observation: `verified` 29 enabled RSS sources include 27 h
 | Metric | Value | Evidence |
 | --- | ---: | --- |
 | List members observed | 80 | `verified` first live `/api/health` snapshot after deployment at 2026-08-31T01:15:52Z |
-| Members read in current rotation | 2 / 80 | `verified` latest live snapshot at 2026-08-31T01:45:02Z; counters reset on restart and two reads then succeeded |
+| Members read in current rotation | 0 / 80 | `verified` latest post-experiment live snapshot at 2026-08-31T01:51:21Z; counters reset on restart |
 | Completed full rotations | 0 | `verified` same snapshot; full-list freshness remains unmeasured |
-| Oldest unread-member age | 290 seconds | `verified` conservative rotation-start age in the latest live snapshot |
-| Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds, `poll_latency_ms=1778`, and `fallback_count=0` |
+| Oldest unread-member age | 45 seconds | `verified` conservative rotation-start age in the latest post-experiment snapshot |
+| Request cadence / fallback | unchanged / 0 | `verified` source interval remains 120 seconds, `poll_latency_ms=2694`, and `fallback_count=0` |
 
 ## Not yet measured
 
