@@ -51,6 +51,7 @@
 - `verified` 迭代 022 的远端全量测试 59 项、compileall、移动端 typecheck 通过；只改动确定性相关性边界，未调用 AI、未改写数据库、未新增来源请求。
 - `verified` 迭代 023 部署后服务 active/enabled；Today top 20 的明显 promo 从 1 降至 0、top 100 从 10 降至 1，泛化标题分别为 10 → 9 和 75 → 72；数据库完整性仍为 0 重复关系、0 孤立 Story、0 relevant-unlinked Content。
 - `verified` 迭代 023 的 Twikit primary 仍 healthy（94 条观察、0 条新增、94 条重复、0 fallback），直接 List freshness 仍为 `timeline_unverified`；30 个启用源中 28 个 healthy，ESPN 403 与 F1 Analysis 429 仍在 3600 秒退避；远端 60 项/本地 80 项测试、compileall、移动端 typecheck 和真实 Web 首页/详情烟测通过。
+- `verified` 最终健康核验（2026-08-31T04:53:11Z）显示 Twikit 累计观察 282 条、0 条新增、282 条重复、0 fallback；服务仍 active，数据库最新计数为 3,526 Contents、2,550 Stories、2,632 Claims、2,632 Story-content links、51 Story-event links，重复/孤立关系仍为 0。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept

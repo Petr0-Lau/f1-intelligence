@@ -33,6 +33,7 @@
 - `verified` At the latest check, 30 sources were enabled and 28 healthy. ESPN remained HTTP 403 at 3600 seconds; NewsOnF1 had recovered to healthy at 3600 seconds.
 - `verified` Iteration 022 did not change source adapters or polling. After the controlled restart, 30 sources remained enabled with 28 healthy; ESPN remained HTTP 403 and F1 Analysis remained HTTP 429, both at 3600 seconds. Twikit primary was healthy with 94 tweets observed (1 new, 93 duplicates), zero consecutive failures, zero fallback, and direct List freshness still `timeline_unverified` after one 94-item read.
 - `verified` Iteration 023 did not change source adapters or polling. After deployment, 30 sources remained enabled with 28 healthy; ESPN remained HTTP 403 and F1 Analysis remained HTTP 429, both at 3600 seconds. Twikit primary was healthy with 94 tweets observed (0 new, 94 duplicates), zero consecutive failures, zero fallback, and direct List freshness still `timeline_unverified` after a 94-item read.
+- `verified` Final health check at 2026-08-31T04:53:11Z: Twikit primary healthy, 282 tweets observed (0 new, 282 duplicates), zero consecutive failures, zero fallback, and three direct timeline reads with 94 items in the last read. Complete List freshness remains unverified.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
 ## Policy

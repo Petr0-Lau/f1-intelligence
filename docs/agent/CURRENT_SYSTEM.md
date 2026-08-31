@@ -47,6 +47,7 @@
 - `verified` After iteration 022 deployment, the remote service remained active/enabled; the Latest 100 sample contained 0 explicit IndyCar/Milwaukee/MotoGP/Formula E/NASCAR marker cards, down from 1 before deployment. No stored evidence was deleted.
 - `verified` Iteration 023 adds a read-time 0.75 multiplier only for `@`-prefixed titles containing the observed social-promotion markers (for example magazine, collection, or live-show promotion language). The deployed Today top 20 contains no obvious promotion in the fixed sample; Latest intentionally remains freshness ordered and can still show such posts.
 - `verified` Iteration 023 changed no source adapter, scheduler, database, API contract, AI provider, or frontend code; no historical evidence was rewritten.
+- `verified` Final post-deploy health at 2026-08-31T04:53:11Z still reports Twikit as the active healthy primary: 282 tweets observed (0 new, 282 duplicates), zero consecutive failures, zero fallback, and three direct timeline reads of 94 items; this remains an observation point, not full-list freshness proof.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule
