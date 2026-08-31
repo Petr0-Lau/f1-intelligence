@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 19
-- Accepted: 18
+- Iterations: 20
+- Accepted: 19
 - Rejected: 1
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 19 轮观察/实验，保留 18 项、拒绝 1 项。第 19 轮确认当前 Twikit 已成功读取直接 List timeline，但此前健康接口把该路径显示为空；现在明确标记为 `timeline_unverified` 并告警，未增加请求或改变轮询。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 20 轮观察/实验，保留 19 项、拒绝 1 项。第 20 轮发现 `f1-analysis` 在 24 小时内出现 3 次 HTTP 失败（最新为 429），将其轮询从 1200 秒退避至 3600 秒，保留源启用和恢复路径。第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -42,6 +42,9 @@
 - `verified` 迭代 019 部署后服务 active/enabled；两次直接 List timeline 读取各解析 94 条推文，`timeline_unverified` 状态出现在 `/api/health`，Twikit primary healthy、`fallback_count=0`。
 - `verified` 迭代 019 的健康检查现在显式报告 `ISSUE-002`；远端仍有 30 个启用源、28 个健康源，数据库为 3,520 Contents、2,545 Stories、2,627 Claims、2,627 Story-content links、51 Story-event links，重复/孤立关系均为 0。
 - `verified` 迭代 019 的本地 Web 首屏/Story 详情、截图、75 项本地测试、compileall 和移动端 typecheck 均通过；没有前端代码改动。
+- `verified` 迭代 020 将 `f1-analysis` 间隔从 1200 秒改为 3600 秒；重启后数据库已持久化新间隔、源仍启用，观测窗口未出现新的该源失败。
+- `verified` 迭代 020 的 Twikit primary 仍 healthy、直接 timeline 状态仍为 `timeline_unverified`、无回退；数据库完整性仍为 0 重复/孤立关系。
+- `verified` 迭代 020 的本地/远端测试（77/57）、compileall、移动端 typecheck、真实 Web 首页/Story 详情和截图均通过。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -135,6 +138,12 @@ Result: `verified` same-sample deterministic replay improved from 32/50 to 28/50
 The live process was successfully receiving direct List timeline results, but the old health payload remained empty because it only represented the member-rotation fallback. The reader now exposes direct reads as `timeline_unverified`, and the offline health check reports the remaining full-list coverage ceiling. This is an observability improvement only: request cadence, source priority, stored evidence, and AI usage are unchanged.
 
 - **Commit:** `ee38bc7 fix(x-reader): expose direct List freshness gap`
+
+### F1 Analysis rate-limit backoff
+
+`f1-analysis` produced three HTTP failures in the preceding 24-hour journal window, including a 429. Its interval is now 3600 seconds while the source remains enabled for recovery; no new failure appeared immediately after restart. The change reduces invalid-attempt opportunities only and does not claim improved source coverage.
+
+- **Commit:** `ef1747d fix(sources): slow repeated F1 Analysis rate limits`
 
 ## Rejected experiments
 

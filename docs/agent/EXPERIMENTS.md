@@ -208,3 +208,14 @@
 - **Validation:** `verified` 75 local tests, compileall, and mobile typecheck passed. `verified` after deployment, `/api/health` reported `freshness_mode=timeline_unverified`, `timeline_reads=1`/`2`, `timeline_items_last_read=94`, healthy Twikit primary, and zero fallback. The service remained active/enabled and no request cadence or stored data changed.
 - **Ceiling / side effect:** direct timeline success still does not prove that every List member is covered; the health result is intentionally degraded until a full member-rotation measurement exists. State remains process-local and resets on restart.
 - **Commit:** `ee38bc7 fix(x-reader): expose direct List freshness gap`
+
+## 020 — F1 Analysis rate-limit backoff
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` `f1-analysis` produced three HTTP failures in the preceding 24-hour journal window; the latest source row was HTTP 429 and the interval remained 1200 seconds.
+- **Evidence:** `verified` failures occurred at 2026-08-30T19:11:22+08:00, 2026-08-31T09:20:53+08:00, and 2026-08-31T12:02:06+08:00. The source had a prior success, so disabling it would be premature; the current failure was rate limiting rather than an empty-feed parse alone.
+- **Hypothesis:** a 3600-second interval will cut invalid-attempt opportunities by 3x while keeping the source enabled and preserving a lawful recovery path.
+- **Change:** change only `f1-analysis.fetch_interval_seconds` from 1200 to 3600 and add a registry regression test.
+- **Validation:** `verified` 4 focused scheduler tests, 77 local tests, compileall, mobile typecheck, 4 deployed scheduler tests, 57 deployed tests, and deployed compileall passed. The remote source row persisted 3600 seconds; no new `f1-analysis` failure appeared after restart during the observation window. Twikit stayed healthy primary with zero fallback; no schema or data mutation occurred.
+- **Metric / ceiling:** `inferred` maximum invalid-attempt opportunities fall from 72/day to 24/day under a continuously due source. Long-run failure rate and coverage/recovery latency remain unmeasured; re-evaluate after at least 24 hours or a successful feed recovery.
+- **Commit:** `ef1747d fix(sources): slow repeated F1 Analysis rate limits`

@@ -28,6 +28,9 @@
 - `verified` Iteration 019 pre-change remote health at 2026-08-31T03:42:16Z showed Twikit primary healthy, 658 tweets received (2 new, 656 duplicates), 5,032 ms poll latency, zero fallback, and an empty `list_freshness` payload while the enabled List source continued polling every 120 seconds.
 - `verified` Iteration 019 post-deploy snapshots at 2026-08-31T03:50:48Z and 03:52:58Z reported direct timeline mode for List `2094098167780557253`: 1 then 2 timeline reads, 94 parsed items per read, Twikit healthy primary, 188 duplicate tweets total, and zero fallback. This confirms the observation path, not complete member coverage.
 - `verified` The current source query has 30 enabled sources, 28 healthy, with ESPN HTTP 403 and NewsOnF1 read timeout; both remain enabled at the persisted 3600-second interval.
+- `verified` Iteration 020 found three `f1-analysis` failures in the preceding 24-hour journal window (two prior HTTP failures and HTTP 429 at 2026-08-31T04:02:06Z); its persisted interval changed 1200 → 3600 seconds while the source stayed enabled.
+- `verified` After the iteration 020 restart, no new `f1-analysis` failure appeared during the observation window; the source row retained its prior success and 429 failure timestamps, and the interval remained 3600 seconds. Twikit direct timeline remained healthy with zero fallback.
+- `verified` At the latest check, 30 sources were enabled and 28 healthy. ESPN remained HTTP 403 at 3600 seconds; NewsOnF1 had recovered to healthy at 3600 seconds.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
 ## Policy

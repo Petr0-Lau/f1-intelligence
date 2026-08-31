@@ -69,3 +69,9 @@
 - `verified` Local Expo Web loaded the real local API at `127.0.0.1:18081`; the desktop screenshot retained the compact Story-first card hierarchy and the `原始标题` source-title fallback.
 - `verified` The first Story card opened its detail view with `正文`, coverage status, source previews, and original-source links; no application error or framework overlay appeared.
 - `verified` `npm run typecheck` passed. No frontend files or UI-used API contracts changed; this iteration only adds fields inside `/api/health`.
+
+## 2026-08-31 iteration 020 check
+
+- `verified` Local Expo Web loaded real API data on Today and opened the first Story detail; the compact Story-first layout and `原始标题` fallback remained visible.
+- `verified` Story detail exposed `正文`, coverage status, source previews, and original-source links. Browser console error logs were empty; the optional missing editorial draft request remains an expected 404 handled by the client.
+- `verified` `npm run typecheck` passed. No frontend or API payload consumed by the UI changed; this iteration only changed RSS scheduling.

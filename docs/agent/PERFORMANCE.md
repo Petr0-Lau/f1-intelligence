@@ -57,3 +57,10 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Post-deploy remote `/api/stories?section=latest&limit=20` samples: 420.05–593.42 ms (five localhost samples; median 426.90 ms).
 - `verified` The freshness instrumentation adds only in-memory counters and response fields; no source request, provider call, database write, or polling cadence changed. The small sample does not establish a latency regression or distribution.
 - `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.
+
+## Observation — iteration 020
+
+- `verified` Post-deploy remote `/api/health` samples: 4.04–5.36 ms (five localhost samples; median 4.42 ms).
+- `verified` Post-deploy remote `/api/stories?section=latest&limit=20` samples: 418.96–594.93 ms (five localhost samples; median 439.48 ms).
+- `verified` The `f1-analysis` interval change adds no per-request work and reduced only the source's scheduling opportunities; no database or provider path changed. This sample does not establish a latency regression.
+- `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.

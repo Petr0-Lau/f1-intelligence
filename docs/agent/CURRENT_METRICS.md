@@ -59,6 +59,19 @@ Latest source-health observation: `verified` at 2026-08-31T03:31Z, 30 enabled RS
 | `/api/stories?section=latest&limit=20` latency | 420.05–593.42 ms (median 426.90 ms) | `verified` five remote localhost samples |
 | Local validation | 75 tests, compileall, mobile typecheck | `verified` no provider or database mutation |
 
+## F1 Analysis rate-limit backoff — iteration 020
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| `f1-analysis` failures in prior 24h | 3 | `verified` remote journal at 2026-08-31T12:02:06+08:00; latest was HTTP 429 |
+| Fetch interval | 1200 → 3600 seconds | `verified` registry, deployed source row, and post-restart API |
+| Source state | enabled; prior success retained | `verified` `/api/sources` after deployment |
+| New failures after restart | 0 in observation window | `verified` journal since the 020 restart |
+| Twikit fallback / primary | 0 / healthy | `verified` post-deploy `/api/health`; direct timeline `timeline_unverified` remained visible |
+| Database integrity | 0 duplicate links / 0 orphan Stories / 0 relevant-unlinked Content | `verified` remote read-only query |
+| API latency | health 4.04–5.36 ms; stories 418.96–594.93 ms | `verified` five localhost samples each |
+| Local / deployed tests | 77 / 57 passed; compileall and mobile typecheck passed | `verified` regression checks |
+
 ## Headline replay — iteration 015
 
 | Metric | Value | Evidence |
