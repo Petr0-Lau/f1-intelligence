@@ -341,3 +341,5 @@ The branch is intentionally limited to the measured driver/year/difficulty combi
 | Test status | 87 local + 71 remote | 87 local + 71 remote; compileall and typecheck passed | `verified` code and remote verification |
 
 The headline result is a fixed-snapshot template-rate improvement, not a global accuracy or readability score. Source and Twikit health were observed only; no cadence or fallback change was attempted.
+
+Final source-health recheck after the six-request/API window: `verified` 13/30 enabled RSS sources were healthy and 17 reported TLS/URL timeout or the existing ESPN empty-feed error; the health-check severity was degraded. This transient upstream snapshot is recorded for monitoring and was not attributed to the headline change.

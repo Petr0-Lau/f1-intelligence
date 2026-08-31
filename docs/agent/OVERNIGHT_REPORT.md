@@ -14,6 +14,7 @@
 ## System Health
 
 - `verified` Iteration 032 final runtime: service active, `/api/health` status `ok`, 30 sources enabled, and Twikit primary still active with no Agent-Reach fallback. The post-restart snapshot recorded one Twikit timeout (`primary_health=degraded`, `consecutive_failures=1`); full List freshness remains `timeline_unverified`.
+- `verified` A later final source recheck found 13/30 enabled RSS sources healthy and 17 timeout/empty-feed errors; `backend.health_check --api` returned degraded. This live upstream/network snapshot was recorded without disabling sources or changing cadence.
 - `verified` Iteration 032 database: 3,582 Contents, 2,581 Stories, 2,669 Claims, 2,669 Story-content links, 53 Story-event links; duplicate Story-content links and orphan Stories/links were 0/0/0.
 - `verified` Iteration 032 API medians after deployment were 473.76/472.20/472.47 ms for Today/Latest/Developing (six sequential samples each); this scheduler-contended sample is not claimed as a code-level latency improvement. Local/remote tests, compileall, mobile typecheck, and real Expo Web DOM smoke passed.
 
