@@ -27,3 +27,8 @@ def test_source_due_uses_latest_result_and_configured_interval():
 def test_espn_failure_interval_is_bounded():
     espn = next(source for source in SOURCES if source.id == "espn-f1")
     assert espn.fetch_interval_seconds == 3600
+
+
+def test_newsonf1_timeout_interval_is_bounded():
+    source = next(source for source in SOURCES if source.id == "newsonf1")
+    assert source.fetch_interval_seconds == 3600

@@ -258,7 +258,7 @@ RSS_SOURCES = (
         language="en",
         country="US",
         tier="SPECIALIST_MEDIA",
-        fetch_interval_seconds=1200,
+        fetch_interval_seconds=3600,
     ),
     SourceConfig(
         id="motorsport-broadcasting",
