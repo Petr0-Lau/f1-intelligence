@@ -209,6 +209,17 @@
 - **Ceiling / side effect:** direct timeline success still does not prove that every List member is covered; the health result is intentionally degraded until a full member-rotation measurement exists. State remains process-local and resets on restart.
 - **Commit:** `ee38bc7 fix(x-reader): expose direct List freshness gap`
 
+## 019 follow-up — Spanish Grand Prix circuit alias boundary
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the live Spanish Grand Prix headline `Gran Premio de España` was incorrectly assigned the `Spa-Francorchamps` entity because the ASCII alias matcher accepted the substring `spa` inside `España`.
+- **Evidence:** `verified` a fixed remote Latest-50 replay contained one false `spa-francorchamps` entity before the change; the same replay contained zero after deployment. The title remained F1-relevant.
+- **Hypothesis:** apply the existing word-boundary matcher to ASCII team/circuit aliases while retaining substring matching for non-ASCII aliases.
+- **Change:** bound ASCII aliases in `_find_entities`; add a regression test for the Spanish title. No Story, Content, or source data was rewritten.
+- **Validation:** `verified` focused regression, full 76-test local suite, compileall, mobile typecheck, and deployed service restart passed; the fixed replay changed the false-entity count 1 → 0.
+- **Ceiling:** this protects token-boundary false positives only; multilingual entity recall remains unmeasured.
+- **Commit:** `ff012de fix(heuristic): bound ASCII circuit aliases`
+
 ## 020 — F1 Analysis rate-limit backoff
 
 - **Decision:** ACCEPTED, monitor

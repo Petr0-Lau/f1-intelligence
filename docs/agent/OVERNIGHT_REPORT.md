@@ -9,7 +9,7 @@
 
 ## Morning Brief
 
-昨晚完成 20 轮观察/实验，保留 19 项、拒绝 1 项。第 20 轮发现 `f1-analysis` 在 24 小时内出现 3 次 HTTP 失败（最新为 429），将其轮询从 1200 秒退避至 3600 秒，保留源启用和恢复路径。第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 20 轮观察/实验，保留 19 项、拒绝 1 项；期间另完成一项小型启发式 follow-up，修正西班牙语标题中的错误 Spa-Francorchamps 实体。第 20 轮发现 `f1-analysis` 在 24 小时内出现 3 次 HTTP 失败（最新为 429），将其轮询从 1200 秒退避至 3600 秒，保留源启用和恢复路径。第 19 轮的 Twikit `timeline_unverified` 观测仍保留；完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -144,6 +144,12 @@ The live process was successfully receiving direct List timeline results, but th
 `f1-analysis` produced three HTTP failures in the preceding 24-hour journal window, including a 429. Its interval is now 3600 seconds while the source remains enabled for recovery; no new failure appeared immediately after restart. The change reduces invalid-attempt opportunities only and does not claim improved source coverage.
 
 - **Commit:** `ef1747d fix(sources): slow repeated F1 Analysis rate limits`
+
+### Spanish Grand Prix entity false-positive guard
+
+The fixed Spanish-title replay contained one false `Spa-Francorchamps` entity caused by substring matching. ASCII alias word boundaries reduced that count to zero; the regression, full test suite, compile check, and mobile typecheck passed. No stored evidence was rewritten.
+
+- **Commit:** `ff012de fix(heuristic): bound ASCII circuit aliases`
 
 ## Rejected experiments
 

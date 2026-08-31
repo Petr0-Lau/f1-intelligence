@@ -157,3 +157,10 @@ Latest source-health observation: `verified` at 2026-08-31T03:31Z, 30 enabled RS
 - `unverified` AI quality, token use, and cost: the live AI path is currently disabled.
 - `unverified` browser and mobile loading distribution: the completed desktop and 390px visual checks are smoke tests, not a performance distribution.
 - `unverified` false-negative rate outside the four observed strong non-F1 markers; collect a labelled multilingual sample before expanding the marker list.
+
+## Heuristic entity-boundary follow-up
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| False `Spa-Francorchamps` entity in fixed Spanish title replay | 1 → 0 | `verified` same remote Latest-50 replay before/after `ff012de` |
+| Stored Story/Content rows rewritten | 0 | `verified` code path changed only future deterministic enrichment |

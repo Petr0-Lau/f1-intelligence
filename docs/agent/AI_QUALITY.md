@@ -23,3 +23,5 @@ Iteration 018 changed only the deterministic heuristic for observed Japanese hea
 Iteration 019 changed only Twikit freshness observability and health reporting. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed.
 
 Iteration 020 changed only the `f1-analysis` RSS polling interval after repeated HTTP/rate-limit failures. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed.
+
+The follow-up heuristic entity guard (`ff012de`) fixed one observed Spanish-title false positive (`spa` inside `España`) through ASCII word boundaries. It used no provider call and does not establish multilingual entity recall.

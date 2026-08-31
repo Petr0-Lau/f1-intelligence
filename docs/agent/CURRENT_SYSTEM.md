@@ -41,6 +41,7 @@
 - `verified` After the iteration 018 restart, the service is active/enabled and Twikit remains primary healthy: the latest snapshot saw 94 duplicate tweets, 0 new, 0 consecutive failures, and `fallback_count=0`.
 - `verified` Iteration 019 exposes direct List timeline reads in `/api/health` as `freshness_mode=timeline_unverified` with the last success time, read count, and parsed item count; health checks now report `ISSUE-002` instead of silently returning an empty freshness payload.
 - `verified` After the iteration 019 restart, the service remained active/enabled; two observed direct timeline reads returned 94 items each, Twikit stayed healthy primary, and `fallback_count=0`.
+- `verified` A follow-up heuristic guard now requires word boundaries for ASCII team/circuit aliases, preventing `spa` in `España` from becoming a false Spa-Francorchamps entity; non-ASCII aliases retain substring matching.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule
