@@ -116,6 +116,7 @@ RSS_SOURCES = (
         country="US",
         tier="TIER_1_MEDIA",
         fetch_interval_seconds=3600,
+        metadata={"json_feed_url": "https://site.api.espn.com/apis/site/v2/sports/racing/f1/news"},
     ),
     SourceConfig(
         id="formula-passion",
