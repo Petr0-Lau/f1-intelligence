@@ -15,8 +15,8 @@
 - `verified` AI is disabled in the running service, so current story bodies use the deterministic heuristic path.
 - `verified` Local Expo Web clients may use any `localhost` or `127.0.0.1` port; non-local browser origins remain rejected.
 - `verified` A confirmed Story display cannot be downgraded by a later unconfirmed update. Denials and contradictions still replace the display so they remain visible.
-- `verified` The Twikit List timeline endpoint returns upstream HTTP 404. The supported runtime path now reads authenticated List members and rotates one member timeline per poll.
-- `verified` After deployment, the Twikit primary path received 38 tweets, including 1 new tweet, with `fallback_count=0`.
+- `verified` A prior process observed the Twikit List timeline endpoint returning upstream HTTP 404; the member-rotation fallback remains available and rate-limit safe.
+- `verified` The current remote process is successfully reading the direct List timeline (94 parsed tweets per observed poll) with `fallback_count=0`; this path does not prove full member coverage.
 - `verified` The heuristic editorial path assigns each fact to one certainty-appropriate outline section and removes exact duplicate paragraphs before persisting a Story body.
 - `verified` The relevance boundary rejects explicit non-F1 series coverage unless the title supplies an F1 anchor or a recognized F1 entity; it acts before Story creation for future intake.
 - `verified` The same relevance boundary now recognizes standalone `Indy` and bounded Euro RX title variants; the API read path hides only historic Stories whose linked titles are all explicit non-F1 markers, preserving stored evidence and F1 crossover items.
@@ -37,6 +37,8 @@
 - `verified` Iteration 018 extends the deterministic heuristic only for observed Japanese F1 names, the Italian GP spelling, and explicit Japanese headline signals; it affects future intake and does not rewrite stored Stories.
 - `verified` Replaying the same 50 remote `title_en` values through the deployed heuristic reduced generic fallback titles from 32 to 28 (64% to 56%); the stored API sample remains 38/50 because no historical rows were mutated.
 - `verified` After the iteration 018 restart, the service is active/enabled and Twikit remains primary healthy: the latest snapshot saw 94 duplicate tweets, 0 new, 0 consecutive failures, and `fallback_count=0`.
+- `verified` Iteration 019 exposes direct List timeline reads in `/api/health` as `freshness_mode=timeline_unverified` with the last success time, read count, and parsed item count; health checks now report `ISSUE-002` instead of silently returning an empty freshness payload.
+- `verified` After the iteration 019 restart, the service remained active/enabled; two observed direct timeline reads returned 94 items each, Twikit stayed healthy primary, and `fallback_count=0`.
 - `unverified` Freshness over the complete private List is not yet measured over a full rotation and must not be described as real-time coverage.
 
 ## Overnight operating rule

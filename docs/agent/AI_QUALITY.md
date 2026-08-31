@@ -19,3 +19,5 @@ Iteration 016 tested a read-only deterministic body replay for `MIXED` coverage.
 Iteration 017 changed only NewsOnF1 scheduling. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed.
 
 Iteration 018 changed only the deterministic heuristic for observed Japanese headline entities and signals. The fixed replay improved generic fallback from 32/50 to 28/50 without a provider call; independent live-provider accuracy and readability remain `unverified`.
+
+Iteration 019 changed only Twikit freshness observability and health reporting. AI remains disabled; no prompt, provider, token, retry, quality, or cost behavior changed.

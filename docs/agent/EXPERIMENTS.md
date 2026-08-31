@@ -197,3 +197,14 @@
 - **Metric:** `verified` fixed-sample generic fallback decreased 64% → 56% (4 additional titles), while the stored API sample remains 38/50 because historical data was preserved.
 - **Ceiling / side effect:** this is a narrow observed-language patch; Japanese semantic coverage outside these signals and all other languages remain unmeasured. Do not expand aliases without another labelled sample.
 - **Commit:** `56e9ed3 fix(heuristic): cover observed Japanese headlines`
+
+## 019 — Direct List freshness state
+
+- **Decision:** ACCEPTED, monitor
+- **Problem:** `verified` the live remote process accumulated 658 Twikit tweets while `/api/health` still returned `list_freshness={}`. This hid whether the direct List timeline was succeeding or the member-rotation measurement had never started.
+- **Evidence:** `verified` the configured List source remained enabled at a 120-second interval, Twikit stayed healthy with no fallback, and a code-level replay showed that successful direct timeline parsing left `list_status()` empty.
+- **Hypothesis:** report successful direct timeline reads explicitly as `timeline_unverified`; this makes the full-list coverage ceiling visible without adding requests or changing cadence.
+- **Change:** record the last direct timeline success, read count, and parsed item count in `TwikitXReader.list_status()`. Teach `backend.health_check` to emit a degraded `ISSUE-002` finding for this mode.
+- **Validation:** `verified` 75 local tests, compileall, and mobile typecheck passed. `verified` after deployment, `/api/health` reported `freshness_mode=timeline_unverified`, `timeline_reads=1`/`2`, `timeline_items_last_read=94`, healthy Twikit primary, and zero fallback. The service remained active/enabled and no request cadence or stored data changed.
+- **Ceiling / side effect:** direct timeline success still does not prove that every List member is covered; the health result is intentionally degraded until a full member-rotation measurement exists. State remains process-local and resets on restart.
+- **Commit:** `ee38bc7 fix(x-reader): expose direct List freshness gap`

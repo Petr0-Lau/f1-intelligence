@@ -63,3 +63,9 @@
 - `verified` Local Expo Web rendered the real Today feed; the captured viewport showed the compact masthead/card hierarchy and the generic-title/source-headline fallback with no visible app error.
 - `verified` Clicking the first real Story opened Detail with `正文`, coverage status, source previews, and original-source links. No application error or framework overlay appeared.
 - `verified` `npm run typecheck` passed. No frontend code changed; the stored API sample still shows 38/50 generic titles because this experiment only changes future enrichment.
+
+## 2026-08-31 iteration 019 check
+
+- `verified` Local Expo Web loaded the real local API at `127.0.0.1:18081`; the desktop screenshot retained the compact Story-first card hierarchy and the `原始标题` source-title fallback.
+- `verified` The first Story card opened its detail view with `正文`, coverage status, source previews, and original-source links; no application error or framework overlay appeared.
+- `verified` `npm run typecheck` passed. No frontend files or UI-used API contracts changed; this iteration only adds fields inside `/api/health`.

@@ -43,6 +43,22 @@ Latest source-health observation: `verified` at 2026-08-31T03:31Z, 30 enabled RS
 | Generic fallback rate | 64% → 56% | `verified` fixed replay; 4 additional titles became specific |
 | Provider calls / database mutations | 0 / 0 | `verified` heuristic-only code path and unchanged Story count |
 
+## Direct List freshness state — iteration 019
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| Pre-change Twikit counters | 658 received / 2 new / 656 duplicates | `verified` remote `/api/health` at 2026-08-31T03:42:16Z; `list_freshness` was empty |
+| Post-change direct timeline state | `timeline_unverified`, 1 then 2 reads, 94 items/read | `verified` remote `/api/health` at 03:50:48Z and 03:52:58Z after deployment |
+| Twikit fallback / primary health | 0 / healthy | `verified` same post-deploy snapshots |
+| Enabled / healthy sources | 30 / 28 | `verified` live `/api/sources`; ESPN HTTP 403 and NewsOnF1 timeout remain enabled at 3600s |
+| Contents / Stories / Claims | 3,520 / 2,545 / 2,627 | `verified` remote SQLite snapshot at approximately 2026-08-31T03:53Z |
+| Story-content links / Story-event links | 2,627 / 51 | `verified` same snapshot |
+| Full-text status AVAILABLE / BLOCKED / FAILED / RSS_ONLY | 3,218 / 120 / 82 / 100 | `verified` same snapshot |
+| Duplicate links / orphan Stories / relevant-unlinked Content | 0 / 0 / 0 | `verified` integrity queries |
+| `/api/health` latency | 4.31–38.24 ms (median 4.41 ms) | `verified` five remote localhost samples |
+| `/api/stories?section=latest&limit=20` latency | 420.05–593.42 ms (median 426.90 ms) | `verified` five remote localhost samples |
+| Local validation | 75 tests, compileall, mobile typecheck | `verified` no provider or database mutation |
+
 ## Headline replay — iteration 015
 
 | Metric | Value | Evidence |

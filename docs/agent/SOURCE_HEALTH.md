@@ -25,6 +25,9 @@
 - `verified` Latest source query at 2026-08-31T03:17Z: 28/30 enabled RSS sources healthy; ESPN remains HTTP 403 and NewsOnF1 remains timeout state with a prior success.
 - `verified` Iteration 018 changed only deterministic headline enrichment; source adapters and polling cadence were unchanged. After restart, Twikit remained primary healthy at 2026-08-31T03:29:16Z with 94 duplicate tweets, 0 new, and zero fallback.
 - `verified` The post-deploy source query still reports 28/30 enabled RSS sources healthy; ESPN remains HTTP 403 and NewsOnF1 remains a timeout state at the persisted 3600-second interval.
+- `verified` Iteration 019 pre-change remote health at 2026-08-31T03:42:16Z showed Twikit primary healthy, 658 tweets received (2 new, 656 duplicates), 5,032 ms poll latency, zero fallback, and an empty `list_freshness` payload while the enabled List source continued polling every 120 seconds.
+- `verified` Iteration 019 post-deploy snapshots at 2026-08-31T03:50:48Z and 03:52:58Z reported direct timeline mode for List `2094098167780557253`: 1 then 2 timeline reads, 94 parsed items per read, Twikit healthy primary, 188 duplicate tweets total, and zero fallback. This confirms the observation path, not complete member coverage.
+- `verified` The current source query has 30 enabled sources, 28 healthy, with ESPN HTTP 403 and NewsOnF1 read timeout; both remain enabled at the persisted 3600-second interval.
 - `unverified` Per-source daily success rates, publication latency, duplication rate, original-reporting rate, and reliability scores.
 
 ## Policy

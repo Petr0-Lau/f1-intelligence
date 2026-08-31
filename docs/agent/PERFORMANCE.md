@@ -50,3 +50,10 @@ No performance change is justified by one sample. Collect a repeatable distribut
 - `verified` Post-deploy remote `/api/stories?section=latest&limit=20` samples: 428.55–518.86 ms (five localhost samples at 03:30Z), versus the pre-deploy 431.83–467.47 ms range; this small sample does not establish a regression.
 - `verified` Remote uvicorn RSS: 107,532 KiB (approximately 105.0 MiB) at 03:31Z.
 - `verified` Japanese alias/predicate matching is local deterministic work; no source request, provider call, or schema change was added. Long-run latency and scheduler distributions remain unmeasured.
+
+## Observation — iteration 019
+
+- `verified` Post-deploy remote `/api/health` samples: 4.31–38.24 ms (five localhost samples; median 4.41 ms).
+- `verified` Post-deploy remote `/api/stories?section=latest&limit=20` samples: 420.05–593.42 ms (five localhost samples; median 426.90 ms).
+- `verified` The freshness instrumentation adds only in-memory counters and response fields; no source request, provider call, database write, or polling cadence changed. The small sample does not establish a latency regression or distribution.
+- `unverified` P50/P95 distributions, scheduler-cycle duration, source latency distribution, browser load metrics, bundle size, and long-run memory trend.

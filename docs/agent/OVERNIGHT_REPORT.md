@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Iterations: 18
-- Accepted: 17
+- Iterations: 19
+- Accepted: 18
 - Rejected: 1
 - Production incidents: 1 short remote restart incident during deployment (path corrected, service recovered, no data loss observed)
 
 ## Morning Brief
 
-昨晚完成 18 轮观察/实验，保留 17 项、拒绝 1 项。第 18 轮针对真实 Latest 50 中的日文标题，增加了受观察样本约束的实体/谓词覆盖；固定回放的泛化率从 64% 降至 56%，没有回写历史 Story。第 17 轮的 NewsOnF1 退避仍保留。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
+昨晚完成 19 轮观察/实验，保留 18 项、拒绝 1 项。第 19 轮确认当前 Twikit 已成功读取直接 List timeline，但此前健康接口把该路径显示为空；现在明确标记为 `timeline_unverified` 并告警，未增加请求或改变轮询。完整 80 成员 List 轮转尚未完成，不能宣称实时覆盖；标题和正文的中文质量仍需受预算约束的真实样本评估。
 
 ## System Health
 
@@ -39,6 +39,9 @@
 - `verified` 迭代 018 部署后服务 active/enabled；远端数据库（03:31Z）为 3,517 Contents、2,543 Stories、2,625 Claims、2,625 Story-content links、51 Story-event links，完整性查询仍为 0 重复/孤立关系。
 - `verified` 迭代 018 后 Twikit primary healthy（03:29:16Z），94 条重复推文、0 新增、0 回退；固定远端 Latest 50 仍有 38 条历史泛化标题，未做历史改写。
 - `verified` 迭代 018 的本地真实 Web 首屏/Story 详情和 `npm run typecheck` 通过；截图中明确暴露了上述泛化标题问题，未见应用错误。
+- `verified` 迭代 019 部署后服务 active/enabled；两次直接 List timeline 读取各解析 94 条推文，`timeline_unverified` 状态出现在 `/api/health`，Twikit primary healthy、`fallback_count=0`。
+- `verified` 迭代 019 的健康检查现在显式报告 `ISSUE-002`；远端仍有 30 个启用源、28 个健康源，数据库为 3,520 Contents、2,545 Stories、2,627 Claims、2,627 Story-content links、51 Story-event links，重复/孤立关系均为 0。
+- `verified` 迭代 019 的本地 Web 首屏/Story 详情、截图、75 项本地测试、compileall 和移动端 typecheck 均通过；没有前端代码改动。
 - `unverified` AI quality, model cost, full-list X freshness after a complete rotation, and浏览器加载性能分布。
 
 ## Improvement kept
@@ -126,6 +129,12 @@ Fix: `verified` added only the observed Japanese aliases, the `イタリアGP` e
 Result: `verified` same-sample deterministic replay improved from 32/50 to 28/50 generic titles (64% → 56%). Local 73 tests, deployed 55 tests, compile checks, service health, and no-data-mutation checks passed. Live provider quality remains unverified.
 
 - **Commit:** `56e9ed3 fix(heuristic): cover observed Japanese headlines`
+
+### Direct List freshness state
+
+The live process was successfully receiving direct List timeline results, but the old health payload remained empty because it only represented the member-rotation fallback. The reader now exposes direct reads as `timeline_unverified`, and the offline health check reports the remaining full-list coverage ceiling. This is an observability improvement only: request cadence, source priority, stored evidence, and AI usage are unchanged.
+
+- **Commit:** `ee38bc7 fix(x-reader): expose direct List freshness gap`
 
 ## Rejected experiments
 
